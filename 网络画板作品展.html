@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数学网络画板作品展</title>
+<style>
+:root{--bg:#f4f7ff;--card:#fff;--ink:#1b2b4b;--sub:#64748b;--blue:#2f6fed;--pink:#f0508a;--line:#e3eaf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+a{text-decoration:none;color:inherit}
+button,a,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wrap{max-width:1360px;margin:0 auto;padding:0 22px 70px}
+header{background:linear-gradient(120deg,#eaf1ff 0%,#fff6f0 55%,#f3edff 100%);border-bottom:1px solid var(--line);padding:38px 22px 30px;margin-bottom:26px}
+.hd{max-width:1360px;margin:0 auto}
+.school{font-size:15px;letter-spacing:2px;color:var(--blue);font-weight:700;margin-bottom:10px}
+h1{font-size:34px;margin:0;letter-spacing:1px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 16px;font-size:14px;box-shadow:0 3px 12px rgba(47,111,237,.06)}
+.stat b{font-size:19px;color:var(--blue);margin-right:5px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--sub);padding:10px 20px;border-radius:999px;font-size:14px;cursor:pointer;transition:.18s}
+.tab:hover{border-color:var(--blue);color:var(--blue)}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 5px 16px rgba(47,111,237,.25)}
+.search{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-size:14px;width:240px;outline:none;color:var(--ink)}
+.search:focus{border-color:var(--blue)}
+section{margin-bottom:40px}
+.sec-hd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding-left:14px;border-left:6px solid var(--blue)}
+section.pink .sec-hd{border-left-color:var(--pink)}
+.sec-hd h2{font-size:25px;margin:0}
+.sec-hd .badge{font-size:13px;color:var(--blue);background:#e8f0ff;padding:5px 12px;border-radius:999px}
+section.pink .sec-hd .badge{color:var(--pink);background:#ffeaf3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 5px 18px rgba(30,60,120,.06);transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(30,60,120,.16);border-color:#c9d9ff}
+.thumb{position:relative;width:100%;aspect-ratio:1/1;background:#fff;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb .ph{display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:#9aa9c2;font-size:13px;background:#f8faff}
+.play{position:absolute;right:9px;bottom:9px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 12px rgba(47,111,237,.32);opacity:.92;padding-left:2px}
+section.pink .play{background:var(--pink);box-shadow:0 4px 12px rgba(240,80,138,.32)}
+.card .cap{padding:11px 12px;font-size:14px;font-weight:600;line-height:1.45;border-top:1px solid #f0f4fb}
+.empty{display:none;text-align:center;color:var(--sub);padding:50px;font-size:15px}
+footer{text-align:center;color:#93a2bb;font-size:13px;padding:26px 0 0;border-top:1px solid var(--line);line-height:1.9}
+.box{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(16,30,60,.62);padding:18px}
+.box.on{display:flex}
+.box-panel{background:#fff;border-radius:18px;width:min(860px,100%);max-height:94vh;overflow:auto;box-shadow:0 24px 70px rgba(10,25,60,.35)}
+.box-hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.box-title{font-size:17px;font-weight:700;flex:1;line-height:1.4}
+.box-x{border:0;background:#f0f5ff;border-radius:50%;width:38px;height:38px;font-size:21px;line-height:1;cursor:pointer;color:var(--sub);flex:none}
+.box-x:hover{background:#e2ecff;color:var(--blue)}
+.box-body{padding:16px}
+.box-stage{position:relative;width:100%;max-width:772px;margin:0 auto;aspect-ratio:772/434;background:#fbfcff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.box-stage iframe{position:absolute;top:0;left:0;width:772px;height:434px;border:0;display:block;transform-origin:0 0}
+.box-tip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;background:#fbfcff}
+.box-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:9px;padding:10px 15px;font-size:13px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+.btn:hover{border-color:var(--blue);color:var(--blue);background:#f5f9ff}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.main:hover{background:#1f5ddb;color:#fff}
+.btn.ok{border-color:#39b37a;color:#1e9c68;background:#f0fbf5}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}}
+@media(max-width:700px){
+ .wrap{padding:0 12px 46px}
+ header{padding:24px 14px 20px;margin-bottom:18px}
+ .school{font-size:12px;letter-spacing:1px}
+ h1{font-size:clamp(21px,6vw,28px)}
+ .stats{gap:8px;margin-top:14px}
+ .stat{padding:7px 11px;font-size:12px;border-radius:11px}
+ .stat b{font-size:16px}
+ .toolbar{gap:8px;margin-bottom:16px}
+ .tab{flex:1 1 auto;padding:10px 8px;font-size:13px;text-align:center;white-space:nowrap}
+ .tab .cnt{display:none}
+ .search{margin-left:0;width:100%;order:5}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .sec-hd{padding-left:10px;border-left-width:5px;gap:8px;margin-bottom:14px}
+ .sec-hd h2{font-size:20px}
+ .sec-hd .badge{font-size:11px;padding:4px 9px}
+ .card{border-radius:12px}
+ .card .cap{padding:9px 10px;font-size:13px}
+ .play{width:30px;height:30px;font-size:12px;right:7px;bottom:7px}
+ .box{padding:8px}
+ .box-panel{max-height:98vh;border-radius:14px}
+ .box-hd{padding:11px 12px}
+ .box-title{font-size:15px}
+ .box-x{width:36px;height:36px}
+ .box-body{padding:10px}
+ .box-foot .btn{flex:1 1 auto;min-height:44px}
+ footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="hd">
+<div class="school">数学网络画板作品展</div>
+<h1>让图形动起来，让数学看得见</h1>
+<div class="stats"><div class="stat"><b>40</b>件作品</div><div class="stat"><b>2</b>个分组</div><div class="stat">点击缩略图打开画板</div></div>
+</div></header>
+<div class="wrap">
+<div class="toolbar">
+<button class="tab on" data-tab="all">全部<span class="cnt"> 40 件</span></button>
+<button class="tab" data-tab="works">学生作品<span class="cnt"> 20 件</span></button>
+<button class="tab" data-tab="creative">学生创意作品<span class="cnt"> 20 件</span></button>
+<input class="search" id="search" placeholder="搜索作品名…">
+</div>
+<section class="blue" data-group="works">
+<div class="sec-hd"><h2>学生作品</h2><span class="badge">数学思想 · 20 件</span></div>
+<div class="grid">
+<div class="card" data-group="works" data-name="平行与垂直 · 平行线永不相交" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834857?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834857?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="平行与垂直 · 平行线永不相交 1834857">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834857" alt="平行与垂直 · 平行线永不相交" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">平行与垂直 · 平行线永不相交</div></div>
+<div class="card" data-group="works" data-name="圆柱体积 · 化曲为直弧长等于半径乘角度" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834842?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834842?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="圆柱体积 · 化曲为直弧长等于半径乘角度 1834842">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834842" alt="圆柱体积 · 化曲为直弧长等于半径乘角度" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">圆柱体积 · 化曲为直弧长等于半径乘角度</div></div>
+<div class="card" data-group="works" data-name="三角形内角和 · 三角拼成一个平角" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834835?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834835?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="三角形内角和 · 三角拼成一个平角 1834835">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834835" alt="三角形内角和 · 三角拼成一个平角" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">三角形内角和 · 三角拼成一个平角</div></div>
+<div class="card" data-group="works" data-name="轴对称 · 圆的对称轴数不清" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834832?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834832?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="轴对称 · 圆的对称轴数不清 1834832">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834832" alt="轴对称 · 圆的对称轴数不清" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">轴对称 · 圆的对称轴数不清</div></div>
+<div class="card" data-group="works" data-name="轴对称 · 对折后完全重合" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834831?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834831?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="轴对称 · 对折后完全重合 1834831">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834831" alt="轴对称 · 对折后完全重合" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">轴对称 · 对折后完全重合</div></div>
+<div class="card" data-group="works" data-name="三角形面积 · 两份拼成平行四边形" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834829?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834829?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="三角形面积 · 两份拼成平行四边形 1834829">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834829" alt="三角形面积 · 两份拼成平行四边形" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">三角形面积 · 两份拼成平行四边形</div></div>
+<div class="card" data-group="works" data-name="三角形面积 · 等底等高面积相等" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834827?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834827?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="三角形面积 · 等底等高面积相等 1834827">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834827" alt="三角形面积 · 等底等高面积相等" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">三角形面积 · 等底等高面积相等</div></div>
+<div class="card" data-group="works" data-name="圆的认识 · 直径永远是半径的两倍" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834825?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834825?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="圆的认识 · 直径永远是半径的两倍 1834825">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834825" alt="圆的认识 · 直径永远是半径的两倍" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">圆的认识 · 直径永远是半径的两倍</div></div>
+<div class="card" data-group="works" data-name="平行四边形面积 · 割补成长方形" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834821?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834821?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="平行四边形面积 · 割补成长方形 1834821">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834821" alt="平行四边形面积 · 割补成长方形" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">平行四边形面积 · 割补成长方形</div></div>
+<div class="card" data-group="works" data-name="平行与垂直 · 转到直角才垂直" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834820?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834820?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="平行与垂直 · 转到直角才垂直 1834820">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834820" alt="平行与垂直 · 转到直角才垂直" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">平行与垂直 · 转到直角才垂直</div></div>
+<div class="card" data-group="works" data-name="射线 · 一个端点一端无限延伸" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834819?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834819?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="射线 · 一个端点一端无限延伸 1834819">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834819" alt="射线 · 一个端点一端无限延伸" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">射线 · 一个端点一端无限延伸</div></div>
+<div class="card" data-group="works" data-name="角的初步认识 · 边变长角不变" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834814?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834814?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="角的初步认识 · 边变长角不变 1834814">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834814" alt="角的初步认识 · 边变长角不变" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">角的初步认识 · 边变长角不变</div></div>
+<div class="card" data-group="works" data-name="多动画同台 · 平移与旋转各自独立" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834504?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834504?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="多动画同台 · 平移与旋转各自独立 1834504">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834504" alt="多动画同台 · 平移与旋转各自独立" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">多动画同台 · 平移与旋转各自独立</div></div>
+<div class="card" data-group="works" data-name="圆的定义 · 动点绕定点一周的轨迹" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834499?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834499?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="圆的定义 · 动点绕定点一周的轨迹 1834499">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834499" alt="圆的定义 · 动点绕定点一周的轨迹" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">圆的定义 · 动点绕定点一周的轨迹</div></div>
+<div class="card" data-group="works" data-name="比例因子 · 大小连续变形状不变" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834498?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834498?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="比例因子 · 大小连续变形状不变 1834498">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834498" alt="比例因子 · 大小连续变形状不变" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">比例因子 · 大小连续变形状不变</div></div>
+<div class="card" data-group="works" data-name="旋转 · 每个顶点沿同心圆运动" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834490?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834490?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="旋转 · 每个顶点沿同心圆运动 1834490">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834490" alt="旋转 · 每个顶点沿同心圆运动" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">旋转 · 每个顶点沿同心圆运动</div></div>
+<div class="card" data-group="works" data-name="旋转对称 · 正六边形转 60 度重合" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834488?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834488?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="旋转对称 · 正六边形转 60 度重合 1834488">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834488" alt="旋转对称 · 正六边形转 60 度重合" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">旋转对称 · 正六边形转 60 度重合</div></div>
+<div class="card" data-group="works" data-name="旋转角 · 转过 90 度与参照重合" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834487?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834487?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="旋转角 · 转过 90 度与参照重合 1834487">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834487" alt="旋转角 · 转过 90 度与参照重合" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">旋转角 · 转过 90 度与参照重合</div></div>
+<div class="card" data-group="works" data-name="位似 · 对应点连线过位似中心" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834483?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834483?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="位似 · 对应点连线过位似中心 1834483">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834483" alt="位似 · 对应点连线过位似中心" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">位似 · 对应点连线过位似中心</div></div>
+<div class="card" data-group="works" data-name="三点定形 · 顶点移动形状变" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834477?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1834477?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="三点定形 · 顶点移动形状变 1834477">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1834477" alt="三点定形 · 顶点移动形状变" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">三点定形 · 顶点移动形状变</div></div>
+</div></section>
+<section class="pink" data-group="creative">
+<div class="sec-hd"><h2>学生创意作品</h2><span class="badge">几何创想 · 20 件</span></div>
+<div class="grid">
+<div class="card" data-group="creative" data-name="糖果火箭升空" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833948?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833948?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="糖果火箭升空 1833948">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833948" alt="糖果火箭升空" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">糖果火箭升空</div></div>
+<div class="card" data-group="creative" data-name="会长的分形树" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833943?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833943?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="会长的分形树 1833943">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833943" alt="会长的分形树" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">会长的分形树</div></div>
+<div class="card" data-group="creative" data-name="深海发光水母" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833940?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833940?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="深海发光水母 1833940">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833940" alt="深海发光水母" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">深海发光水母</div></div>
+<div class="card" data-group="creative" data-name="时空隧道 · 位似之门" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833935?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833935?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="时空隧道 · 位似之门 1833935">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833935" alt="时空隧道 · 位似之门" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">时空隧道 · 位似之门</div></div>
+<div class="card" data-group="creative" data-name="银河漩涡 · 会转的星河" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833928?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833928?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="银河漩涡 · 会转的星河 1833928">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833928" alt="银河漩涡 · 会转的星河" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">银河漩涡 · 会转的星河</div></div>
+<div class="card" data-group="creative" data-name="几何花园 · 彩虹版" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833902?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833902?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="几何花园 · 彩虹版 1833902">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833902" alt="几何花园 · 彩虹版" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">几何花园 · 彩虹版</div></div>
+<div class="card" data-group="creative" data-name="笑脸娃娃" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833898?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833898?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="笑脸娃娃 1833898">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833898" alt="笑脸娃娃" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">笑脸娃娃</div></div>
+<div class="card" data-group="creative" data-name="孔雀开屏" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833897?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833897?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="孔雀开屏 1833897">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833897" alt="孔雀开屏" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">孔雀开屏</div></div>
+<div class="card" data-group="creative" data-name="泡泡机" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833895?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833895?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="泡泡机 1833895">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833895" alt="泡泡机" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">泡泡机</div></div>
+<div class="card" data-group="creative" data-name="彩虹桥" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833893?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833893?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="彩虹桥 1833893">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833893" alt="彩虹桥" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">彩虹桥</div></div>
+<div class="card" data-group="creative" data-name="金色五角星" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833892?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833892?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="金色五角星 1833892">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833892" alt="金色五角星" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">金色五角星</div></div>
+<div class="card" data-group="creative" data-name="彩虹摩天轮" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833891?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833891?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="彩虹摩天轮 1833891">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833891" alt="彩虹摩天轮" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">彩虹摩天轮</div></div>
+<div class="card" data-group="creative" data-name="彩虹万花筒" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833889?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833889?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="彩虹万花筒 1833889">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833889" alt="彩虹万花筒" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">彩虹万花筒</div></div>
+<div class="card" data-group="creative" data-name="彩色雪花" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833888?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833888?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="彩色雪花 1833888">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833888" alt="彩色雪花" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">彩色雪花</div></div>
+<div class="card" data-group="creative" data-name="太阳公公" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833886?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833886?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="太阳公公 1833886">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833886" alt="太阳公公" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">太阳公公</div></div>
+<div class="card" data-group="creative" data-name="小鱼吐泡泡" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833884?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833884?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="小鱼吐泡泡 1833884">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833884" alt="小鱼吐泡泡" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">小鱼吐泡泡</div></div>
+<div class="card" data-group="creative" data-name="彩蝶飞飞" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833883?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833883?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="彩蝶飞飞 1833883">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833883" alt="彩蝶飞飞" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">彩蝶飞飞</div></div>
+<div class="card" data-group="creative" data-name="六瓣彩虹花" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833881?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833881?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="六瓣彩虹花 1833881">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833881" alt="六瓣彩虹花" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">六瓣彩虹花</div></div>
+<div class="card" data-group="creative" data-name="彩虹棒棒糖" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833880?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833880?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="彩虹棒棒糖 1833880">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833880" alt="彩虹棒棒糖" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">彩虹棒棒糖</div></div>
+<div class="card" data-group="creative" data-name="彩色气球串" data-src="https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833879?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2" data-code="&lt;iframe allowfullscreen width=&quot;772&quot; height=&quot;434&quot; src=&quot;https://www.netpad.net.cn/presentationEditor/presentationPlay.html#1833879?u=NDU0MDc4NnxhdXRoX3NoYXJlX2tleV8yMDI2&quot; frameborder=&quot;0&quot; scrolling=&quot;auto&quot;&gt;&lt;/iframe&gt;" data-search="彩色气球串 1833879">
+<div class="thumb"><img src="https://img.netpad.net.cn/works/1833879" alt="彩色气球串" loading="lazy" decoding="async"><div class="ph">缩略图暂不可用</div><div class="play">▶</div></div>
+<div class="cap">彩色气球串</div></div>
+</div></section>
+<div class="empty" id="empty">没有找到匹配的作品，换个关键词试试。</div>
+<footer>数学网络画板作品展<br>作品托管于网络画板（netpad.net.cn），缩略图来自「我的资源」</footer>
+</div>
+<div class="box" id="box"><div class="box-panel">
+<div class="box-hd"><div class="box-title"></div><button class="box-x" data-act="close" aria-label="关闭">×</button></div>
+<div class="box-body"><div class="box-stage"><div class="box-tip">画板载入中…</div><iframe allowfullscreen width="772" height="434" frameborder="0" scrolling="auto" title="作品画板"></iframe></div>
+<div class="box-foot"><a class="btn main box-open" href="#" target="_blank" rel="noopener">全屏打开画板</a><button class="btn" data-act="copy">复制嵌入代码</button><button class="btn" data-act="close">关闭</button></div></div>
+</div></div>
+<script>
+var TAB='all',KW='';
+var cards=[].slice.call(document.querySelectorAll('.card'));
+var box=document.getElementById('box'), bFrame=box.querySelector('iframe');
+function apply(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=(TAB==='all'||c.dataset.group===TAB)&&(!KW||c.dataset.search.indexOf(KW)>=0);
+    c.style.display=ok?'':'none';
+    if(ok)shown++;
+  });
+  document.querySelectorAll('section').forEach(function(s){
+    var vis=[].slice.call(s.querySelectorAll('.card')).some(function(c){return c.style.display!=='none'});
+    s.style.display=(TAB!=='all'&&s.dataset.group!==TAB)||!vis?'none':'';
+  });
+  document.getElementById('empty').style.display=shown?'none':'block';
+}
+function fitBox(){
+  var st=box.querySelector('.box-stage');
+  if(st.clientWidth>0)bFrame.style.transform='scale('+(st.clientWidth/772)+')';
+}
+function openBox(c){
+  box.classList.add('on');
+  box.querySelector('.box-title').textContent=c.dataset.name;
+  box.querySelector('.box-open').href=c.dataset.src;
+  box.dataset.code=c.dataset.code;
+  var tip=box.querySelector('.box-tip');if(tip)tip.style.display='flex';
+  bFrame.onload=function(){var t=box.querySelector('.box-tip');if(t)t.style.display='none';};
+  bFrame.src=c.dataset.src;
+  document.body.style.overflow='hidden';
+  fitBox();
+}
+function closeBox(){
+  box.classList.remove('on');
+  bFrame.onload=null;
+  bFrame.src='about:blank';
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+  t.classList.add('on');TAB=t.dataset.tab;apply();
+};});
+document.getElementById('search').oninput=function(){KW=this.value.trim().toLowerCase();apply();};
+document.querySelectorAll('.thumb img').forEach(function(im){
+  im.onerror=function(){im.style.display='none';var ph=im.parentElement.querySelector('.ph');if(ph)ph.style.display='flex';};
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');
+  if(b){
+    var act=b.dataset.act;
+    if(act==='close'){closeBox();return;}
+    if(act==='copy'){
+      var txt=box.dataset.code||'',ta=document.createElement('textarea');
+      ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy');}catch(x){}
+      if(!ok&&navigator.clipboard){navigator.clipboard.writeText(txt);ok=true;}
+      document.body.removeChild(ta);
+      var old=b.textContent;b.textContent=ok?'已复制 ✓':'复制失败';b.classList.add('ok');
+      setTimeout(function(){b.textContent=old;b.classList.remove('ok');},1600);
+      return;
+    }
+  }
+  var c=e.target.closest('.card');
+  if(c&&!e.target.closest('.box')){openBox(c);return;}
+  if(e.target===box)closeBox();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))closeBox();});
+window.addEventListener('resize',fitBox);
+if(window.ResizeObserver){new ResizeObserver(fitBox).observe(box.querySelector('.box-stage'));}
+apply();
+</script>
+</body>
+</html>
