@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>呵护我们的器官 · 四年级科学互动课件</title>
+<style>
+  :root{
+    --green:#2e7d32;
+    --green-2:#4caf50;
+    --green-soft:#e8f5e9;
+    --orange:#ef6c33;
+    --orange-soft:#fff1e8;
+    --blue:#2f7fd1;
+    --blue-soft:#e8f2fd;
+    --red:#d64533;
+    --red-soft:#fdeceb;
+    --ink:#20302a;
+    --ink-2:#5b6b64;
+    --line:#dfe8e2;
+    --card:#ffffff;
+    --bg:#f4f8fb;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(30,60,90,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 10% -10%, #e6f0fb 0%, rgba(230,240,251,0) 62%),
+      radial-gradient(900px 480px at 94% 4%, #fdeee2 0%, rgba(253,238,226,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{max-width:1340px;margin:0 auto;padding:20px 20px 58px;}
+  @media(min-width:1500px){.wrap{max-width:1580px;}}
+  @media(min-width:1920px){.wrap{max-width:1800px;}}
+
+  header.top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#2464a8,#2f7fd1 55%,#59b0e8);
+    color:#fff;border-radius:22px;padding:18px 24px;
+    box-shadow:0 10px 26px rgba(36,100,168,.24);
+  }
+  .unit-no{
+    width:56px;height:56px;flex:none;border-radius:16px;
+    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;line-height:1;
+  }
+  .top h1{margin:0;font-size:26px;letter-spacing:1px;}
+  .top p{margin:4px 0 0;font-size:16px;opacity:.92;letter-spacing:.3px;}
+  .top .spacer{flex:1;}
+  .top .pill{background:rgba(255,255,255,.22);color:#fff;font-weight:700;}
+
+  nav.steps{
+    display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;
+    box-shadow:var(--shadow);
+  }
+  nav.steps button{
+    flex:1 1 128px;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:16.5px;font-weight:700;
+    padding:13px 8px;border-radius:12px;cursor:pointer;
+    transition:.18s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  nav.steps button .dot{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:#eef3ef;color:#8a9a92;font-size:15px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  nav.steps button:hover{background:#f2f8fd;color:var(--blue);}
+  nav.steps button.active{background:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(47,127,209,.28);}
+  nav.steps button.active .dot{background:rgba(255,255,255,.28);color:#fff;}
+  nav.steps button.done .dot{background:var(--orange);color:#fff;}
+
+  section.page{display:none;}
+  section.page.show{display:block;animation:fade .34s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .card h2{
+    margin:0 0 14px;font-size:22px;display:flex;align-items:center;gap:10px;
+    color:var(--blue);flex-wrap:wrap;
+  }
+  .card h2 .badge{
+    font-size:15px;font-weight:800;color:#fff;background:var(--blue);
+    border-radius:8px;padding:4px 11px;letter-spacing:.5px;flex:none;
+  }
+  .card h2 .badge.o{background:var(--orange);}
+  .card h2 .badge.g{background:var(--green);}
+  .card h2 .pill{margin-left:auto;}
+
+  .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start;}
+  .grid2.eq{grid-template-columns:1fr 1fr;}
+  @media(max-width:920px){.grid2{grid-template-columns:1fr;}}
+
+  .stage{
+    background:linear-gradient(180deg,#fbfdfe,#eef6fb);
+    border:1px solid var(--line);border-radius:14px;padding:6px;
+  }
+  .stage svg{display:block;width:100%;height:auto;}
+  .stage .hint{margin:8px 2px 4px;}
+
+  .panel{background:#f7fbfe;border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .panel + .panel{margin-top:12px;}
+  .panel .lbl{font-size:15.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+
+  button.btn{
+    font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:12px;
+    padding:13px 20px;cursor:pointer;transition:.16s;color:#fff;background:var(--blue);
+    box-shadow:0 4px 12px rgba(47,127,209,.24);
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(47,127,209,.3);}
+  button.btn:active{transform:translateY(0);}
+  button.btn:disabled{background:#c9d5cd;box-shadow:none;cursor:not-allowed;transform:none;}
+  button.btn.o{background:var(--orange);box-shadow:0 4px 12px rgba(239,108,51,.26);}
+  button.btn.g{background:var(--green);box-shadow:0 4px 12px rgba(46,125,50,.24);}
+  button.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid #bdd8ee;box-shadow:none;}
+  button.btn.ghost:hover{background:#f2f8fd;}
+  button.btn.o:disabled,button.btn.g:disabled{background:#c9d5cd;background-image:none;color:#fff;box-shadow:none;cursor:not-allowed;transform:none;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .readout.three{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:920px){.readout.three{grid-template-columns:1fr 1fr;}}
+  .readout .it{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:center;}
+  .readout .it .k{font-size:15px;color:var(--ink-2);}
+  .readout .it .v{font-size:22px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;}
+  .readout .it .v.o{color:var(--orange);}
+  .readout .it .v.g{color:var(--green);}
+  .readout .it .v.txt{font-size:17px;}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;
+    background:linear-gradient(90deg,#cfdced,#eef3f8);outline:none;cursor:pointer;margin-top:4px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:4px solid var(--orange);cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+
+  .hint{
+    border-radius:12px;padding:12px 15px;font-size:16px;margin-top:12px;
+    background:var(--blue-soft);border-left:4px solid var(--blue);color:#1d5488;
+  }
+  .hint.ok{background:var(--green-soft);border-left-color:var(--green);color:#256b2a;}
+  .hint.warn{background:var(--orange-soft);border-left-color:var(--orange);color:#a8481a;}
+  .hint.bad{background:var(--red-soft);border-left-color:var(--red);color:#a33122;}
+
+  .qitem{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;background:#fff;}
+  .qitem .qhead{
+    display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer;
+    background:#f7fbfe;transition:.16s;
+  }
+  .qitem .qhead:hover{background:#eef6fd;}
+  .qitem .qno{
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-top:2px;
+  }
+  .qitem .qtxt{flex:1;font-size:18px;font-weight:700;}
+  .qitem .caret{color:#9db3c5;font-size:15px;margin-top:4px;transition:.24s;}
+  .qitem.open .caret{transform:rotate(180deg);}
+  .qitem .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#f6fbfd;border-top:0 solid var(--line);}
+  .qitem.open .ans{max-height:900px;border-top:1px solid var(--line);}
+  .qitem .ans .inner{padding:14px 18px 18px 54px;font-size:16.5px;line-height:1.75;color:#26485f;}
+  .qitem .ans .inner b{color:var(--blue);}
+
+  .pill{
+    display:inline-block;font-size:15px;font-weight:700;padding:5px 13px;border-radius:999px;
+    background:var(--blue-soft);color:#1d5488;margin:0 6px 6px 0;
+  }
+  .pill.o{background:var(--orange-soft);color:#a8481a;}
+  .pill.g{background:var(--green-soft);color:#2b7030;}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{
+    font-family:inherit;font-size:16.5px;font-weight:700;border:1.5px solid #cddce6;background:#fff;
+    color:var(--ink-2);border-radius:999px;padding:9px 16px;cursor:pointer;transition:.16s;
+  }
+  .chip:hover{border-color:var(--blue);color:var(--blue);}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(47,127,209,.24);}
+  .chip.small{font-size:15.5px;padding:6px 13px;}
+  .chip.good{background:var(--green);border-color:var(--green);color:#fff;}
+  .chip.bad{border-color:var(--red);background:var(--red-soft);color:var(--red);}
+  .chip.shake{animation:shake .34s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}
+  }
+
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:16px;}
+  .kv:last-child{border-bottom:0;}
+  .kv b{color:var(--blue);flex:none;}
+
+  .rec{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px;table-layout:fixed;}
+  .rec th,.rec td{border:1px solid #cddce6;padding:10px 11px;text-align:left;vertical-align:top;word-break:break-word;}
+  .rec th{background:#eaf4fd;color:#1d5488;font-weight:700;font-size:15.5px;text-align:center;}
+  .rec td{min-height:64px;font-size:15.5px;line-height:1.7;color:var(--ink-2);}
+  .rec td.filled{background:#f7fbff;color:var(--ink);font-weight:600;}
+
+  /* 呼吸器官可点区域 */
+  .org{cursor:pointer;}
+  .org .shape{transition:fill .2s,stroke .2s;}
+  .org .lead{stroke:#c3d3df;stroke-width:2;stroke-dasharray:4 4;transition:stroke .2s;}
+  .org .orglabel{font-size:16px;font-weight:700;fill:#8496a3;transition:fill .2s;}
+  .org.on .lead{stroke:var(--blue);stroke-dasharray:none;}
+  .org.on .orglabel{fill:var(--blue);}
+  .org.dim{opacity:.94;}
+  /* 纯展示的问答卡（不可点，别让它看着像能点） */
+  .qitem.static .qhead{cursor:default;}
+  .qitem.static .qhead:hover{background:#f7fbfe;}
+
+  footer.foot{text-align:center;color:#93a3b0;font-size:15px;margin-top:26px;}
+
+  /* ===== 2.8 追加 ===== */
+  .hit{cursor:pointer;}
+  .sbox{transition:fill .2s,stroke-width .2s;}
+  .hit.on .sbox{stroke-width:4.5;}
+  .bar{transition:transform .38s cubic-bezier(.2,.8,.3,1);}
+  .halo{transition:opacity .28s;}
+  .dotf{transition:opacity .28s;}
+  .annbox{transition:stroke-width .2s,fill .2s;cursor:pointer;}
+  .halo{cursor:pointer;}
+  .hrow{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px dashed var(--line);}
+  .hrow:last-child{border-bottom:0;}
+  .hrow .htxt{flex:1;font-size:16.5px;font-weight:700;color:var(--ink);}
+  .hrow button{flex:none;}
+  .hrow.solved{background:var(--green-soft);border-radius:10px;border-bottom-color:transparent;}
+  .hrow.solved .htxt{color:#256b2a;}
+  .hrow.miss{background:var(--red-soft);border-radius:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="unit-no">8</div>
+    <div>
+      <h1>呵护我们的器官</h1>
+      <p>四年级科学 · 第二单元 呼吸与消化</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill">器官会生病 · 习惯定健康</span>
+  </header>
+
+  <nav class="steps" id="nav">
+    <button data-go="0"><span class="dot">1</span>聚焦</button>
+    <button data-go="1"><span class="dot">2</span>探索① 病症调查</button>
+    <button data-go="2"><span class="dot">3</span>探索② 观察鼻腔</button>
+    <button data-go="3"><span class="dot">4</span>探索③ 习惯排查</button>
+    <button data-go="4"><span class="dot">5</span>研讨</button>
+    <button data-go="5"><span class="dot">6</span>拓展 疾病预防</button>
+  </nav>
+
+  <!-- ==================== 1 聚焦 ==================== -->
+  <section class="page show" data-page="0">
+    <div class="card">
+      <h2><span class="badge">聚焦</span>这些难受的症状，和器官生病有关吗？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p0svg">
+            <defs>
+              <linearGradient id="p0bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#e9f2f9"/>
+              </linearGradient>
+              <linearGradient id="p0skin" x1=".2" y1="0" x2=".85" y2="1">
+                <stop offset="0%" stop-color="#fdeee3"/><stop offset="55%" stop-color="#f9ddc7"/>
+                <stop offset="100%" stop-color="#eec3a4"/>
+              </linearGradient>
+              <linearGradient id="p0hair" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5b4636"/><stop offset="100%" stop-color="#3b2c22"/>
+              </linearGradient>
+              <linearGradient id="p0air" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e6f1fa"/><stop offset="100%" stop-color="#c3dcef"/>
+              </linearGradient>
+              <linearGradient id="p0gutg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6c9a3"/><stop offset="100%" stop-color="#cd8755"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#p0bg)"/>
+            <text x="24" y="28" font-size="16.5" font-weight="700" fill="#5b6b64">器官会生病</text>
+
+            <path d="M280 170H320V222H280Z" fill="#f6d3b2" stroke="#d6a183" stroke-width="1.8"/>
+            <path d="M230 224 C214 244 206 282 206 316 C206 336 207 344 208 352" fill="none" stroke="#d6a183" stroke-width="26" stroke-linecap="round"/>
+            <path d="M230 224 C214 244 206 282 206 316 C206 336 207 344 208 352" fill="none" stroke="#f9dfc9" stroke-width="22" stroke-linecap="round"/>
+            <ellipse cx="209" cy="358" rx="11" ry="13" fill="#f9dfc9" stroke="#d6a183" stroke-width="1.8" transform="rotate(-6 209 358)"/>
+            <path d="M370 224 C386 244 394 282 394 316 C394 336 393 344 392 352" fill="none" stroke="#d6a183" stroke-width="26" stroke-linecap="round"/>
+            <path d="M370 224 C386 244 394 282 394 316 C394 336 393 344 392 352" fill="none" stroke="#f9dfc9" stroke-width="22" stroke-linecap="round"/>
+            <ellipse cx="391" cy="358" rx="11" ry="13" fill="#f9dfc9" stroke="#d6a183" stroke-width="1.8" transform="rotate(6 391 358)"/>
+            <path d="M300 200C252 200 224 216 214 242C204 268 208 312 212 352L212 400L388 400L388 352C392 312 396 268 386 242C376 216 348 200 300 200Z"
+                  fill="url(#p0skin)" stroke="#d6a183" stroke-width="2"/>
+            <ellipse cx="300" cy="108" rx="62" ry="74" fill="url(#p0skin)" stroke="#d6a183" stroke-width="2"/>
+            <ellipse cx="238" cy="120" rx="11" ry="17" fill="#f7d9bd" stroke="#d6a183" stroke-width="1.8"/>
+            <ellipse cx="362" cy="120" rx="11" ry="17" fill="#f7d9bd" stroke="#d6a183" stroke-width="1.8"/>
+            <path d="M234 150C228 120 228 90 234 70C226 26 374 26 366 70C372 90 372 120 366 150C360 116 356 92 354 78C344 66 324 62 300 62C276 62 256 66 246 78C244 92 240 116 234 150Z" fill="url(#p0hair)"/>
+            <path d="M262 92C272 86 288 86 296 90" fill="none" stroke="#6b5240" stroke-width="3" stroke-linecap="round"/>
+            <path d="M304 90C312 86 328 86 338 92" fill="none" stroke="#6b5240" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="279" cy="106" rx="10" ry="7" fill="#fff"/>
+            <ellipse cx="321" cy="106" rx="10" ry="7" fill="#fff"/>
+            <circle cx="280" cy="106" r="5" fill="#4a3a2e"/>
+            <circle cx="322" cy="106" r="5" fill="#4a3a2e"/>
+            <circle cx="281.6" cy="104.4" r="1.7" fill="#fff"/>
+            <circle cx="323.6" cy="104.4" r="1.7" fill="#fff"/>
+            <path d="M297 108C295 122 293 130 300 134C307 130 305 122 303 108" fill="none" stroke="#dda17f" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M286 148C294 154 306 154 314 148" fill="none" stroke="#c9765f" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse id="p0nose" cx="300" cy="124" rx="20" ry="15" fill="#e8807a" opacity="0" style="transition:opacity .25s"/>
+
+            <g id="p0org0" opacity=".45" style="transition:opacity .25s">
+              <rect x="293" y="182" width="14" height="66" rx="7" fill="url(#p0air)" stroke="#8fbde3" stroke-width="1.8"/>
+              <path d="M293 246C280 252 270 268 268 288C284 296 296 286 298 270Z" fill="url(#p0air)" stroke="#8fbde3" stroke-width="1.8"/>
+              <path d="M307 246C320 252 330 268 332 288C316 296 304 286 302 270Z" fill="url(#p0air)" stroke="#8fbde3" stroke-width="1.8"/>
+              <path d="M300 248V258" stroke="#8fbde3" stroke-width="9" stroke-linecap="round"/>
+            </g>
+
+            <g id="p0org2" opacity=".45" style="transition:opacity .25s">
+              <path d="M302 316C294 308 280 312 276 324C272 338 282 348 294 346C303 344 308 336 306 329C306 322 305 319 302 316Z"
+                    fill="url(#p0gutg)" stroke="#a85f3a" stroke-width="1.6"/>
+              <path d="M300 344C288 346 281 353 285 361C289 369 300 369 306 364C312 359 309 349 300 349C291 349 285 358 291 366C297 374 310 374 315 367C319 361 317 353 310 351"
+                    fill="none" stroke="url(#p0gutg)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <g class="hit" id="p0sym0">
+              <path class="lead" d="M432 96L330 190" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+              <rect class="sbox" x="432" y="68" width="168" height="50" rx="25" fill="#e8f2fd" stroke="#2f7fd1" stroke-width="2.2"/>
+              <text x="516" y="100" font-size="16" font-weight="800" fill="#1d5488" text-anchor="middle">咳嗽</text>
+            </g>
+            <g class="hit" id="p0sym1">
+              <path class="lead" d="M208 96L282 120" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+              <rect class="sbox" x="40" y="68" width="168" height="50" rx="25" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.2"/>
+              <text x="124" y="100" font-size="16" font-weight="800" fill="#256b2a" text-anchor="middle">流鼻涕</text>
+            </g>
+            <g class="hit" id="p0sym2">
+              <path class="lead" d="M432 318L318 344" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+              <rect class="sbox" x="432" y="292" width="168" height="50" rx="25" fill="#fff1e8" stroke="#ef6c33" stroke-width="2.2"/>
+              <text x="516" y="324" font-size="16" font-weight="800" fill="#a8481a" text-anchor="middle">肚子疼</text>
+            </g>
+            <text x="40" y="196" font-size="15" font-weight="700" fill="#8496a3">点气泡看器官</text>
+          </svg>
+          <div class="hint" id="p0tip">先想一想：你最近有过哪种不舒服？</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>点一点：你有过哪种不舒服？</span><span id="p0no">0 / 3</span></div>
+            <div class="chips">
+              <button class="chip" data-p0="0">咳嗽</button>
+              <button class="chip" data-p0="1">流鼻涕</button>
+              <button class="chip" data-p0="2">肚子疼</button>
+            </div>
+            <div class="qitem static" id="p0info" style="margin-top:10px">
+              <div class="qhead"><span class="qno">?</span><span class="qtxt" id="p0name">点一个症状，看看哪个器官生病了</span><span class="caret" style="opacity:0">▾</span></div>
+              <div class="ans"><div class="inner" id="p0text">这些难受的症状，都和器官生病有关。</div></div>
+            </div>
+            <div class="hint" id="p0tip2">器官很脆弱，需要我们用心呵护。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>猜一猜</span></div>
+            <div class="qitem" id="p0q1">
+              <div class="qhead"><span class="qno">1</span><span class="qtxt">器官为什么会生病？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">不良的生活习惯和病菌入侵，都会损伤器官。</div></div>
+            </div>
+            <div class="qitem" id="p0q2">
+              <div class="qhead"><span class="qno">2</span><span class="qtxt">怎样做才能少生病？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">养成卫生、规律、爱运动的健康生活方式。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2 探索① 病症调查 ==================== -->
+  <section class="page" data-page="1">
+    <div class="card">
+      <h2><span class="badge">探索①</span>班级病症小调查</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p1svg">
+            <defs>
+              <linearGradient id="p1bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eaf3fa"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#p1bg)"/>
+            <text x="70" y="34" font-size="16" font-weight="700" fill="#5b6b64">投一票，柱子就长高一点</text>
+
+            <path d="M70 330 L610 330" stroke="#c3d3df" stroke-width="2"/>
+
+            <rect class="bar" id="p1bar0" x="100" y="90" width="72" height="240" rx="10" fill="#2f7fd1"
+                  style="transform-box:view-box;transform-origin:136px 330px;"/>
+            <text id="p1c0" x="136" y="322" font-size="16" font-weight="800" fill="#1d5488" text-anchor="middle">0</text>
+            <text x="136" y="356" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">咳嗽</text>
+
+            <rect class="bar" id="p1bar1" x="202" y="90" width="72" height="240" rx="10" fill="#2e7d32"
+                  style="transform-box:view-box;transform-origin:238px 330px;"/>
+            <text id="p1c1" x="238" y="322" font-size="16" font-weight="800" fill="#256b2a" text-anchor="middle">0</text>
+            <text x="238" y="356" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">流鼻涕</text>
+
+            <rect class="bar" id="p1bar2" x="304" y="90" width="72" height="240" rx="10" fill="#ef6c33"
+                  style="transform-box:view-box;transform-origin:340px 330px;"/>
+            <text id="p1c2" x="340" y="322" font-size="16" font-weight="800" fill="#a8481a" text-anchor="middle">0</text>
+            <text x="340" y="356" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">肚子疼</text>
+
+            <rect class="bar" id="p1bar3" x="406" y="90" width="72" height="240" rx="10" fill="#7e6ad1"
+                  style="transform-box:view-box;transform-origin:442px 330px;"/>
+            <text id="p1c3" x="442" y="322" font-size="16" font-weight="800" fill="#5b4aa0" text-anchor="middle">0</text>
+            <text x="442" y="356" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">蛀牙</text>
+
+            <rect class="bar" id="p1bar4" x="508" y="90" width="72" height="240" rx="10" fill="#d64533"
+                  style="transform-box:view-box;transform-origin:544px 330px;"/>
+            <text id="p1c4" x="544" y="322" font-size="16" font-weight="800" fill="#a33122" text-anchor="middle">0</text>
+            <text x="544" y="356" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">腹泻</text>
+          </svg>
+          <div class="hint" id="p1tip">点一次代表有一位同学出现过这种症状。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>给出现过的症状投票</span><span id="p1total">共 0 票</span></div>
+            <div class="chips" id="p1vote">
+              <button class="chip small" data-p1="0">咳嗽</button>
+              <button class="chip small" data-p1="1">流鼻涕</button>
+              <button class="chip small" data-p1="2">肚子疼</button>
+              <button class="chip small" data-p1="3">蛀牙</button>
+              <button class="chip small" data-p1="4">腹泻</button>
+            </div>
+            <div class="btnrow" style="margin-top:12px">
+              <button class="btn ghost" id="p1reset">重新调查</button>
+            </div>
+            <div class="hint" id="p1tip2">五种症状都投过票，就能看出高发病症。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>调查结果</span><span id="p1top">—</span></div>
+            <div class="readout">
+              <div class="it"><div class="k">咳嗽</div><div class="v" id="p1n0">0</div></div>
+              <div class="it"><div class="k">流鼻涕</div><div class="v" id="p1n1">0</div></div>
+              <div class="it"><div class="k">肚子疼</div><div class="v" id="p1n2">0</div></div>
+              <div class="it"><div class="k">蛀牙</div><div class="v" id="p1n3">0</div></div>
+              <div class="it"><div class="k">腹泻</div><div class="v" id="p1n4">0</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 探索② 观察鼻腔 ==================== -->
+  <section class="page" data-page="2">
+    <div class="card">
+      <h2><span class="badge">探索②</span>鼻腔能为空气做哪三件事？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p2svg">
+            <defs>
+              <linearGradient id="p2bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#e9f2f9"/>
+              </linearGradient>
+              <linearGradient id="p2lumen" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#eaf4fc"/><stop offset="50%" stop-color="#fff8fa"/>
+                <stop offset="100%" stop-color="#ffe9e0"/>
+              </linearGradient>
+              <linearGradient id="p2muc" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f9c8c4"/><stop offset="100%" stop-color="#e5918c"/>
+              </linearGradient>
+              <filter id="p2sh" x="-25%" y="-40%" width="150%" height="180%">
+                <feDropShadow dx="0" dy="2.6" stdDeviation="2.2" flood-color="#b96a66" flood-opacity=".38"/>
+              </filter>
+            </defs>
+            <rect width="640" height="400" fill="url(#p2bg)"/>
+            <text x="30" y="40" font-size="16.5" font-weight="700" fill="#5b6b64">鼻腔剖面示意图</text>
+
+            <ellipse class="halo" id="p2h0" cx="182" cy="204" rx="64" ry="48" fill="#cfe6f7" opacity="0"/>
+            <ellipse class="halo" id="p2h1" cx="302" cy="196" rx="90" ry="62" fill="#ffe3c9" opacity="0"/>
+            <ellipse class="halo" id="p2h2" cx="404" cy="212" rx="64" ry="48" fill="#cfe6f7" opacity="0"/>
+
+            <path d="M138 208C202 182 300 168 390 170C424 171 442 190 444 214"
+                  fill="none" stroke="url(#p2muc)" stroke-width="88" stroke-linecap="round"/>
+            <path d="M138 208C202 182 300 168 390 170C424 171 442 190 444 214"
+                  fill="none" stroke="url(#p2lumen)" stroke-width="72" stroke-linecap="round"/>
+
+            <g fill="url(#p2muc)" stroke="#d9827d" stroke-width="1.4" filter="url(#p2sh)">
+              <path d="M224 154C246 151 272 148 284 147C293 146 293 161 284 162C272 165 246 168 224 170Z"/>
+              <path d="M210 176C238 173 272 170 288 169C297 168 297 183 288 184C272 187 238 190 210 192Z"/>
+              <path d="M196 198C226 195 270 192 290 191C299 190 299 205 290 206C270 209 226 212 196 214Z"/>
+            </g>
+            <g stroke="#fde3e0" stroke-width="2.4" fill="none" opacity=".75" stroke-linecap="round">
+              <path d="M228 156C250 153 274 150 284 149"/>
+              <path d="M214 178C242 175 274 172 288 171"/>
+              <path d="M200 200C230 197 272 194 290 193"/>
+            </g>
+
+            <g stroke="#8a6a5c" stroke-width="2.2" stroke-linecap="round">
+              <path d="M150 184L160 194"/><path d="M150 196L162 206"/><path d="M150 208L161 218"/>
+              <path d="M150 220L160 229"/>
+            </g>
+
+            <g class="dotf" id="p2d0" opacity=".2">
+              <circle cx="164" cy="192" r="4.6" fill="#7b8b99"/>
+              <circle cx="180" cy="178" r="4.2" fill="#7b8b99"/>
+              <circle cx="196" cy="200" r="4.6" fill="#7b8b99"/>
+              <circle cx="172" cy="222" r="4.2" fill="#7b8b99"/>
+              <circle cx="212" cy="222" r="4" fill="#7b8b99"/>
+            </g>
+            <g class="dotf" id="p2w1" opacity=".2" stroke="#e8a15c" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M228 196C240 188 254 202 266 194"/>
+              <path d="M256 216C268 208 282 222 294 214"/>
+              <path d="M292 200C304 192 318 206 330 198"/>
+            </g>
+            <g class="dotf" id="p2d2" opacity=".2">
+              <circle cx="300" cy="232" r="4.4" fill="#5aa5dd"/>
+              <circle cx="330" cy="222" r="4.2" fill="#5aa5dd"/>
+              <circle cx="360" cy="230" r="4.4" fill="#5aa5dd"/>
+              <circle cx="392" cy="218" r="4" fill="#5aa5dd"/>
+            </g>
+
+            <path d="M52 196C74 192 96 192 116 198" stroke="#7fb3d5" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+            <path d="M106 189L118 198L106 207" stroke="#7fb3d5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="24" y="180" font-size="16" font-weight="700" fill="#4f7fa8">空气</text>
+
+            <path d="M470 146L232 168" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <rect class="annbox" id="p2b0" x="470" y="124" width="150" height="44" rx="12" fill="#e8f2fd" stroke="#2f7fd1" stroke-width="2.2"/>
+            <text x="545" y="152" font-size="16" font-weight="800" fill="#1d5488" text-anchor="middle">过滤灰尘</text>
+
+            <path d="M470 216L352 202" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <rect class="annbox" id="p2b1" x="470" y="194" width="150" height="44" rx="12" fill="#fff1e8" stroke="#ef6c33" stroke-width="2.2"/>
+            <text x="545" y="222" font-size="16" font-weight="800" fill="#a8481a" text-anchor="middle">加温空气</text>
+
+            <path d="M470 292L410 226" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <rect class="annbox" id="p2b2" x="470" y="270" width="150" height="44" rx="12" fill="#e8f2fd" stroke="#2f7fd1" stroke-width="2.2"/>
+            <text x="545" y="298" font-size="16" font-weight="800" fill="#1d5488" text-anchor="middle">加湿空气</text>
+
+            <text x="30" y="386" font-size="16" font-weight="700" fill="#8496a3">鼻毛和黏膜，是鼻腔里的两道小卫兵。</text>
+          </svg>
+          <div class="hint" id="p2tip">鼻毛和黏膜，是鼻腔里的两道小卫兵。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>点一点：鼻腔的三件事</span><span id="p2no">0 / 3</span></div>
+            <div class="chips">
+              <button class="chip" data-p2="0">过滤灰尘</button>
+              <button class="chip" data-p2="1">加温空气</button>
+              <button class="chip" data-p2="2">加湿空气</button>
+            </div>
+            <div class="qitem static" id="p2info" style="margin-top:10px">
+              <div class="qhead"><span class="qno">?</span><span class="qtxt" id="p2name">点一个作用，看它怎么做</span><span class="caret" style="opacity:0">▾</span></div>
+              <div class="ans"><div class="inner" id="p2text">鼻腔是空气进入身体的第一站。</div></div>
+            </div>
+            <div class="hint" id="p2tip2">暖暖湿湿的空气，气管和肺更喜欢。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>想一想</span></div>
+            <div class="qitem" id="p2q1">
+              <div class="qhead"><span class="qno">1</span><span class="qtxt">鼻塞了为什么会头晕？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">空气进不顺畅，身体供氧不足，就会头晕乏力。</div></div>
+            </div>
+            <div class="qitem" id="p2q2">
+              <div class="qhead"><span class="qno">2</span><span class="qtxt">经常挖鼻孔有什么害处？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">会损伤鼻黏膜和鼻毛，病菌更容易钻进来。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4 探索③ 习惯排查 ==================== -->
+  <section class="page" data-page="3">
+    <div class="card">
+      <h2><span class="badge">探索③</span>这些习惯，是护器官还是伤器官？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p3svg">
+            <defs>
+              <linearGradient id="p3bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eaf3fa"/>
+              </linearGradient>
+              <linearGradient id="p3good" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2fbf3"/><stop offset="100%" stop-color="#e0f2e3"/>
+              </linearGradient>
+              <linearGradient id="p3bad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff6f5"/><stop offset="100%" stop-color="#fbe1de"/>
+              </linearGradient>
+              <filter id="p3sh" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#7d92a8" flood-opacity=".18"/>
+              </filter>
+            </defs>
+            <rect width="640" height="400" fill="url(#p3bg)"/>
+            <text x="320" y="36" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">判断对了，习惯就飞进框里</text>
+
+            <rect x="32" y="58" width="272" height="316" rx="18" fill="url(#p3good)" stroke="#2e7d32" stroke-width="2.4" filter="url(#p3sh)"/>
+            <path d="M104 66 L120 72 V88 C120 96 112 102 104 106 C96 102 88 96 88 88 V72 Z" fill="#2e7d32"/>
+            <path d="M96 87 L101 93 L112 80" stroke="#ffffff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="176" y="94" font-size="16" font-weight="800" fill="#256b2a" text-anchor="middle">护器官</text>
+
+            <rect x="72" y="150" width="192" height="42" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#9ccc9e" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <rect x="72" y="210" width="192" height="42" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#9ccc9e" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <rect x="72" y="270" width="192" height="42" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#9ccc9e" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <text id="p3g0" x="168" y="176" font-size="16" font-weight="700" fill="#c3d3cd" text-anchor="middle">—</text>
+            <text id="p3g1" x="168" y="236" font-size="16" font-weight="700" fill="#c3d3cd" text-anchor="middle">—</text>
+            <text id="p3g2" x="168" y="296" font-size="16" font-weight="700" fill="#c3d3cd" text-anchor="middle">—</text>
+
+            <rect x="336" y="58" width="272" height="316" rx="18" fill="url(#p3bad)" stroke="#d64533" stroke-width="2.4" filter="url(#p3sh)"/>
+            <path d="M408 68 L428 102 H388 Z" fill="#d64533" stroke="#d64533" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M408 81 V90" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="408" cy="96" r="1.9" fill="#ffffff"/>
+            <text x="472" y="94" font-size="16" font-weight="800" fill="#a33122" text-anchor="middle">伤器官</text>
+
+            <rect x="376" y="150" width="192" height="42" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#e3aeaa" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <rect x="376" y="210" width="192" height="42" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#e3aeaa" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <rect x="376" y="270" width="192" height="42" rx="10" fill="#ffffff" fill-opacity=".7" stroke="#e3aeaa" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <text id="p3b0" x="472" y="176" font-size="16" font-weight="700" fill="#e0c3c0" text-anchor="middle">—</text>
+            <text id="p3b1" x="472" y="236" font-size="16" font-weight="700" fill="#e0c3c0" text-anchor="middle">—</text>
+            <text id="p3b2" x="472" y="296" font-size="16" font-weight="700" fill="#e0c3c0" text-anchor="middle">—</text>
+
+            <text x="320" y="392" font-size="16" font-weight="700" fill="#8496a3" text-anchor="middle">好习惯要坚持，坏习惯要改掉</text>
+          </svg>
+          <div class="hint" id="p3tip">判断错了也没关系，再想一想。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>给每个习惯判一判</span><span id="p3no">0 / 6</span></div>
+            <div id="p3list"></div>
+            <div class="hint" id="p3tip2">六个习惯都判完，就能总结呵护方法了。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5 研讨 ==================== -->
+  <section class="page" data-page="4">
+    <div class="card">
+      <h2><span class="badge">研讨</span>器官的常见疾病和坏习惯</h2>
+
+      <div class="qitem" id="p4q1">
+        <div class="qhead"><span class="qno">1</span><span class="qtxt">呼吸器官容易得哪些病？</span><span class="caret">▾</span></div>
+        <div class="ans"><div class="inner">常见的有感冒、鼻塞、咳嗽、咽痛，严重的还有肺炎。<br>它们会让呼吸不畅、身体供氧不足、精神变差。</div></div>
+      </div>
+      <div class="qitem" id="p4q2">
+        <div class="qhead"><span class="qno">2</span><span class="qtxt">消化器官容易得哪些病？</span><span class="caret">▾</span></div>
+        <div class="ans"><div class="inner">常见的有胃痛、腹泻、积食，还有蛀牙。<br>它们让食物消化吸收变差，身体乏力、长不好。</div></div>
+      </div>
+      <div class="qitem" id="p4q3">
+        <div class="qhead"><span class="qno">3</span><span class="qtxt">哪些习惯在伤害它们？</span><span class="caret">▾</span></div>
+        <div class="ans"><div class="inner">挖鼻孔、大声嘶吼、暴饮暴食、贪吃冷饮、饭后剧烈运动，都会损伤器官。</div></div>
+      </div>
+      <div class="hint" id="p4tip">三题都点开，说一说你的想法。</div>
+
+      <div class="card" style="margin:16px 0 0;box-shadow:none;background:#f7fbfe;">
+        <div class="lbl" style="font-size:15.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;">呵护方法记一记</div>
+        <div class="grid2 eq">
+          <div class="panel" style="background:#fff;">
+            <div class="lbl"><span>呵护呼吸器官</span></div>
+            <div class="kv"><span>勤通风</span><b>空气新鲜</b></div>
+            <div class="kv"><span>戴口罩</span><b>挡住病菌</b></div>
+            <div class="kv"><span>不挖鼻孔</span><b>保护鼻毛</b></div>
+            <div class="kv"><span>多锻炼</span><b>增强体质</b></div>
+          </div>
+          <div class="panel" style="background:#fff;">
+            <div class="lbl"><span>呵护消化器官</span></div>
+            <div class="kv"><span>饭前洗手</span><b>洗掉病菌</b></div>
+            <div class="kv"><span>三餐规律</span><b>不暴饮暴食</b></div>
+            <div class="kv"><span>少吃冷饮</span><b>不伤肠胃</b></div>
+            <div class="kv"><span>饭后慢走</span><b>不剧烈运动</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6 拓展 疾病预防 ==================== -->
+  <section class="page" data-page="5">
+    <div class="card">
+      <h2><span class="badge g">拓展</span>两道防线，挡住病菌</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p5svg">
+            <defs>
+              <linearGradient id="p5bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eaf3fa"/>
+              </linearGradient>
+              <linearGradient id="p5panelA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4faff"/><stop offset="100%" stop-color="#dcebf8"/>
+              </linearGradient>
+              <linearGradient id="p5panelB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff8f2"/><stop offset="100%" stop-color="#ffe4d0"/>
+              </linearGradient>
+              <radialGradient id="p5skin" cx=".36" cy=".3" r=".82">
+                <stop offset="0%" stop-color="#ffe6d4"/><stop offset="60%" stop-color="#f9c9a9"/><stop offset="100%" stop-color="#eaa887"/>
+              </radialGradient>
+              <linearGradient id="p5sto" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffd2bd"/><stop offset="55%" stop-color="#f0a086"/><stop offset="100%" stop-color="#d97a5d"/>
+              </linearGradient>
+              <linearGradient id="p5int" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffd3b4"/><stop offset="100%" stop-color="#e08f68"/>
+              </linearGradient>
+              <linearGradient id="p5drop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#9ecdf0"/>
+              </linearGradient>
+              <linearGradient id="p5glass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#eef8ff"/><stop offset="100%" stop-color="#cfe8f7"/>
+              </linearGradient>
+              <filter id="p5sh" x="-30%" y="-30%" width="160%" height="170%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#7d92a8" flood-opacity=".22"/>
+              </filter>
+              <filter id="p5sh2" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#7d92a8" flood-opacity=".2"/>
+              </filter>
+              <clipPath id="p5clipA"><rect x="65" y="130" width="210" height="150" rx="16"/></clipPath>
+              <clipPath id="p5clipB"><rect x="365" y="130" width="210" height="150" rx="16"/></clipPath>
+              <mask id="p5moon"><rect x="446" y="298" width="48" height="48" fill="#fff"/><circle cx="481" cy="320" r="10.5" fill="#000"/></mask>
+            </defs>
+            <rect width="640" height="400" fill="url(#p5bg)"/>
+            <path d="M320 52 V386" stroke="#dbe7ef" stroke-width="2" stroke-dasharray="6 8"/>
+            <text x="320" y="30" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">点右边的按钮，亮起防护办法</text>
+
+            <circle class="halo" id="p5h0" cx="58" cy="80" r="46" fill="#cfe6f7" opacity="0"/>
+            <circle class="halo" id="p5h1" cx="176" cy="72" r="46" fill="#cfe6f7" opacity="0"/>
+            <circle class="halo" id="p5h2" cx="170" cy="332" r="46" fill="#cfe6f7" opacity="0"/>
+            <circle class="halo" id="p5h3" cx="582" cy="80" r="46" fill="#ffe3c9" opacity="0"/>
+            <circle class="halo" id="p5h4" cx="464" cy="72" r="46" fill="#ffe3c9" opacity="0"/>
+            <circle class="halo" id="p5h5" cx="470" cy="332" r="46" fill="#ffe3c9" opacity="0"/>
+
+            <path d="M62 110 L70 128" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M176 102 V128" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M170 302 V282" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M578 110 L572 128" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M464 102 V128" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M470 302 V282" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+
+            <rect x="65" y="130" width="210" height="150" rx="16" fill="url(#p5panelA)" stroke="#8fbde3" stroke-width="2.4" filter="url(#p5sh)"/>
+            <rect x="365" y="130" width="210" height="150" rx="16" fill="url(#p5panelB)" stroke="#efb287" stroke-width="2.4" filter="url(#p5sh)"/>
+
+            <g clip-path="url(#p5clipA)">
+              <ellipse cx="124" cy="252" rx="52" ry="10" fill="#cfe6f7" opacity=".45"/>
+              <path d="M98 204 C96 218 94 236 92 252 L142 252 C140 236 138 218 136 204 Z" fill="url(#p5skin)" stroke="#d59a76" stroke-width="1.6"/>
+              <path d="M117 210 V252" stroke="#f3b897" stroke-width="12"/>
+              <path d="M117 210 V252" stroke="#e3a684" stroke-width="6.5" opacity=".85"/>
+              <path d="M111 220 H123 M111 228 H123 M111 236 H123 M111 244 H123" stroke="#c9835f" stroke-width="1.4" opacity=".45"/>
+              <path d="M104 158 C124 154 141 162 145 176 C147 181 145 184 147 187 C153 190 156 193 154 196 C152 199 147 198 146 200 C150 202 150 206 146 208 C144 213 138 218 129 219 C114 221 100 219 92 212 C80 203 73 189 75 174 C77 162 89 157 104 158 Z" fill="url(#p5skin)" stroke="#d59a76" stroke-width="1.6"/>
+              <ellipse cx="86" cy="190" rx="4.4" ry="7.2" fill="#f2b592" stroke="#d59a76" stroke-width="1.1" opacity=".85"/>
+              <path d="M126 170 C131 167 137 168 140 172" stroke="#8a5a3e" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="131" cy="178" r="2.6" fill="#5d4034"/>
+              <circle cx="131.8" cy="177.2" r=".9" fill="#fff"/>
+              <path d="M128 206 C134 208 139 206 142 203" stroke="#c9765a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M156 194 C166 198 172 200 178 204" stroke="#9ecdf0" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+              <path d="M174 200 C174 194 178 190 182 190 C186 190 190 194 190 200 C190 206 182 214 182 214 C182 214 174 206 174 200 Z" fill="url(#p5drop)" stroke="#7fb7dd" stroke-width="1.4"/>
+              <circle cx="181" cy="198" r="2.1" fill="#6aa9d4" opacity=".9"/>
+              <circle cx="186" cy="203" r="1.4" fill="#6aa9d4" opacity=".7"/>
+              <path d="M198 184 C198 179 201 176 204 176 C207 176 210 179 210 184 C210 189 204 195 204 195 C204 195 198 189 198 184 Z" fill="url(#p5drop)" stroke="#7fb7dd" stroke-width="1.3" opacity=".92"/>
+              <circle cx="205" cy="190" r="3.4" fill="#7fb7dd" opacity=".5"/>
+              <circle cx="216" cy="170" r="4" fill="url(#p5drop)" stroke="#7fb7dd" stroke-width="1.2" opacity=".85"/>
+              <circle cx="224" cy="182" r="2.6" fill="#9ecdf0" opacity=".7"/>
+              <circle cx="198" cy="168" r="2.2" fill="#9ecdf0" opacity=".6"/>
+              <circle cx="232" cy="164" r="2" fill="#9ecdf0" opacity=".55"/>
+              <circle cx="240" cy="196" r="1.8" fill="#9ecdf0" opacity=".5"/>
+            </g>
+            <text x="170" y="152" font-size="16" font-weight="800" fill="#1d5488" text-anchor="middle">呼吸道传染病</text>
+            <text x="170" y="274" font-size="15" font-weight="700" fill="#4f7fa8" text-anchor="middle">飞沫、空气传播</text>
+
+            <g clip-path="url(#p5clipB)">
+              <ellipse cx="452" cy="248" rx="90" ry="16" fill="#ffd9bd" opacity=".4"/>
+              <path d="M418 168 C406 166 396 174 396 186 C396 196 402 201 404 209 C406 216 413 219 419 214 C424 209 423 202 428 197 C434 191 436 182 430 174 C426 169 422 168 418 168 Z" fill="url(#p5sto)" stroke="#c1765a" stroke-width="1.5"/>
+              <path d="M402 182 C411 186 421 184 428 179" stroke="#b96a4c" stroke-width="1.5" fill="none" opacity=".32"/>
+              <path d="M403 194 C412 198 421 196 427 191" stroke="#b96a4c" stroke-width="1.5" fill="none" opacity=".3"/>
+              <path d="M406 206 C413 210 420 208 425 204" stroke="#b96a4c" stroke-width="1.5" fill="none" opacity=".28"/>
+              <ellipse cx="407" cy="180" rx="4.5" ry="8" fill="#fff" opacity=".32" transform="rotate(-22 407 180)"/>
+              <ellipse cx="421" cy="213" rx="5.4" ry="3.6" fill="#c1765a" opacity=".4" transform="rotate(28 421 213)"/>
+              <path d="M422 212 C428 218 434 211 440 214 A12 12 0 0 0 464 214 A12 12 0 0 1 488 214 A12 12 0 0 0 512 214" fill="none" stroke="url(#p5int)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M424 210 C430 216 434 209 440 212 A12 12 0 0 0 464 212 A12 12 0 0 1 488 212" fill="none" stroke="#ffe8d6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+              <ellipse cx="470" cy="186" rx="25" ry="7" fill="#ffffff" stroke="#efb287" stroke-width="2"/>
+              <path d="M453 184 C455 174 462 170 470 170 C478 170 485 174 487 184 Z" fill="#ffdcc2" stroke="#efb287" stroke-width="1.6"/>
+              <g fill="#b3402a">
+                <rect x="462" y="175" width="10" height="3.8" rx="1.9" transform="rotate(-18 467 177)"/>
+                <rect x="476" y="179" width="10" height="3.8" rx="1.9" transform="rotate(14 481 181)"/>
+                <rect x="490" y="219" width="10" height="3.8" rx="1.9" transform="rotate(12 495 221)"/>
+              </g>
+              <g stroke="#b3402a" stroke-width="1.1" stroke-linecap="round" opacity=".75">
+                <path d="M461 176 L456 179 M470 173 L474 171"/>
+                <path d="M491 220 L486 224"/>
+              </g>
+              <rect x="534" y="182" width="30" height="52" rx="6" fill="url(#p5glass)" stroke="#9fc9e0" stroke-width="2"/>
+              <path d="M536 204 H562 V228 C562 232 559 234 555 234 H543 C539 234 536 232 536 228 Z" fill="#bfe0f4" opacity=".9"/>
+              <path d="M538 204 H560" stroke="#eaf7ff" stroke-width="2"/>
+              <circle cx="544" cy="216" r="2.4" fill="#fff" opacity=".75"/>
+              <circle cx="553" cy="224" r="1.7" fill="#fff" opacity=".65"/>
+              <rect x="544" y="206" width="9" height="3.4" rx="1.7" fill="#b3402a" transform="rotate(-16 548 208)"/>
+              <path d="M553 205 L557 208" stroke="#b3402a" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
+            </g>
+            <text x="470" y="152" font-size="16" font-weight="800" fill="#a8481a" text-anchor="middle">肠道疾病</text>
+            <text x="470" y="274" font-size="15" font-weight="700" fill="#b57344" text-anchor="middle">不洁食物、生水</text>
+
+            <g filter="url(#p5sh2)">
+              <circle cx="58" cy="80" r="30" fill="#f4faff" stroke="#2f7fd1" stroke-width="2.2"/>
+              <circle cx="176" cy="72" r="30" fill="#f4faff" stroke="#2f7fd1" stroke-width="2.2"/>
+              <circle cx="170" cy="332" r="30" fill="#f2fbf3" stroke="#2e7d32" stroke-width="2.2"/>
+              <circle cx="582" cy="80" r="30" fill="#fff8f3" stroke="#ef6c33" stroke-width="2.2"/>
+              <circle cx="464" cy="72" r="30" fill="#fff8f3" stroke="#ef6c33" stroke-width="2.2"/>
+              <circle cx="470" cy="332" r="30" fill="#f2fbf3" stroke="#2e7d32" stroke-width="2.2"/>
+            </g>
+
+            <rect x="45" y="60" width="26" height="17" rx="6" fill="#ffffff" stroke="#2f7fd1" stroke-width="2"/>
+            <path d="M48 66 H68 M48 71 H68 M48 75 H68" stroke="#8fbde3" stroke-width="1.5"/>
+            <path d="M45 64 C38 62 38 76 45 74" stroke="#2f7fd1" stroke-width="1.8" fill="none"/>
+            <path d="M71 64 C78 62 78 76 71 74" stroke="#2f7fd1" stroke-width="1.8" fill="none"/>
+            <text x="58" y="99" font-size="15" font-weight="800" fill="#1d5488" text-anchor="middle">口罩</text>
+
+            <rect x="163" y="52" width="26" height="24" rx="3" fill="#ffffff" stroke="#2f7fd1" stroke-width="2"/>
+            <path d="M176 52 V76 M163 64 H189" stroke="#8fbde3" stroke-width="1.5"/>
+            <path d="M166 57 L172 62 M166 70 L172 66" stroke="#8fbde3" stroke-width="1.5"/>
+            <path d="M191 58 H198 M191 68 H196" stroke="#5aa3da" stroke-width="2" stroke-linecap="round"/>
+            <text x="176" y="91" font-size="15" font-weight="800" fill="#1d5488" text-anchor="middle">通风</text>
+
+            <circle cx="172" cy="313" r="4.6" fill="#256b2a"/>
+            <path d="M171 318 L166 328 L175 336" stroke="#256b2a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M166 328 L157 335" stroke="#256b2a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <path d="M170 322 L178 326 M170 323 L160 319" stroke="#256b2a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            <text x="170" y="351" font-size="15" font-weight="800" fill="#256b2a" text-anchor="middle">锻炼</text>
+
+            <path d="M580 52 V58 H568 V66" stroke="#ef6c33" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M578 56 H586" stroke="#ef6c33" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M568 73 Q563 80 568 83 Q573 80 568 73 Z" fill="url(#p5drop)" stroke="#7fb7dd" stroke-width="1.2"/>
+            <path d="M578 76 Q574 82 578 85 Q582 82 578 76 Z" fill="url(#p5drop)" stroke="#7fb7dd" stroke-width="1.1" opacity=".9"/>
+            <circle cx="585" cy="80" r="3" fill="#bfe0f4" stroke="#7fb7dd" stroke-width="1.1"/>
+            <circle cx="589" cy="88" r="2" fill="#bfe0f4" stroke="#7fb7dd" stroke-width="1"/>
+            <text x="582" y="102" font-size="15" font-weight="800" fill="#a8481a" text-anchor="middle">洗手</text>
+
+            <path d="M442 56 A10 13 0 0 0 462 56 Z" fill="#ffffff" stroke="#ef6c33" stroke-width="2"/>
+            <path d="M468 56 A10 13 0 0 0 488 56 Z" fill="#ffffff" stroke="#ef6c33" stroke-width="2"/>
+            <ellipse cx="452" cy="56" rx="10" ry="2.8" fill="#ffe9d6" stroke="#ef6c33" stroke-width="1.6"/>
+            <ellipse cx="478" cy="56" rx="10" ry="2.8" fill="#ffe9d6" stroke="#ef6c33" stroke-width="1.6"/>
+            <ellipse cx="452" cy="55" rx="6.4" ry="2.6" fill="#ffd9bd"/>
+            <ellipse cx="478" cy="55" rx="6.4" ry="2.6" fill="#ffd9bd"/>
+            <path d="M468 47 L490 55 M473 45 L495 53" stroke="#b57344" stroke-width="2" stroke-linecap="round"/>
+            <text x="464" y="91" font-size="15" font-weight="800" fill="#a8481a" text-anchor="middle">分餐</text>
+
+            <circle cx="470" cy="322" r="12.5" fill="#256b2a" mask="url(#p5moon)"/>
+            <path d="M486 310 l1.5 2.9 2.9 1.5 -2.9 1.5 -1.5 2.9 -1.5-2.9 -2.9-1.5 2.9-1.5 Z" fill="#4c9a52"/>
+            <path d="M487 326 l1.2 2.3 2.3 1.2 -2.3 1.2 -1.2 2.3 -1.2-2.3 -2.3-1.2 2.3-1.2 Z" fill="#4c9a52"/>
+            <text x="470" y="351" font-size="15" font-weight="800" fill="#256b2a" text-anchor="middle">睡眠</text>
+          </svg>
+          <div class="hint" id="p5tip">点右边六个按钮，把防护办法一个个点亮。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>怎么防住病菌？</span><span id="p5no">0 / 6</span></div>
+            <div class="chips">
+              <button class="chip small" data-p5="0">😷 戴口罩</button>
+              <button class="chip small" data-p5="1">开窗通风</button>
+              <button class="chip small" data-p5="2">🏃 多锻炼</button>
+              <button class="chip small" data-p5="3">👍 勤洗手</button>
+              <button class="chip small" data-p5="4">🍎 分开用餐</button>
+              <button class="chip small" data-p5="5">💤 早睡早起</button>
+            </div>
+            <div class="qitem static" id="p5info" style="margin-top:10px">
+              <div class="qhead"><span class="qno">?</span><span class="qtxt" id="p5name">点一个办法，看它挡住什么</span><span class="caret" style="opacity:0">▾</span></div>
+              <div class="ans"><div class="inner" id="p5text">病菌看不见，但我们可以挡住它。</div></div>
+            </div>
+            <div class="hint" id="p5tip2">坚持做到，器官就少生病。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>想一想</span></div>
+            <div class="qitem" id="p5q1">
+              <div class="qhead"><span class="qno">1</span><span class="qtxt">呼吸道传染病怎么传播？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">病菌藏在飞沫里，跟着空气从鼻腔钻进身体。</div></div>
+            </div>
+            <div class="qitem" id="p5q2">
+              <div class="qhead"><span class="qno">2</span><span class="qtxt">肠道疾病是怎么来的？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">吃了带病菌的不洁食物，或者喝了生水。</div></div>
+            </div>
+            <div class="qitem" id="p5q3">
+              <div class="qhead"><span class="qno">3</span><span class="qtxt">哪条最该天天坚持？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">勤洗手、常通风、戴口罩，还要多锻炼、睡好觉。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">四年级科学 · 呵护我们的器官 &nbsp;|&nbsp; 建议全屏（F11）投屏使用</footer>
+</div>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('section.page'));
+  function $(id){ return document.getElementById(id); }
+  function go(i){
+    pages.forEach(function(p, k){ p.classList.toggle('show', k === i); });
+    Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b, k){
+      b.classList.toggle('active', k === i);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b){
+    b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-go'), 10)); });
+  });
+  function markDone(i){
+    var b = nav.querySelector('[data-go="' + i + '"]');
+    if(b) b.classList.add('done');
+  }
+
+  /* ================= 1 聚焦 ================= */
+  (function(){
+    var DATA = [
+      { name:'咳嗽', text:'咽喉和气管发炎了，所以又痒又痛、咳个不停。' },
+      { name:'流鼻涕', text:'鼻腔发炎了，鼻黏膜分泌变多，鼻子就不通气。' },
+      { name:'肚子疼', text:'胃和肠不舒服，消化器官在向我们报警。' }
+    ];
+    var info = $('p0info'), nameEl = $('p0name'), textEl = $('p0text');
+    var noEl = $('p0no'), tip = $('p0tip2');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-p0]'));
+    var seen = {}, cur = -1;
+
+    function pick(i){
+      if(i === cur) return;
+      cur = i;
+      DATA.forEach(function(d, k){
+        var g = $('p0sym' + k);
+        var on = (k === i);
+        g.classList.toggle('on', on);
+        g.querySelector('.sbox').style.fill = on ? '#ffd9c2' : ['#e8f2fd','#e8f5e9','#fff1e8'][k];
+      });
+      chips.forEach(function(c, k){ c.classList.toggle('on', k === i); });
+      nameEl.textContent = DATA[i].name;
+      textEl.textContent = DATA[i].text;
+      info.classList.add('open');
+      seen[i] = true;
+      var n = Object.keys(seen).length;
+      noEl.textContent = n + ' / 3';
+      if(n === 3){
+        tip.className = 'hint ok';
+        tip.textContent = '三种不舒服都找到了原因 —— 器官真的会生病。';
+        markDone(0);
+      }else{
+        tip.className = 'hint';
+        tip.textContent = '还有 ' + (3 - n) + ' 种不舒服没点过。';
+      }
+    }
+
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){ pick(parseInt(c.getAttribute('data-p0'), 10)); });
+    });
+    DATA.forEach(function(d, k){
+      $('p0sym' + k).addEventListener('click', function(){ pick(k); });
+    });
+  })();
+
+  /* ================= 2 探索① 病症调查 ================= */
+  (function(){
+    var NAME = ['咳嗽', '流鼻涕', '肚子疼', '蛀牙', '腹泻'];
+    var cnt = [0, 0, 0, 0, 0];
+    var MAXV = 8;
+    var totalEl = $('p1total'), topEl = $('p1top'), tip = $('p1tip2');
+    var voted = {};
+
+    function draw(){
+      var total = 0, best = -1, bestN = -1;
+      for(var i = 0; i < 5; i++){
+        var n = cnt[i];
+        total += n;
+        $('p1bar' + i).style.transform = 'scaleY(' + (n / MAXV) + ')';
+        $('p1c' + i).textContent = n;
+        $('p1n' + i).textContent = n;
+        if(n > 0){
+          $('p1c' + i).setAttribute('y', Math.round(330 - 240 * (n / MAXV) - 8));
+          $('p1n' + i).className = 'v';
+        }
+        if(n > bestN){ bestN = n; best = i; }
+      }
+      totalEl.textContent = '共 ' + total + ' 票';
+      topEl.textContent = bestN > 0 ? ('最多：' + NAME[best]) : '—';
+    }
+
+    function vote(i){
+      cnt[i] += 1;
+      draw();
+      if(!voted[i]){
+        voted[i] = true;
+        var n = Object.keys(voted).length;
+        if(n === 5){
+          tip.className = 'hint ok';
+          tip.textContent = '五种症状都调查过了 —— 呼吸和消化的病症最常见。';
+          markDone(1);
+        }else{
+          tip.className = 'hint';
+          tip.textContent = '还有 ' + (5 - n) + ' 种症状没投过票。';
+        }
+      }
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll('.chip[data-p1]')).forEach(function(c){
+      c.addEventListener('click', function(){
+        var i = parseInt(c.getAttribute('data-p1'), 10);
+        vote(i);
+        c.classList.add('on');
+      });
+    });
+    $('p1reset').addEventListener('click', function(){
+      cnt = [0, 0, 0, 0, 0];
+      Array.prototype.slice.call(document.querySelectorAll('.chip[data-p1]')).forEach(function(c){
+        c.classList.remove('on');
+      });
+      draw();
+      tip.className = 'hint';
+      tip.textContent = '重新开始，再投一次票。';
+    });
+    draw();
+  })();
+
+  /* ================= 3 探索② 观察鼻腔 ================= */
+  (function(){
+    var DATA = [
+      { name:'过滤灰尘', text:'鼻毛像小栅栏，把灰尘和病菌挡在外面。' },
+      { name:'加温空气', text:'黏膜里的血管带来热量，把冷空气焐暖。' },
+      { name:'加湿空气', text:'黏膜分泌黏液，让干燥的空气变得湿润。' }
+    ];
+    var info = $('p2info'), nameEl = $('p2name'), textEl = $('p2text');
+    var noEl = $('p2no'), tip = $('p2tip2');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-p2]'));
+    var seen = {}, cur = -1;
+
+    function pick(i){
+      if(i === cur) return;
+      cur = i;
+      var hids = ['p2h0','p2h1','p2h2'];
+      var bxs = ['#e8f2fd','#fff1e8','#e8f2fd'];
+      $('p2d0').style.opacity = (i === 0) ? '1' : '.2';
+      $('p2w1').style.opacity = (i === 1) ? '1' : '.2';
+      $('p2d2').style.opacity = (i === 2) ? '1' : '.2';
+      hids.forEach(function(h, k){ $(h).style.opacity = (k === i) ? '.9' : '0'; });
+      ['p2b0','p2b1','p2b2'].forEach(function(b, k){
+        $(b).setAttribute('stroke-width', k === i ? '4.5' : '2.2');
+        $(b).setAttribute('fill', k === i ? '#ffd9c2' : bxs[k]);
+      });
+      chips.forEach(function(c, k){ c.classList.toggle('on', k === i); });
+      nameEl.textContent = DATA[i].name;
+      textEl.textContent = DATA[i].text;
+      info.classList.add('open');
+      seen[i] = true;
+      var n = Object.keys(seen).length;
+      noEl.textContent = n + ' / 3';
+      if(n === 3){
+        tip.className = 'hint ok';
+        tip.textContent = '三件事都找到了 —— 鼻腔在保护气管和肺。';
+        markDone(2);
+      }else{
+        tip.className = 'hint';
+        tip.textContent = '还有 ' + (3 - n) + ' 件事没点过。';
+      }
+    }
+
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){ pick(parseInt(c.getAttribute('data-p2'), 10)); });
+    });
+    ['p2b0','p2b1','p2b2'].forEach(function(b, k){
+      $(b).addEventListener('click', function(){ pick(k); });
+    });
+  })();
+
+  /* ================= 4 探索③ 习惯排查 ================= */
+  (function(){
+    var HAB = [
+      { t:'蒙头睡觉',     bad:true,  why:'被窝里空气不新鲜，伤呼吸器官。' },
+      { t:'饭后剧烈运动', bad:true,  why:'胃肠正忙着消化，运动会伤消化器官。' },
+      { t:'吃太烫的食物', bad:true,  why:'太烫会烫伤食管和胃。' },
+      { t:'早晚刷牙',     bad:false, why:'牙齿干净，消化第一步才顺利。' },
+      { t:'开窗通风',     bad:false, why:'空气新鲜，呼吸器官更舒服。' },
+      { t:'饭前洗手',     bad:false, why:'洗掉病菌，肠胃就少生病。' }
+    ];
+    var list = $('p3list'), noEl = $('p3no'), tip = $('p3tip2');
+    var gi = 0, bi = 0, done = 0;
+    var solved = {};
+
+    list.innerHTML = HAB.map(function(h, i){
+      return '<div class="hrow" id="p3row' + i + '">' +
+             '<span class="htxt">' + h.t + '</span>' +
+             '<button class="chip small" data-p3="' + i + '" data-v="0">✅ 护</button>' +
+             '<button class="chip small" data-p3="' + i + '" data-v="1">❌ 伤</button>' +
+             '</div>';
+    }).join('');
+
+    function judge(i, v, btn){
+      if(solved[i]) return;
+      var h = HAB[i];
+      var want = h.bad ? 1 : 0;
+      if(v !== want){
+        btn.classList.add('shake');
+        setTimeout(function(){ btn.classList.remove('shake'); }, 360);
+        $('p3row' + i).classList.add('miss');
+        tip.className = 'hint bad';
+        tip.textContent = '再想一想：' + h.t + '对器官好吗？';
+        return;
+      }
+      solved[i] = true;
+      done += 1;
+      var row = $('p3row' + i);
+      row.classList.remove('miss');
+      row.classList.add('solved');
+      Array.prototype.slice.call(row.querySelectorAll('button')).forEach(function(b){ b.disabled = true; });
+      var slot = h.bad ? ('p3b' + (bi++)) : ('p3g' + (gi++));
+      $(slot).textContent = h.t;
+      $(slot).setAttribute('fill', h.bad ? '#a33122' : '#256b2a');
+      tip.className = 'hint';
+      tip.textContent = h.why;
+      noEl.textContent = done + ' / 6';
+      if(done === 6){
+        tip.className = 'hint ok';
+        tip.textContent = '六个习惯全部分类完成 —— 坏习惯要改掉。';
+        markDone(3);
+      }
+    }
+
+    Array.prototype.slice.call(list.querySelectorAll('.chip[data-p3]')).forEach(function(b){
+      b.addEventListener('click', function(){
+        judge(parseInt(b.getAttribute('data-p3'), 10), parseInt(b.getAttribute('data-v'), 10), b);
+      });
+    });
+    noEl.textContent = '0 / 6';
+  })();
+
+  /* ================= 5 研讨 ================= */
+  (function(){
+    var items = [$('p4q1'), $('p4q2'), $('p4q3')], tip = $('p4tip'), opened = {};
+    items.forEach(function(it, k){
+      it.querySelector('.qhead').addEventListener('click', function(){
+        it.classList.toggle('open');
+        if(it.classList.contains('open')) opened[k] = true;
+        var n = Object.keys(opened).length;
+        if(n === 3){
+          tip.className = 'hint ok';
+          tip.textContent = '三题都说清楚了 —— 呵护方法也总结好了。';
+          markDone(4);
+        }else{
+          tip.className = 'hint';
+          tip.textContent = '还有 ' + (3 - n) + ' 题没点开。';
+        }
+      });
+    });
+  })();
+
+  /* ================= 6 拓展 疾病预防 ================= */
+  (function(){
+    var DATA = [
+      { name:'😷 戴口罩',     text:'挡住飞沫和病菌，呼吸道传染病少找你。' },
+      { name:'开窗通风',   text:'把屋里的病菌吹走，空气保持新鲜。' },
+      { name:'🏃 多锻炼',     text:'增强免疫力，身体更抗病。' },
+      { name:'👍 勤洗手',     text:'洗掉手上的病菌，肠胃就少生病。' },
+      { name:'🍎 分开用餐',   text:'不共用碗筷，病菌不互相传染。' },
+      { name:'💤 早睡早起',   text:'作息规律，身体抵抗力更强。' }
+    ];
+    var info = $('p5info'), nameEl = $('p5name'), textEl = $('p5text');
+    var noEl = $('p5no'), tip = $('p5tip2');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-p5]'));
+    var seen = {}, cur = -1;
+
+    function pick(i){
+      if(i === cur) return;
+      cur = i;
+      seen[i] = true;
+      chips.forEach(function(c, k){ c.classList.toggle('on', k === i); });
+      DATA.forEach(function(d, k){
+        $('p5h' + k).style.opacity = (k === i) ? '.95' : '0';
+      });
+      nameEl.textContent = DATA[i].name;
+      textEl.textContent = DATA[i].text;
+      info.classList.add('open');
+      var n = Object.keys(seen).length;
+      noEl.textContent = n + ' / 6';
+      if(n === 6){
+        tip.className = 'hint ok';
+        tip.textContent = '六条防护都记住了 —— 器官就有人守着。';
+        markDone(5);
+      }else{
+        tip.className = 'hint';
+        tip.textContent = '还有 ' + (6 - n) + ' 个办法没点亮。';
+      }
+    }
+
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){ pick(parseInt(c.getAttribute('data-p5'), 10)); });
+    });
+    DATA.forEach(function(d, k){
+      $('p5h' + k).addEventListener('click', function(){ pick(k); });
+    });
+  })();
+
+  go(0);
+})();
+</script>
+</body>
+</html>

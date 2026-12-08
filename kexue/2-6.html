@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胃和小肠里的变化 · 四年级科学互动课件</title>
+<style>
+  :root{
+    --green:#2e7d32;
+    --green-2:#4caf50;
+    --green-soft:#e8f5e9;
+    --orange:#ef6c33;
+    --orange-soft:#fff1e8;
+    --blue:#2f7fd1;
+    --blue-soft:#e8f2fd;
+    --red:#d64533;
+    --red-soft:#fdeceb;
+    --ink:#20302a;
+    --ink-2:#5b6b64;
+    --line:#dfe8e2;
+    --card:#ffffff;
+    --bg:#f4f8fb;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(30,60,90,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 10% -10%, #e6f0fb 0%, rgba(230,240,251,0) 62%),
+      radial-gradient(900px 480px at 94% 4%, #fdeee2 0%, rgba(253,238,226,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{max-width:1340px;margin:0 auto;padding:20px 20px 58px;}
+  @media(min-width:1500px){.wrap{max-width:1580px;}}
+  @media(min-width:1920px){.wrap{max-width:1800px;}}
+
+  header.top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#2464a8,#2f7fd1 55%,#59b0e8);
+    color:#fff;border-radius:22px;padding:18px 24px;
+    box-shadow:0 10px 26px rgba(36,100,168,.24);
+  }
+  .unit-no{
+    width:56px;height:56px;flex:none;border-radius:16px;
+    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;line-height:1;
+  }
+  .top h1{margin:0;font-size:26px;letter-spacing:1px;}
+  .top p{margin:4px 0 0;font-size:16px;opacity:.92;letter-spacing:.3px;}
+  .top .spacer{flex:1;}
+  .top .pill{background:rgba(255,255,255,.22);color:#fff;font-weight:700;}
+
+  nav.steps{
+    display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;
+    box-shadow:var(--shadow);
+  }
+  nav.steps button{
+    flex:1 1 128px;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:16.5px;font-weight:700;
+    padding:13px 8px;border-radius:12px;cursor:pointer;
+    transition:.18s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  nav.steps button .dot{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:#eef3ef;color:#8a9a92;font-size:15px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  nav.steps button:hover{background:#f2f8fd;color:var(--blue);}
+  nav.steps button.active{background:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(47,127,209,.28);}
+  nav.steps button.active .dot{background:rgba(255,255,255,.28);color:#fff;}
+  nav.steps button.done .dot{background:var(--orange);color:#fff;}
+
+  section.page{display:none;}
+  section.page.show{display:block;animation:fade .34s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .card h2{
+    margin:0 0 14px;font-size:22px;display:flex;align-items:center;gap:10px;
+    color:var(--blue);flex-wrap:wrap;
+  }
+  .card h2 .badge{
+    font-size:15px;font-weight:800;color:#fff;background:var(--blue);
+    border-radius:8px;padding:4px 11px;letter-spacing:.5px;flex:none;
+  }
+  .card h2 .badge.o{background:var(--orange);}
+  .card h2 .badge.g{background:var(--green);}
+  .card h2 .pill{margin-left:auto;}
+
+  .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start;}
+  .grid2.eq{grid-template-columns:1fr 1fr;}
+  @media(max-width:920px){.grid2{grid-template-columns:1fr;}}
+
+  .stage{
+    background:linear-gradient(180deg,#fbfdfe,#eef6fb);
+    border:1px solid var(--line);border-radius:14px;padding:6px;
+  }
+  .stage svg{display:block;width:100%;height:auto;}
+  .stage .hint{margin:8px 2px 4px;}
+
+  .panel{background:#f7fbfe;border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .panel + .panel{margin-top:12px;}
+  .panel .lbl{font-size:15.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+
+  button.btn{
+    font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:12px;
+    padding:13px 20px;cursor:pointer;transition:.16s;color:#fff;background:var(--blue);
+    box-shadow:0 4px 12px rgba(47,127,209,.24);
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(47,127,209,.3);}
+  button.btn:active{transform:translateY(0);}
+  button.btn:disabled{background:#c9d5cd;box-shadow:none;cursor:not-allowed;transform:none;}
+  button.btn.o{background:var(--orange);box-shadow:0 4px 12px rgba(239,108,51,.26);}
+  button.btn.g{background:var(--green);box-shadow:0 4px 12px rgba(46,125,50,.24);}
+  button.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid #bdd8ee;box-shadow:none;}
+  button.btn.ghost:hover{background:#f2f8fd;}
+  button.btn.o:disabled,button.btn.g:disabled{background:#c9d5cd;background-image:none;color:#fff;box-shadow:none;cursor:not-allowed;transform:none;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .readout.three{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:920px){.readout.three{grid-template-columns:1fr 1fr;}}
+  .readout .it{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:center;}
+  .readout .it .k{font-size:15px;color:var(--ink-2);}
+  .readout .it .v{font-size:22px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;}
+  .readout .it .v.o{color:var(--orange);}
+  .readout .it .v.g{color:var(--green);}
+  .readout .it .v.txt{font-size:17px;}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;
+    background:linear-gradient(90deg,#cfdced,#eef3f8);outline:none;cursor:pointer;margin-top:4px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:4px solid var(--orange);cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+
+  .hint{
+    border-radius:12px;padding:12px 15px;font-size:16px;margin-top:12px;
+    background:var(--blue-soft);border-left:4px solid var(--blue);color:#1d5488;
+  }
+  .hint.ok{background:var(--green-soft);border-left-color:var(--green);color:#256b2a;}
+  .hint.warn{background:var(--orange-soft);border-left-color:var(--orange);color:#a8481a;}
+  .hint.bad{background:var(--red-soft);border-left-color:var(--red);color:#a33122;}
+
+  .qitem{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;background:#fff;}
+  .qitem .qhead{
+    display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer;
+    background:#f7fbfe;transition:.16s;
+  }
+  .qitem .qhead:hover{background:#eef6fd;}
+  .qitem .qno{
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-top:2px;
+  }
+  .qitem .qtxt{flex:1;font-size:18px;font-weight:700;}
+  .qitem .caret{color:#9db3c5;font-size:15px;margin-top:4px;transition:.24s;}
+  .qitem.open .caret{transform:rotate(180deg);}
+  .qitem .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#f6fbfd;border-top:0 solid var(--line);}
+  .qitem.open .ans{max-height:900px;border-top:1px solid var(--line);}
+  .qitem .ans .inner{padding:14px 18px 18px 54px;font-size:16.5px;line-height:1.75;color:#26485f;}
+  .qitem .ans .inner b{color:var(--blue);}
+
+  .pill{
+    display:inline-block;font-size:15px;font-weight:700;padding:5px 13px;border-radius:999px;
+    background:var(--blue-soft);color:#1d5488;margin:0 6px 6px 0;
+  }
+  .pill.o{background:var(--orange-soft);color:#a8481a;}
+  .pill.g{background:var(--green-soft);color:#2b7030;}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{
+    font-family:inherit;font-size:16.5px;font-weight:700;border:1.5px solid #cddce6;background:#fff;
+    color:var(--ink-2);border-radius:999px;padding:9px 16px;cursor:pointer;transition:.16s;
+  }
+  .chip:hover{border-color:var(--blue);color:var(--blue);}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(47,127,209,.24);}
+  .chip.small{font-size:15.5px;padding:6px 13px;}
+  .chip.good{background:var(--green);border-color:var(--green);color:#fff;}
+  .chip.bad{border-color:var(--red);background:var(--red-soft);color:var(--red);}
+  .chip.shake{animation:shake .34s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}
+  }
+
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:16px;}
+  .kv:last-child{border-bottom:0;}
+  .kv b{color:var(--blue);flex:none;}
+
+  .rec{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px;table-layout:fixed;}
+  .rec th,.rec td{border:1px solid #cddce6;padding:10px 11px;text-align:left;vertical-align:top;word-break:break-word;}
+  .rec th{background:#eaf4fd;color:#1d5488;font-weight:700;font-size:15.5px;text-align:center;}
+  .rec td{min-height:64px;font-size:15.5px;line-height:1.7;color:var(--ink-2);}
+  .rec td.filled{background:#f7fbff;color:var(--ink);font-weight:600;}
+
+  /* 呼吸器官可点区域 */
+  .org{cursor:pointer;}
+  .org .shape{transition:fill .2s,stroke .2s;}
+  .org .lead{stroke:#c3d3df;stroke-width:2;stroke-dasharray:4 4;transition:stroke .2s;}
+  .org .orglabel{font-size:16px;font-weight:700;fill:#8496a3;transition:fill .2s;}
+  .org.on .lead{stroke:var(--blue);stroke-dasharray:none;}
+  .org.on .orglabel{fill:var(--blue);}
+  .org.dim{opacity:.94;}
+  /* 纯展示的问答卡（不可点，别让它看着像能点） */
+  .qitem.static .qhead{cursor:default;}
+  .qitem.static .qhead:hover{background:#f7fbfe;}
+
+  footer.foot{text-align:center;color:#93a3b0;font-size:15px;margin-top:26px;}
+
+  /* ===== 2.6《胃和小肠里的变化》追加类 ===== */
+  .rec.small th,.rec.small td{font-size:15px;padding:8px 9px;}
+  .stage .hint.tight{margin:6px 2px 2px;font-size:15.5px;}
+  .mini-note{font-size:15px;color:var(--ink-2);margin:6px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="unit-no">6</div>
+    <div>
+      <h1>胃和小肠里的变化</h1>
+      <p>四年级科学 · 第二单元 呼吸与消化</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill">口腔 → 食道 → 胃 → 小肠</span>
+  </header>
+
+  <nav class="steps" id="nav">
+    <button data-go="0"><span class="dot">1</span>聚焦</button>
+    <button data-go="1"><span class="dot">2</span>探索① 画一画</button>
+    <button data-go="2"><span class="dot">3</span>探索② 模拟胃</button>
+    <button data-go="3"><span class="dot">4</span>探索③ 小肠多长</button>
+    <button data-go="4"><span class="dot">5</span>研讨</button>
+    <button data-go="5"><span class="dot">6</span>拓展 牛和鸡</button>
+  </nav>
+
+  <!-- ==================== 1 聚焦 ==================== -->
+  <section class="page show" data-page="0">
+    <div class="card">
+      <h2><span class="badge">聚焦</span>食物离开口腔后，去了哪里？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p0svg">
+            <defs>
+              <linearGradient id="p0bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#e9f2f9"/>
+              </linearGradient>
+              <linearGradient id="p0skin" x1=".1" y1="0" x2=".9" y2="1">
+                <stop offset="0%" stop-color="#fdf0e7"/><stop offset="50%" stop-color="#f8ddc8"/>
+                <stop offset="100%" stop-color="#eec3a4"/>
+              </linearGradient>
+              <linearGradient id="p0sto" x1=".1" y1="0" x2=".95" y2="1">
+                <stop offset="0%" stop-color="#ffdcc0"/><stop offset="40%" stop-color="#eda87e"/>
+                <stop offset="80%" stop-color="#d2855b"/><stop offset="100%" stop-color="#b96a45"/>
+              </linearGradient>
+              <linearGradient id="p0gut" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9cfaa"/><stop offset="55%" stop-color="#e2a273"/>
+                <stop offset="100%" stop-color="#c07f4f"/>
+              </linearGradient>
+              <linearGradient id="p0col" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#dcbb97"/><stop offset="100%" stop-color="#ab7e55"/>
+              </linearGradient>
+              <filter id="p0sh" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="1.2" dy="2.2" stdDeviation="2" flood-color="#8a4a24" flood-opacity=".28"/>
+              </filter>
+              <clipPath id="p0clip">
+                <path d="M300 100C266 100 244 106 236 124C229 142 231 172 235 200C239 230 247 258 249 288C251 320 246 360 245 396L355 396C354 360 349 320 351 288C353 258 361 230 365 200C369 172 371 142 364 124C356 106 334 100 300 100Z"/>
+              </clipPath>
+            </defs>
+            <rect width="640" height="400" fill="url(#p0bg)"/>
+
+            <path d="M250 126 C232 142 224 172 223 204 C222 234 226 264 230 290" fill="none" stroke="#d6a183" stroke-width="25" stroke-linecap="round"/>
+            <path d="M250 126 C232 142 224 172 223 204 C222 234 226 264 230 290" fill="none" stroke="#f7dcc6" stroke-width="21" stroke-linecap="round"/>
+            <ellipse cx="231" cy="297" rx="10.5" ry="12.5" fill="#f7dcc6" stroke="#d6a183" stroke-width="1.8" transform="rotate(6 231 297)"/>
+            <path d="M350 126 C368 142 376 172 377 204 C378 234 374 264 370 290" fill="none" stroke="#d6a183" stroke-width="25" stroke-linecap="round"/>
+            <path d="M350 126 C368 142 376 172 377 204 C378 234 374 264 370 290" fill="none" stroke="#f7dcc6" stroke-width="21" stroke-linecap="round"/>
+            <ellipse cx="369" cy="297" rx="10.5" ry="12.5" fill="#f7dcc6" stroke="#d6a183" stroke-width="1.8" transform="rotate(-6 369 297)"/>
+
+            <path d="M300 100C266 100 244 106 236 124C229 142 231 172 235 200C239 230 247 258 249 288C251 320 246 360 245 396L355 396C354 360 349 320 351 288C353 258 361 230 365 200C369 172 371 142 364 124C356 106 334 100 300 100Z"
+                  fill="url(#p0skin)" stroke="#d6a183" stroke-width="2"/>
+            <path d="M236 124C229 142 231 172 235 200C239 230 247 258 249 288C251 320 246 360 245 396"
+                  fill="none" stroke="#dfae8e" stroke-width="9" opacity=".3"/>
+            <path d="M364 124C371 142 369 172 365 200C361 230 353 258 351 288C349 320 354 360 355 396"
+                  fill="none" stroke="#dfae8e" stroke-width="9" opacity=".3"/>
+            <rect x="285" y="70" width="30" height="36" rx="12" fill="#f6d2b4"/>
+            <path d="M287 96C292 92 308 92 313 96" stroke="#e2b393" stroke-width="1.4" fill="none" opacity=".55"/>
+            <ellipse cx="300" cy="48" rx="30" ry="34" fill="url(#p0skin)" stroke="#d6a183" stroke-width="1.8"/>
+            <path d="M270 46C270 17 330 17 330 46C330 31 317 22 300 22C283 22 270 31 270 46Z" fill="#4a3a2e"/>
+            <ellipse cx="290" cy="48" rx="4.4" ry="2.9" fill="#fff"/>
+            <ellipse cx="310" cy="48" rx="4.4" ry="2.9" fill="#fff"/>
+            <circle cx="290.6" cy="48.4" r="2.1" fill="#3a2b22"/>
+            <circle cx="310.6" cy="48.4" r="2.1" fill="#3a2b22"/>
+            <path d="M295 61Q300 65 305 61" stroke="#c9765f" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+            <g clip-path="url(#p0clip)">
+              <path d="M300 104L300 158" stroke="#efb992" stroke-width="10" stroke-linecap="round"/>
+              <path d="M300 104L300 158" stroke="#ffe8d6" stroke-width="3.2" stroke-linecap="round"/>
+
+              <path d="M266 348L266 252Q302 264 340 252L340 342Q340 360 326 372"
+                    fill="none" stroke="url(#p0col)" stroke-width="15" stroke-linecap="round"/>
+              <path d="M266 348L266 252Q302 264 340 252L340 342Q340 360 326 372"
+                    fill="none" stroke="#f4dabb" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+              <g stroke="#9c7046" stroke-width="1.5" opacity=".38" stroke-linecap="round">
+                <path d="M260 282L272 284"/><path d="M259 304L271 306"/><path d="M259 326L271 328"/>
+                <path d="M334 282L346 284"/><path d="M334 304L346 306"/><path d="M334 326L346 328"/>
+                <path d="M288 244L287 257"/><path d="M310 247L311 260"/><path d="M330 246L332 259"/>
+              </g>
+
+              <path d="M304 262C290 264 281 272 285 280C289 288 301 288 307 282C313 276 309 266 299 266C289 266 283 276 289 284C297 294 311 294 317 286C323 278 319 268 309 268C299 268 293 278 299 288C305 298 319 300 323 310C327 322 315 330 301 328C287 326 279 334 285 344C291 354 307 356 317 350"
+                    fill="none" stroke="url(#p0gut)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M304 262C290 264 281 272 285 280C289 288 301 288 307 282C313 276 309 266 299 266C289 266 283 276 289 284C297 294 311 294 317 286C323 278 319 268 309 268C299 268 293 278 299 288C305 298 319 300 323 310C327 322 315 330 301 328C287 326 279 334 285 344C291 354 307 356 317 350"
+                    fill="none" stroke="#ffe4cd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+
+              <path d="M300 150C290 140 272 140 262 152C252 164 250 184 254 202C258 218 272 226 288 222C300 219 306 212 306 202C306 186 304 164 300 150Z"
+                    fill="url(#p0sto)" stroke="#a85f3a" stroke-width="1.8" filter="url(#p0sh)"/>
+              <g stroke="#9e5732" stroke-width="1.2" fill="none" opacity=".3" stroke-linecap="round">
+                <path d="M257 168C264 165 272 165 278 168"/>
+                <path d="M254 184C262 180 272 180 280 184"/>
+                <path d="M255 200C263 196 273 197 281 201"/>
+                <path d="M262 214C269 211 277 212 284 216"/>
+              </g>
+              <ellipse cx="266" cy="168" rx="6" ry="10" fill="#fff" opacity=".3" transform="rotate(-24 266 168)"/>
+              <path d="M302 208C312 212 318 220 316 228" fill="none" stroke="#d2855b" stroke-width="13" stroke-linecap="round"/>
+              <ellipse cx="316" cy="228" rx="9" ry="5.4" fill="#cf7d4c" stroke="#a85f3a" stroke-width="1.4"/>
+              <path d="M317 230C330 234 336 244 332 254C328 263 314 265 304 261"
+                    fill="none" stroke="url(#p0gut)" stroke-width="8.5" stroke-linecap="round"/>
+            </g>
+
+            <g id="p0food" style="transform-box:view-box;transform-origin:300px 64px;">
+              <ellipse cx="300" cy="64" rx="8" ry="6.6" fill="#f0a35a" stroke="#c9501c" stroke-width="1.8"/>
+              <ellipse cx="297.6" cy="62" rx="2.2" ry="1.6" fill="#fff" opacity=".55"/>
+            </g>
+
+            <path d="M332 50L398 58" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="404" y="63" font-size="16" font-weight="700" fill="#5b6b64">口腔 · 咽下食物</text>
+            <path d="M310 128L398 130" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="404" y="135" font-size="16" font-weight="700" fill="#5b6b64">食道</text>
+            <path d="M310 186L398 186" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="404" y="191" font-size="16" font-weight="700" fill="#a2703f">胃</text>
+            <path d="M336 296L398 298" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="404" y="303" font-size="16" font-weight="700" fill="#a2703f">小肠</text>
+            <path d="M346 340L398 350" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="404" y="355" font-size="16" font-weight="700" fill="#8a7a63">大肠</text>
+          </svg>
+          <div class="hint" id="p0tip">先点"咽下去"，看看食物先到哪里。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>让食物走一趟</span><span id="p0state">还没出发</span></div>
+            <div class="btnrow">
+              <button class="btn" id="p0go1">✅ 咽下去</button>
+              <button class="btn o" id="p0go2" disabled>🌀 送到小肠</button>
+            </div>
+            <div class="hint" id="p0tip3">食物旅行要有顺序，一步一步来。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>带着两个问题去探索</span></div>
+            <div class="qitem" id="p0q1">
+              <div class="qhead"><span class="qno">1</span><span class="qtxt">食物离开口腔后先到哪里？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">食物顺着 <b>食道</b> 滑下去，先进入 <b>胃</b>。</div></div>
+            </div>
+            <div class="qitem" id="p0q2">
+              <div class="qhead"><span class="qno">2</span><span class="qtxt">胃之后再往前走，是哪里？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">在胃里变成糊状 <b>食糜</b>，再送进 <b>小肠</b>。</div></div>
+            </div>
+            <div class="hint" id="p0tip2">两题都想一想，再点上面的按钮。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2 探索① 画一画、猜一猜 ==================== -->
+  <section class="page" data-page="1">
+    <div class="card">
+      <h2><span class="badge">探索①</span>画一画、猜一猜：胃和小肠在哪里？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p1svg">
+            <defs>
+              <linearGradient id="p1bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#e9f2f9"/>
+              </linearGradient>
+              <linearGradient id="p1skin" x1=".1" y1="0" x2=".9" y2="1">
+                <stop offset="0%" stop-color="#fdf0e7"/><stop offset="50%" stop-color="#f8ddc8"/>
+                <stop offset="100%" stop-color="#eec3a4"/>
+              </linearGradient>
+              <linearGradient id="p1sto" x1=".1" y1="0" x2=".95" y2="1">
+                <stop offset="0%" stop-color="#ffdcc0"/><stop offset="40%" stop-color="#eda87e"/>
+                <stop offset="80%" stop-color="#d2855b"/><stop offset="100%" stop-color="#b96a45"/>
+              </linearGradient>
+              <linearGradient id="p1gut" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9cfaa"/><stop offset="55%" stop-color="#e2a273"/>
+                <stop offset="100%" stop-color="#c07f4f"/>
+              </linearGradient>
+              <filter id="p1sh" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="1.2" dy="2.2" stdDeviation="2" flood-color="#8a4a24" flood-opacity=".28"/>
+              </filter>
+              <clipPath id="p1clip">
+                <path d="M300 100C266 100 244 106 236 124C229 142 231 172 235 200C239 230 247 258 249 288C251 320 246 360 245 396L355 396C354 360 349 320 351 288C353 258 361 230 365 200C369 172 371 142 364 124C356 106 334 100 300 100Z"/>
+              </clipPath>
+            </defs>
+            <rect width="640" height="400" fill="url(#p1bg)"/>
+
+            <path d="M250 126 C232 142 224 172 223 204 C222 234 226 264 230 290" fill="none" stroke="#d6a183" stroke-width="25" stroke-linecap="round"/>
+            <path d="M250 126 C232 142 224 172 223 204 C222 234 226 264 230 290" fill="none" stroke="#f7dcc6" stroke-width="21" stroke-linecap="round"/>
+            <ellipse cx="231" cy="297" rx="10.5" ry="12.5" fill="#f7dcc6" stroke="#d6a183" stroke-width="1.8" transform="rotate(6 231 297)"/>
+            <path d="M350 126 C368 142 376 172 377 204 C378 234 374 264 370 290" fill="none" stroke="#d6a183" stroke-width="25" stroke-linecap="round"/>
+            <path d="M350 126 C368 142 376 172 377 204 C378 234 374 264 370 290" fill="none" stroke="#f7dcc6" stroke-width="21" stroke-linecap="round"/>
+            <ellipse cx="369" cy="297" rx="10.5" ry="12.5" fill="#f7dcc6" stroke="#d6a183" stroke-width="1.8" transform="rotate(-6 369 297)"/>
+
+            <path d="M300 100C266 100 244 106 236 124C229 142 231 172 235 200C239 230 247 258 249 288C251 320 246 360 245 396L355 396C354 360 349 320 351 288C353 258 361 230 365 200C369 172 371 142 364 124C356 106 334 100 300 100Z"
+                  fill="url(#p1skin)" stroke="#d6a183" stroke-width="2"/>
+            <path d="M236 124C229 142 231 172 235 200C239 230 247 258 249 288C251 320 246 360 245 396"
+                  fill="none" stroke="#dfae8e" stroke-width="9" opacity=".3"/>
+            <path d="M364 124C371 142 369 172 365 200C361 230 353 258 351 288C349 320 354 360 355 396"
+                  fill="none" stroke="#dfae8e" stroke-width="9" opacity=".3"/>
+            <rect x="285" y="70" width="30" height="36" rx="12" fill="#f6d2b4"/>
+            <path d="M287 96C292 92 308 92 313 96" stroke="#e2b393" stroke-width="1.4" fill="none" opacity=".55"/>
+            <ellipse cx="300" cy="48" rx="30" ry="34" fill="url(#p1skin)" stroke="#d6a183" stroke-width="1.8"/>
+            <path d="M270 46C270 17 330 17 330 46C330 31 317 22 300 22C283 22 270 31 270 46Z" fill="#4a3a2e"/>
+            <ellipse cx="290" cy="48" rx="4.4" ry="2.9" fill="#fff"/>
+            <ellipse cx="310" cy="48" rx="4.4" ry="2.9" fill="#fff"/>
+            <circle cx="290.6" cy="48.4" r="2.1" fill="#3a2b22"/>
+            <circle cx="310.6" cy="48.4" r="2.1" fill="#3a2b22"/>
+            <path d="M295 61Q300 65 305 61" stroke="#c9765f" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M300 104L300 158" stroke="#efb992" stroke-width="10" stroke-linecap="round"/>
+
+            <g id="p1guessG" opacity="1" clip-path="url(#p1clip)">
+              <path d="M300 150C290 140 272 140 262 152C252 164 250 184 254 202C258 218 272 226 288 222C300 219 306 212 306 202C306 186 304 164 300 150Z"
+                    fill="#ffffff" fill-opacity=".55" stroke="#9db3c5" stroke-width="3" stroke-dasharray="9 7"/>
+              <path d="M304 262C290 264 281 272 285 280C289 288 301 288 307 282C313 276 309 266 299 266C289 266 283 276 289 284C297 294 311 294 317 286C323 278 319 268 309 268C299 268 293 278 299 288C305 298 319 300 323 310C327 322 315 330 301 328C287 326 279 334 285 344C291 354 307 356 317 350"
+                    fill="none" stroke="#9db3c5" stroke-width="9" stroke-dasharray="9 7" stroke-linecap="round"/>
+              <text x="279" y="192" font-size="30" font-weight="800" fill="#a8bccb" text-anchor="middle">?</text>
+              <text x="302" y="310" font-size="30" font-weight="800" fill="#a8bccb" text-anchor="middle">?</text>
+            </g>
+
+            <g id="p1realG" opacity="0" clip-path="url(#p1clip)">
+              <path d="M304 262C290 264 281 272 285 280C289 288 301 288 307 282C313 276 309 266 299 266C289 266 283 276 289 284C297 294 311 294 317 286C323 278 319 268 309 268C299 268 293 278 299 288C305 298 319 300 323 310C327 322 315 330 301 328C287 326 279 334 285 344C291 354 307 356 317 350"
+                    fill="none" stroke="url(#p1gut)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M304 262C290 264 281 272 285 280C289 288 301 288 307 282C313 276 309 266 299 266C289 266 283 276 289 284C297 294 311 294 317 286C323 278 319 268 309 268C299 268 293 278 299 288C305 298 319 300 323 310C327 322 315 330 301 328C287 326 279 334 285 344C291 354 307 356 317 350"
+                    fill="none" stroke="#ffe4cd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+              <path d="M300 150C290 140 272 140 262 152C252 164 250 184 254 202C258 218 272 226 288 222C300 219 306 212 306 202C306 186 304 164 300 150Z"
+                    fill="url(#p1sto)" stroke="#a85f3a" stroke-width="1.8" filter="url(#p1sh)"/>
+              <g stroke="#9e5732" stroke-width="1.2" fill="none" opacity=".3" stroke-linecap="round">
+                <path d="M257 168C264 165 272 165 278 168"/>
+                <path d="M254 184C262 180 272 180 280 184"/>
+                <path d="M255 200C263 196 273 197 281 201"/>
+                <path d="M262 214C269 211 277 212 284 216"/>
+              </g>
+              <ellipse cx="266" cy="168" rx="6" ry="10" fill="#fff" opacity=".3" transform="rotate(-24 266 168)"/>
+              <path d="M302 208C312 212 318 220 316 228" fill="none" stroke="#d2855b" stroke-width="13" stroke-linecap="round"/>
+              <ellipse cx="316" cy="228" rx="9" ry="5.4" fill="#cf7d4c" stroke="#a85f3a" stroke-width="1.4"/>
+              <path d="M317 230C330 234 336 244 332 254C328 263 314 265 304 261"
+                    fill="none" stroke="url(#p1gut)" stroke-width="8.5" stroke-linecap="round"/>
+            </g>
+
+            <g id="p1lead" opacity="0">
+              <path d="M310 186L398 186" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="404" y="191" font-size="16" font-weight="700" fill="#a2703f">胃 · 像个大袋子</text>
+              <path d="M336 300L398 302" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="404" y="307" font-size="16" font-weight="700" fill="#a2703f">小肠 · 又细又长</text>
+            </g>
+
+            <text x="24" y="34" font-size="16.5" font-weight="700" fill="#5b6b64">先画一画，再猜一猜</text>
+            <text x="24" y="388" font-size="16" font-weight="700" fill="#5b6b64">画好后，比一比谁猜得准。</text>
+          </svg>
+          <div class="hint" id="p1tip">在记录单上画出你猜的胃和小肠。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>猜完了，再揭晓</span></div>
+            <div class="btnrow">
+              <button class="btn g" id="p1reveal">✅ 揭晓胃和小肠的位置</button>
+            </div>
+            <div class="hint" id="p1tip3">不着急改答案，先保留自己的想法。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>我的猜想记录单</span><span id="p1no">0 / 3</span></div>
+            <div class="qitem" id="p1c1">
+              <div class="qhead"><span class="qno">1</span><span class="qtxt">胃长什么样子？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">猜想：像一个大袋子，能装下食物。</div></div>
+            </div>
+            <div class="qitem" id="p1c2">
+              <div class="qhead"><span class="qno">2</span><span class="qtxt">食物进到胃里会怎样？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">猜想：会被揉碎，变成软软的糊糊。</div></div>
+            </div>
+            <div class="qitem" id="p1c3">
+              <div class="qhead"><span class="qno">3</span><span class="qtxt">小肠长什么样子？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">猜想：又细又长，弯弯曲曲盘在肚子里。</div></div>
+            </div>
+            <div class="hint" id="p1tip2">三张猜想卡都点开，就去验证。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 探索② 模拟胃的工作 ==================== -->
+  <section class="page" data-page="2">
+    <div class="card">
+      <h2><span class="badge">探索②</span>塑料袋 + 揉捏，模拟胃的工作</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p2svg">
+            <defs>
+              <linearGradient id="p2bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#e9f2f9"/>
+              </linearGradient>
+              <linearGradient id="p2water" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d3ecfc"/><stop offset="100%" stop-color="#a6d2ee"/>
+              </linearGradient>
+              <linearGradient id="p2film" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/>
+                <stop offset="40%" stop-color="#e8f5fd" stop-opacity=".3"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity=".75"/>
+              </linearGradient>
+              <linearGradient id="p2skin2" x1=".2" y1="0" x2=".9" y2="1">
+                <stop offset="0%" stop-color="#fbdfc4"/><stop offset="100%" stop-color="#e9bb91"/>
+              </linearGradient>
+              <g id="p2handShape">
+                <path d="M-24 220C0 217 24 219 42 226C54 231 60 240 60 250C60 260 54 269 42 274C24 281 0 283-24 280Z"
+                      fill="#f2cca6" stroke="#d3a276" stroke-width="2"/>
+                <path d="M54 216C84 204 114 216 122 242C130 268 112 292 84 292C64 292 54 274 54 254C54 234 50 226 54 216Z"
+                      fill="url(#p2skin2)" stroke="#d3a276" stroke-width="2"/>
+                <g fill="#fae0c2" stroke="#d3a276" stroke-width="1.8">
+                  <rect x="112" y="210" width="66" height="17" rx="8.5" transform="rotate(-6 112 218)"/>
+                  <rect x="116" y="232" width="76" height="17" rx="8.5" transform="rotate(-2 116 240)"/>
+                  <rect x="116" y="254" width="74" height="17" rx="8.5" transform="rotate(2 116 262)"/>
+                  <rect x="110" y="276" width="62" height="17" rx="8.5" transform="rotate(6 110 284)"/>
+                </g>
+                <rect x="84" y="272" width="58" height="20" rx="10" transform="rotate(20 84 282)"
+                      fill="#fbe3c8" stroke="#d3a276" stroke-width="1.8"/>
+                <path d="M60 286C74 296 92 294 100 284" fill="none" stroke="#c9976c" stroke-width="1.6" opacity=".55"/>
+              </g>
+            </defs>
+            <rect width="640" height="400" fill="url(#p2bg)"/>
+
+            <ellipse cx="250" cy="342" rx="92" ry="12" fill="#cddfec" opacity=".5"/>
+
+            <g id="p2bag" style="transform-box:view-box;transform-origin:250px 230px;">
+              <path d="M214 114C200 150 190 200 188 240C186 280 190 314 202 330C216 344 284 344 298 330C310 314 314 280 312 240C310 200 300 150 286 114Z"
+                    fill="url(#p2film)" stroke="#9cc4dd" stroke-width="2.6"/>
+              <path d="M190 200Q250 192 310 200L312 242C314 282 308 316 296 330C284 342 216 342 204 330C192 316 186 282 188 242Z"
+                    fill="url(#p2water)" opacity=".92"/>
+              <path d="M190 200Q250 192 310 200" fill="none" stroke="#84c0e3" stroke-width="2.2"/>
+
+              <g id="p2food">
+                <path class="fpiece" d="M212 236L228 230L238 240L234 256L216 258L206 248Z"
+                      fill="#f3e2ba" stroke="#cdb078" stroke-width="2" style="transform-box:view-box;transform-origin:222px 244px;"/>
+                <path class="fpiece" d="M262 232L280 230L288 244L280 258L262 256L254 244Z"
+                      fill="#f3e2ba" stroke="#cdb078" stroke-width="2" style="transform-box:view-box;transform-origin:271px 244px;"/>
+                <path class="fpiece" d="M240 268C232 268 226 276 228 284C230 292 240 294 246 288C252 282 250 270 240 268Z"
+                      fill="#8dbb63" stroke="#6d9a47" stroke-width="2" style="transform-box:view-box;transform-origin:239px 280px;"/>
+                <path class="fpiece" d="M282 276C274 274 264 280 264 290C264 300 274 306 282 302C290 298 292 280 282 276Z"
+                      fill="#8dbb63" stroke="#6d9a47" stroke-width="2" style="transform-box:view-box;transform-origin:278px 290px;"/>
+                <path class="fpiece" d="M206 288L222 284L230 296L224 310L208 308L200 298Z"
+                      fill="#f3e2ba" stroke="#cdb078" stroke-width="2" style="transform-box:view-box;transform-origin:215px 297px;"/>
+                <path class="fpiece" d="M252 300L270 296L278 308L270 320L254 318L246 310Z"
+                      fill="#f3e2ba" stroke="#cdb078" stroke-width="2" style="transform-box:view-box;transform-origin:262px 308px;"/>
+              </g>
+
+              <g id="p2mush" opacity="0">
+                <path d="M200 302C210 288 236 284 256 288C276 292 294 300 296 312C298 326 276 332 250 332C224 332 196 322 200 302Z"
+                      fill="#e6d3a5" stroke="#c9a86e" stroke-width="2"/>
+                <g fill="#d3bd8a" opacity=".8">
+                  <ellipse cx="226" cy="308" rx="7" ry="4"/>
+                  <ellipse cx="252" cy="304" rx="8" ry="4.4"/>
+                  <ellipse cx="276" cy="312" rx="7" ry="4"/>
+                  <ellipse cx="240" cy="320" rx="6" ry="3.4"/>
+                </g>
+                <g fill="#7fae57" opacity=".75">
+                  <ellipse cx="264" cy="318" rx="6" ry="3.2"/>
+                  <ellipse cx="216" cy="316" rx="5" ry="2.8"/>
+                </g>
+              </g>
+
+              <g fill="none" stroke="#ffffff" stroke-width="2.6" opacity=".75">
+                <path d="M214 134C208 158 210 178 216 192"/>
+                <path d="M286 134C292 158 290 178 284 192"/>
+                <path d="M204 268C210 284 216 296 224 306"/>
+                <path d="M296 268C290 284 284 296 276 306"/>
+              </g>
+              <g fill="none" stroke="#b6d5e8" stroke-width="1.6" opacity=".8">
+                <path d="M220 122C228 130 240 132 250 130"/>
+                <path d="M280 122C272 130 260 132 250 130"/>
+                <path d="M200 240C196 264 200 288 210 306"/>
+                <path d="M300 240C304 264 300 288 290 306"/>
+              </g>
+              <path d="M204 122C210 132 224 134 236 130" fill="none" stroke="#a9cbe4" stroke-width="1.8" opacity=".7"/>
+              <path d="M296 122C290 132 276 134 264 130" fill="none" stroke="#a9cbe4" stroke-width="1.8" opacity=".7"/>
+              <rect x="206" y="98" width="88" height="17" rx="8.5" fill="#dceffa" stroke="#9cc4dd" stroke-width="2"/>
+              <path d="M218 106.5H282" stroke="#a9cbe4" stroke-width="2" stroke-dasharray="5 4"/>
+            </g>
+
+            <g id="p2handL" style="transform-box:view-box;transform-origin:56px 250px;">
+              <use href="#p2handShape"/>
+            </g>
+            <g id="p2handR" style="transform-box:view-box;transform-origin:444px 250px;">
+              <g transform="translate(500,0) scale(-1,1)"><use href="#p2handShape"/></g>
+            </g>
+
+            <g font-size="15" font-weight="800">
+              <circle cx="206" cy="110" r="10" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+              <text x="206" y="115" fill="#1d5488" text-anchor="middle">1</text>
+              <circle cx="250" cy="192" r="10" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+              <text x="250" y="197" fill="#1d5488" text-anchor="middle">2</text>
+              <circle cx="250" cy="266" r="10" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+              <text x="250" y="271" fill="#1d5488" text-anchor="middle">3</text>
+              <circle cx="40" cy="192" r="10" fill="#fff" stroke="#2f7fd1" stroke-width="2"/>
+              <text x="40" y="197" fill="#1d5488" text-anchor="middle">4</text>
+            </g>
+
+            <text x="24" y="34" font-size="16.5" font-weight="700" fill="#5b6b64">揉一揉，食物有什么变化？</text>
+            <text x="24" y="382" font-size="15" font-weight="700" fill="#5b6b64">① 塑料袋＝胃　② 清水＝胃液　③ 食物　④ 双手＝蠕动</text>
+          </svg>
+          <div class="hint" id="p2tip">点"揉一揉"，看看食物块怎么变。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>模拟实验</span><span id="p2state">还没开始</span></div>
+            <div class="btnrow">
+              <button class="btn" id="p2rub">💪 揉一揉</button>
+              <button class="btn o" id="p2open" disabled>✅ 打开袋口观察</button>
+            </div>
+            <div class="readout">
+              <div class="it"><div class="k">揉捏次数</div><div class="v" id="p2n">0 次</div></div>
+              <div class="it"><div class="k">食物状态</div><div class="v txt o" id="p2foodTxt">大块、坚硬</div></div>
+            </div>
+            <div class="hint" id="p2tip3">袋口要扎紧，别让水漏出来。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>实验记录单</span></div>
+            <table class="rec">
+              <tr><th style="width:32%">时间</th><th style="width:68%">食物是什么样</th></tr>
+              <tr><td>揉捏前</td><td>完整的大块，很硬</td></tr>
+              <tr><td>揉捏后</td><td id="p2after">—</td></tr>
+            </table>
+            <div class="hint" id="p2tip2">胃把大块食物磨碎，完成初步消化。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4 探索③ 小肠有多长 ==================== -->
+  <section class="page" data-page="3">
+    <div class="card">
+      <h2><span class="badge">探索③</span>把小肠拉直，和身高比一比</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p3svg">
+            <defs>
+              <linearGradient id="p3bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#e9f2f9"/>
+              </linearGradient>
+              <linearGradient id="p3cloth" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7d3ae"/><stop offset="45%" stop-color="#e6ab77"/>
+                <stop offset="100%" stop-color="#c98753"/>
+              </linearGradient>
+              <pattern id="p3stitch" width="14" height="28" patternUnits="userSpaceOnUse">
+                <path d="M7 3V25" stroke="#fff8ef" stroke-width="2.4" stroke-dasharray="5 4" opacity=".85"/>
+              </pattern>
+              <linearGradient id="p3body" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#dceaf7"/><stop offset="100%" stop-color="#b8d5ea"/>
+              </linearGradient>
+              <filter id="p3sh" x="-20%" y="-40%" width="140%" height="200%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#8a5a34" flood-opacity=".22"/>
+              </filter>
+            </defs>
+            <rect width="640" height="400" fill="url(#p3bg)"/>
+            <text x="24" y="34" font-size="16.5" font-weight="700" fill="#5b6b64">把小肠拉直，和身高比一比</text>
+
+            <text x="24" y="80" font-size="16" font-weight="700" fill="#a2703f">布料小肠</text>
+            <rect id="p3bar1" x="70" y="90" width="74" height="28" rx="7" fill="url(#p3cloth)" stroke="#c07f4c" stroke-width="2" filter="url(#p3sh)"/>
+            <rect x="70" y="90" width="74" height="28" rx="7" fill="url(#p3stitch)" stroke="none" id="p3bar1s"/>
+            <path d="M70 104H144" stroke="#a8663a" stroke-width="1.6" stroke-dasharray="2 6" opacity=".7" id="p3bar1c"/>
+            <text id="p3v1" x="144" y="82" font-size="16" font-weight="800" fill="#a2703f" text-anchor="end">1.0 米</text>
+
+            <path d="M62 208H614" stroke="#dbe7ef" stroke-width="2"/>
+            <path id="p3dash" d="M144 118V206" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+
+            <text x="26" y="196" font-size="16" font-weight="700" fill="#41729c">身高</text>
+            <g id="p3kid">
+              <circle cx="82" cy="190" r="13" fill="url(#p3body)" stroke="#8fbde3" stroke-width="2"/>
+              <circle cx="76" cy="186" r="1.8" fill="#6f9dbe"/>
+              <path d="M95 185 H101 V195 H95 Z" fill="#cfe2f0" stroke="#8fbde3" stroke-width="1.6"/>
+              <path d="M101 181 C115 177 133 177 146 182 L146 198 C133 203 115 203 101 199 Z" fill="url(#p3body)" stroke="#8fbde3" stroke-width="2"/>
+              <path d="M112 180 C119 175 125 173 131 173" stroke="#a9cbe4" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <path d="M146 186 C154 185 160 185 166 186" stroke="#a9cbe4" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <path d="M146 195 C154 196 158 196 163 197" stroke="#a9cbe4" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <path d="M167 181 V190" stroke="#8fbde3" stroke-width="5" stroke-linecap="round"/>
+              <path d="M164 193 V202" stroke="#8fbde3" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <path d="M70 214V226 M174 214V226 M70 220H174" stroke="#8fbde3" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="122" y="248" font-size="16" font-weight="800" fill="#41729c" text-anchor="middle">1.4 米</text>
+
+            <text x="24" y="306" font-size="16" font-weight="700" fill="#2b7030" id="p3v2">拉直后，小肠比身高长得多。</text>
+            <text x="24" y="342" font-size="16" font-weight="700" fill="#2b7030" id="p3v3" opacity="0">身高约 1.4 米，小肠约 5~7 米。</text>
+          </svg>
+          <div class="hint" id="p3tip">拖动滑块，把布料小肠慢慢拉直。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>布料小肠模型</span><span id="p3state">还没开始</span></div>
+            <input type="range" id="p3range" min="5" max="70" step="1" value="10" aria-label="小肠长度">
+            <div class="readout">
+              <div class="it"><div class="k">拉直后长度</div><div class="v o" id="p3rd">1.0 米</div></div>
+              <div class="it"><div class="k">你的身高</div><div class="v txt">约 1.4 米</div></div>
+            </div>
+            <div class="btnrow" style="margin-top:10px">
+              <button class="btn o" id="p3cmp">📏 和身高比一比</button>
+            </div>
+            <div class="hint" id="p3tip3">小肠越长，接触食物的面积越大。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>小肠的小档案</span></div>
+            <div class="kv"><span>长度</span><b>约 5~7 米</b></div>
+            <div class="kv"><span>内壁</span><b>布满褶皱</b></div>
+            <div class="kv"><span>作用</span><b>消化 + 吸收营养</b></div>
+            <div class="hint" id="p3tip2">褶皱让吸收面积变得非常大。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5 研讨 ==================== -->
+  <section class="page" data-page="4">
+    <div class="card">
+      <h2><span class="badge">研讨</span>胃和小肠是怎样分工合作的？</h2>
+      <div class="qitem" id="p4q1">
+        <div class="qhead"><span class="qno">1</span><span class="qtxt">胃和小肠各自起什么作用？</span><span class="caret">▾</span></div>
+        <div class="ans"><div class="inner">胃像大袋子，<b>储存食物</b>，靠蠕动和胃液把食物磨碎。<br>小肠把食物<b>彻底消化</b>，并<b>吸收全部营养</b>。</div></div>
+      </div>
+      <div class="qitem" id="p4q2">
+        <div class="qhead"><span class="qno">2</span><span class="qtxt">它们的样子和作用有什么关系？</span><span class="caret">▾</span></div>
+        <div class="ans"><div class="inner">胃是<b>袋状</b>、肌肉发达，适合储存和研磨。<br>小肠<b>细长多褶皱</b>，接触面积大，利于吸收。</div></div>
+      </div>
+      <div class="qitem" id="p4q3">
+        <div class="qhead"><span class="qno">3</span><span class="qtxt">食物不是小块柔软，会怎样？</span><span class="caret">▾</span></div>
+        <div class="ans"><div class="inner">大块硬食物<b>加重胃的负担</b>，容易胃痛、胃胀。<br>口腔<b>细嚼慢咽</b>，先帮胃把食物磨小。</div></div>
+      </div>
+      <div class="hint" id="p4tip">三道题都点开，说一说你的想法。</div>
+
+      <div class="card" style="margin:16px 0 0;box-shadow:none;background:#f7fbfe;">
+        <div class="lbl" style="font-size:15.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;">一句话记住</div>
+        <div class="grid2 eq">
+          <div class="panel" style="background:#fff;">
+            <div class="lbl"><span>胃 · 粗加工</span></div>
+            <div class="kv"><span>样子</span><b>袋状</b></div>
+            <div class="kv"><span>工作</span><b>储存 + 磨碎</b></div>
+            <div class="kv"><span>结果</span><b>变成食糜</b></div>
+          </div>
+          <div class="panel" style="background:#fff;">
+            <div class="lbl"><span>小肠 · 精加工</span></div>
+            <div class="kv"><span>样子</span><b>细长多褶皱</b></div>
+            <div class="kv"><span>工作</span><b>彻底消化</b></div>
+            <div class="kv"><span>结果</span><b>吸收营养</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6 拓展 ==================== -->
+  <section class="page" data-page="5">
+    <div class="card">
+      <h2><span class="badge g">拓展</span>牛和鸡的肠胃一样吗？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="p5svg">
+            <defs>
+              <linearGradient id="p5bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eef7ea"/>
+              </linearGradient>
+              <linearGradient id="p5cowFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbf1e6"/><stop offset="100%" stop-color="#e2cdb6"/>
+              </linearGradient>
+              <linearGradient id="p5henFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdf6e6"/><stop offset="100%" stop-color="#eddcbb"/>
+              </linearGradient>
+              <radialGradient id="p5sacc" cx="34%" cy="28%" r="80%">
+                <stop offset="0%" stop-color="#fde9d8"/>
+                <stop offset="55%" stop-color="#f3c4a8"/>
+                <stop offset="100%" stop-color="#dd9a76"/>
+              </radialGradient>
+              <radialGradient id="p5musc" cx="36%" cy="30%" r="78%">
+                <stop offset="0%" stop-color="#f6bda1"/>
+                <stop offset="100%" stop-color="#c96f50"/>
+              </radialGradient>
+              <filter id="p5sh" x="-35%" y="-35%" width="170%" height="180%">
+                <feDropShadow dx="0" dy="2.4" stdDeviation="2.2" flood-color="#a9714f" flood-opacity=".32"/>
+              </filter>
+              <style>
+                @keyframes p5shake{0%,100%{transform:translate(0,0)}25%{transform:translate(1.8px,-1.2px)}
+                  50%{transform:translate(-1.5px,1.4px)}75%{transform:translate(1.2px,1.2px)}}
+                .p5shaking{animation:p5shake .17s linear infinite}
+              </style>
+            </defs>
+            <rect width="640" height="400" fill="url(#p5bg)"/>
+
+            <text x="20" y="30" font-size="16.5" font-weight="800" fill="#3f5a3a">吃的东西不一样，肠胃也不一样</text>
+
+            <!-- 默认占位 -->
+            <g id="p5emptyG" opacity=".9">
+              <text x="330" y="126" font-size="18" font-weight="800" fill="#7f9b7b" text-anchor="middle">点右边的按钮</text>
+              <text x="330" y="152" font-size="17" font-weight="700" fill="#94ab90" text-anchor="middle">跟着食物，在身体里走一遍</text>
+            </g>
+
+            <!-- ============ 消化道透视舞台 ============ -->
+            <g id="p5stage">
+              <!-- 牛 -->
+              <g id="p5cowGutG" opacity="0">
+                <path id="p5cowP" d="M56 70C56 96 58 112 70 122C78 130 92 134 102 134C122 148 144 150 158 136C166 128 170 114 174 108C186 102 202 138 220 142C240 146 248 120 260 110C270 104 280 110 288 122L288.0 122.0L289.2 125.5L289.8 128.9L289.9 132.2L289.6 135.1L288.8 137.8L287.7 140.0L286.2 141.8L284.5 143.1L282.7 143.8L280.8 144.0L278.9 143.6L277.1 142.7L275.5 141.2L274.1 139.3L273.1 136.9L272.5 134.1L272.3 131.0L272.6 127.7L273.5 124.2L274.8 120.7L276.7 117.2L279.2 113.9L282.1 110.7L285.5 107.9L289.3 105.4L293.4 103.3L297.8 101.7L302.5 100.6L307.2 100.1L312.0 100.1L316.8 100.7L321.4 101.8L325.8 103.4L329.9 105.6L333.7 108.1L337.0 111.0L339.9 114.2L342.3 117.6L344.1 121.1L345.5 124.6L346.2 128.0L346.5 131.3L346.3 134.4L345.6 137.1L344.6 139.5L343.2 141.4L341.6 142.8L339.8 143.7L337.9 144.0L335.9 143.8L334.1 143.0L332.4 141.7L331.0 139.8L329.9 137.5L329.2 134.9L328.9 131.9L329.0 128.6L329.7 125.2L331.0 121.7L332.7 118.2L335.0 114.8L337.8 111.5L341.1 108.6L344.8 106.0L348.8 103.8L353.2 102.1L357.8 100.8L362.5 100.1L367.3 100.0L372.1 100.5L376.7 101.4L381.2 103.0L385.4 105.0L389.3 107.4L392.7 110.2L395.7 113.3L398.2 116.6L400.2 120.1L401.7 123.6L402.6 127.1L403.0 130.4L402.9 133.6L402.4 136.4L401.4 138.9L400.1 140.9L398.6 142.5L396.8 143.5L394.9 144.0L393.0 143.9L391.1 143.2L389.4 142.1L387.9 140.4L386.7 138.2L385.9 135.6L385.5 132.7L385.5 129.5L386.0 126.1L387.1 122.6L388.7 119.1L390.9 115.7L393.5 112.4L396.7 109.4L400.3 106.7L404.2 104.3L408.5 102.5L413.1 101.1L417.8 100.3L422.5 100.0L427.3 100.3L432.0 101.1L436.6 102.5L440.8 104.4L444.8 106.7L448.4 109.4L451.5 112.4L454.2 115.7L456.3 119.2L457.9 122.7L459.0 126.2L459.5 129.6L459.6 132.7L459.1 135.7L458.3 138.2L457.1 140.4L455.6 142.1L453.8 143.3L452.0 143.9L450.1 144.0L448.2 143.5L446.4 142.4L444.8 140.9L443.6 138.8L442.6 136.4L442.1 133.5L442.0 130.4L442.4 127.0L443.3 123.6L444.8 120.0L446.8 116.6L449.3 113.3L452.3 110.1L455.8 107.3L459.7 104.9L463.9 102.9L468.4 101.4L473.0 100.4L477.8 100.0L482.6 100.2L487.3 100.8L491.9 102.1L496.3 103.8L500.3 106.0L504.0 108.6L507.3 111.6L510.0 114.8L512.3 118.2L514.1 121.7L515.3 125.2L516.0 128.7L516.1 131.9L515.8 134.9L515.1 137.6L514.0 139.9L512.5 141.7L510.9 143.0L509.0 143.8L507.1 144.0L505.2 143.7L503.4 142.8L501.8 141.3L500.4 139.4L499.4 137.1L498.7 134.3L498.5 131.3L498.8 128.0L499.6 124.5L500.9 121.0L502.8 117.5L505.1 114.1L508.0 111.0L511.4 108.1L515.2 105.5L519.3 103.4L523.7 101.8L528.3 100.7L533.1 100.1L537.9 100.1L542.6 100.6L547.2 101.7L551.7 103.3L555.8 105.4L559.6 107.9L563.0 110.8L565.9 113.9L568.3 117.3L570.2 120.8L571.6 124.3L572.4 127.7L572.7 131.1L572.5 134.1L571.9 136.9L570.9 139.3L569.5 141.2L567.9 142.7C583 140 597 158 593 178" fill="none"/>
+                <use href="#p5cowP" fill="none" stroke="#d99f83" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+                <use href="#p5cowP" fill="none" stroke="#fdeade" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <use href="#p5cowP" fill="none" stroke="#f6cdb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+
+                <g filter="url(#p5sh)">
+                  <circle id="p5cowR0" cx="108" cy="130" r="32" fill="url(#p5sacc)" stroke="#c98763" stroke-width="2.6" style="transition:fill .28s,stroke .28s"/>
+                  <g stroke="#c58a68" stroke-width="1.3" opacity=".3" fill="none">
+                    <path d="M80 118C92 128 96 142 92 156"/><path d="M92 100C104 112 108 130 104 152"/>
+                    <path d="M118 96C128 110 130 130 126 154"/><path d="M136 104C144 116 146 132 142 150"/>
+                  </g>
+                  <ellipse cx="92" cy="110" rx="14" ry="8" fill="#fff" opacity=".34" transform="rotate(-26 92 110)"/>
+                  <circle id="p5cowR1" cx="174" cy="108" r="24" fill="url(#p5sacc)" stroke="#c98763" stroke-width="2.2" style="transition:fill .28s,stroke .28s"/>
+                  <path d="M162 100C170 108 172 120 168 130" stroke="#c58a68" stroke-width="1.3" opacity=".3" fill="none"/>
+                  <circle id="p5cowR2" cx="220" cy="142" r="21" fill="url(#p5sacc)" stroke="#c98763" stroke-width="2.2" style="transition:fill .28s,stroke .28s"/>
+                  <path d="M212 138C218 144 220 152 216 160" stroke="#c58a68" stroke-width="1.3" opacity=".3" fill="none"/>
+                  <circle id="p5cowR3" cx="260" cy="110" r="19" fill="url(#p5sacc)" stroke="#c98763" stroke-width="2.2" style="transition:fill .28s,stroke .28s"/>
+                </g>
+
+                <text x="14" y="64" font-size="15" font-weight="700" fill="#9a7a5f">食道</text>
+                <text x="168" y="186" font-size="15.5" font-weight="800" fill="#a05e3e" text-anchor="middle">4 个胃室</text>
+                <text x="462" y="186" font-size="15.5" font-weight="800" fill="#a05e3e" text-anchor="middle">小肠很长</text>
+                <g id="p5cowBallG" opacity="0">
+                  <circle r="8.4" fill="#e2603a" stroke="#a83b18" stroke-width="1.8"/>
+                  <circle cx="-2.6" cy="-2.6" r="2.6" fill="#fff" opacity=".72"/>
+                </g>
+              </g>
+
+              <!-- 鸡 -->
+              <g id="p5henGutG" opacity="0">
+                <path id="p5henP" d="M56 70C56 94 58 108 68 118C74 124 78 130 86 130C100 130 112 110 122 104C127 101 130 106 134 112C148 126 154 152 168 156C178 160 188 152 196 144L196.0 144.0L197.2 147.2L197.9 150.3L198.1 153.2L197.8 155.9L197.1 158.3L196.1 160.4L194.8 162.0L193.3 163.2L191.6 163.8L189.8 164.0L188.1 163.6L186.4 162.8L185.0 161.5L183.8 159.7L182.9 157.5L182.3 155.0L182.2 152.2L182.6 149.2L183.5 146.0L184.8 142.8L186.7 139.7L189.1 136.6L191.9 133.7L195.2 131.1L198.9 128.9L202.9 127.0L207.2 125.5L211.7 124.5L216.3 124.1L220.9 124.1L225.5 124.6L230.0 125.6L234.3 127.1L238.3 129.1L241.9 131.4L245.2 134.0L248.0 136.9L250.3 140.0L252.1 143.1L253.5 146.3L254.3 149.5L254.6 152.5L254.5 155.2L253.9 157.7L253.0 159.9L251.7 161.6L250.2 162.9L248.6 163.7L246.8 164.0L245.1 163.8L243.4 163.1L241.9 161.9L240.6 160.2L239.6 158.1L239.0 155.7L238.8 153.0L239.0 150.0L239.7 146.9L241.0 143.7L242.7 140.5L245.0 137.4L247.7 134.5L250.9 131.8L254.4 129.4L258.4 127.4L262.6 125.9L267.0 124.8L271.6 124.1L276.2 124.0L280.9 124.4L285.4 125.3L289.7 126.7L293.8 128.5L297.5 130.7L300.9 133.3L303.8 136.1L306.3 139.1L308.2 142.3L309.7 145.5L310.7 148.6L311.1 151.7L311.1 154.5L310.6 157.1L309.8 159.3L308.6 161.2L307.2 162.6L305.6 163.5L303.9 164.0L302.1 163.9L300.4 163.3L298.8 162.2L297.5 160.7L296.4 158.7L295.7 156.4L295.3 153.7L295.4 150.8L296.0 147.7L297.1 144.6L298.7 141.4L300.8 138.2L303.4 135.3L306.5 132.5L310.0 130.0L313.8 127.9L318.0 126.2L322.4 125.0L326.9 124.3L331.5 124.0L336.2 124.3L340.7 125.0L345.1 126.3L349.2 128.0L353.1 130.1L356.6 132.5L359.6 135.3L362.2 138.3L364.3 141.4L365.9 144.6L367.0 147.8L367.6 150.9L367.7 153.8L367.4 156.4L366.6 158.8L365.5 160.7L364.2 162.3L362.6 163.3L360.9 163.9L359.1 164.0L357.4 163.5L355.8 162.6L354.4 161.2L353.2 159.3L352.4 157.1L351.9 154.5L351.9 151.6L352.4 148.6L353.3 145.4L354.8 142.2L356.8 139.1L359.2 136.0L362.2 133.2L365.6 130.7L369.3 128.5L373.4 126.7L377.7 125.3L382.2 124.4L386.8 124.0L391.5 124.1L396.0 124.8L400.5 125.9L404.7 127.5L408.6 129.5L412.2 131.9L415.4 134.5L418.1 137.5L420.3 140.6L422.1 143.7C438 154 450 168 446 184" fill="none"/>
+                <use href="#p5henP" fill="none" stroke="#d99f83" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+                <use href="#p5henP" fill="none" stroke="#fdeade" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <use href="#p5henP" fill="none" stroke="#f6cdb5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+
+                <g filter="url(#p5sh)">
+                  <ellipse id="p5henS0" cx="82" cy="130" rx="22" ry="16" fill="url(#p5sacc)" stroke="#c98763" stroke-width="2.2" style="transition:fill .28s,stroke .28s"/>
+                  <path d="M74 120C80 124 82 132 78 138" stroke="#c58a68" stroke-width="1.2" opacity=".3" fill="none"/>
+                  <circle id="p5henS1" cx="132" cy="102" r="13" fill="url(#p5sacc)" stroke="#c98763" stroke-width="2" style="transition:fill .28s,stroke .28s"/>
+                  <circle id="p5henS2" cx="186" cy="138" r="28" fill="url(#p5musc)" stroke="#b96a4c" stroke-width="3" style="transition:fill .28s,stroke .28s"/>
+                  <circle cx="186" cy="138" r="19" fill="#fdeade"/>
+                  <g stroke="#c07a58" stroke-width="1.6" opacity=".4" fill="none">
+                    <path d="M164 124C170 134 170 146 164 154"/><path d="M208 124C202 134 202 146 208 154"/>
+                  </g>
+                  <g id="p5grit" fill="#9c9384" stroke="#6f675b" stroke-width="1.2" style="transform-box:fill-box;transform-origin:center">
+                    <ellipse cx="177" cy="132" rx="5" ry="3.6" transform="rotate(-18 177 132)"/>
+                    <ellipse cx="189" cy="140" rx="4.6" ry="3.4" transform="rotate(24 189 140)"/>
+                    <ellipse cx="182" cy="145" rx="4" ry="3" transform="rotate(-8 182 145)"/>
+                  </g>
+                </g>
+
+                <text x="14" y="64" font-size="15" font-weight="700" fill="#9a7a5f">食道</text>
+                <text x="78" y="164" font-size="15" font-weight="700" fill="#9a7a5f" text-anchor="middle">嗉囊</text>
+                <text x="186" y="186" font-size="15.5" font-weight="800" fill="#a05e3e" text-anchor="middle">肌胃 · 有石子</text>
+                <text x="360" y="186" font-size="15.5" font-weight="800" fill="#a05e3e" text-anchor="middle">小肠适中</text>
+                <g id="p5henBallG" opacity="0">
+                  <circle r="8" fill="#e2603a" stroke="#a83b18" stroke-width="1.8"/>
+                  <circle cx="-2.4" cy="-2.4" r="2.4" fill="#fff" opacity=".72"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- ============ 地面 ============ -->
+            <rect x="0" y="352" width="640" height="48" fill="#cfe6bd" opacity=".6"/>
+            <path d="M0 352Q120 344 240 352Q360 360 480 352Q560 346 640 352V360H0Z" fill="#bcd9a6" opacity=".7"/>
+
+            <!-- ============ 牛 ============ -->
+            <g id="p5cowG" opacity=".35" transform="translate(37.6,90.8) scale(0.78)">
+              <path d="M118 272C118 236 140 208 176 208L232 208C254 208 266 226 266 250L266 276C266 288 256 294 242 294L136 294C124 294 118 286 118 276Z"
+                    fill="url(#p5cowFill)" stroke="#b79c7f" stroke-width="2.4"/>
+              <path d="M150 216C168 208 196 210 206 224C214 236 200 250 178 250C156 250 142 236 150 216Z" fill="#8c6a52" opacity=".85"/>
+              <path d="M226 250C240 244 256 250 258 264C260 278 246 286 232 282C218 278 214 258 226 250Z" fill="#8c6a52" opacity=".8"/>
+              <path d="M140 240L108 208" stroke="#efdfcd" stroke-width="30" stroke-linecap="round"/>
+              <path d="M140 240L108 208" stroke="#b79c7f" stroke-width="1.6" stroke-linecap="round" opacity=".5" fill="none"/>
+              <path d="M96 206C84 208 72 200 70 188C68 176 78 168 90 170L108 176L104 198Z"
+                    fill="url(#p5cowFill)" stroke="#b79c7f" stroke-width="2.4"/>
+              <path d="M76 170C70 162 70 154 75 151" stroke="#c9b49c" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M100 172C106 164 106 156 101 153" stroke="#c9b49c" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <ellipse cx="58" cy="176" rx="10" ry="5.5" fill="#dfc6ab" stroke="#b79c7f" stroke-width="1.8" transform="rotate(-26 58 176)"/>
+              <ellipse cx="102" cy="184" rx="10" ry="5.5" fill="#dfc6ab" stroke="#b79c7f" stroke-width="1.8" transform="rotate(18 102 184)"/>
+              <ellipse cx="68" cy="192" rx="15" ry="11" fill="#e9cbb4" stroke="#b79c7f" stroke-width="2" transform="rotate(-8 68 192)"/>
+              <circle cx="64" cy="190" r="2.6" fill="#8f6a52"/><circle cx="72" cy="196" r="2.6" fill="#8f6a52"/>
+              <circle cx="86" cy="180" r="3.2" fill="#3a2b22"/>
+              <rect x="138" y="292" width="16" height="46" rx="7" fill="url(#p5cowFill)" stroke="#b79c7f" stroke-width="2.2"/>
+              <rect x="170" y="292" width="16" height="46" rx="7" fill="url(#p5cowFill)" stroke="#b79c7f" stroke-width="2.2"/>
+              <rect x="214" y="292" width="16" height="46" rx="7" fill="url(#p5cowFill)" stroke="#b79c7f" stroke-width="2.2"/>
+              <rect x="244" y="292" width="16" height="46" rx="7" fill="url(#p5cowFill)" stroke="#b79c7f" stroke-width="2.2"/>
+              <rect x="136" y="330" width="20" height="10" rx="4" fill="#7d6250"/>
+              <rect x="168" y="330" width="20" height="10" rx="4" fill="#7d6250"/>
+              <rect x="212" y="330" width="20" height="10" rx="4" fill="#7d6250"/>
+              <rect x="242" y="330" width="20" height="10" rx="4" fill="#7d6250"/>
+              <path d="M264 232C276 240 282 256 280 272" fill="none" stroke="#b79c7f" stroke-width="4" stroke-linecap="round"/>
+              <path d="M280 272C284 280 280 288 274 288C268 288 266 282 270 276" fill="#8c6a52"/>
+              <ellipse cx="204" cy="300" rx="16" ry="10" fill="#f0c3ae" opacity=".9"/>
+            </g>
+
+            <!-- ============ 鸡 ============ -->
+            <g id="p5henG" opacity=".35" transform="translate(111.1,93.9) scale(0.78)">
+              <path d="M534 250C556 224 574 210 590 208C588 224 574 244 560 258Z" fill="#e8d3ae" stroke="#c9ad83" stroke-width="2"/>
+              <path d="M534 262C560 244 580 238 596 240C590 256 570 272 550 280Z" fill="#efdcbc" stroke="#c9ad83" stroke-width="2"/>
+              <path d="M532 276C554 268 574 268 588 276C576 288 554 294 536 292Z" fill="#e8d3ae" stroke="#c9ad83" stroke-width="2"/>
+              <ellipse cx="492" cy="268" rx="52" ry="37" fill="url(#p5henFill)" stroke="#c9ad83" stroke-width="2.4"/>
+              <path d="M470 250C486 244 506 250 512 264C518 278 504 288 488 284C472 280 462 264 470 250Z"
+                    fill="#f7ead0" stroke="#c9ad83" stroke-width="2"/>
+              <path d="M478 250L450 214" stroke="#f6e9cf" stroke-width="24" stroke-linecap="round"/>
+              <path d="M478 250L450 214" stroke="#c9ad83" stroke-width="1.4" stroke-linecap="round" opacity=".5" fill="none"/>
+              <circle cx="444" cy="204" r="17" fill="url(#p5henFill)" stroke="#c9ad83" stroke-width="2.4"/>
+              <path d="M432 190C432 180 438 176 442 182C446 174 452 176 452 184C458 180 462 186 458 192"
+                    fill="#df5a48" stroke="#bd4436" stroke-width="1.6"/>
+              <path d="M428 206L410 212L428 219Z" fill="#eda93c" stroke="#c9862a" stroke-width="1.6"/>
+              <ellipse cx="434" cy="222" rx="6" ry="8" fill="#df5a48" stroke="#bd4436" stroke-width="1.4"/>
+              <circle cx="438" cy="200" r="3.4" fill="#3a2b22"/>
+              <path d="M478 300L474 332" stroke="#d99a3f" stroke-width="5" stroke-linecap="round"/>
+              <path d="M500 300L506 332" stroke="#d99a3f" stroke-width="5" stroke-linecap="round"/>
+              <path d="M466 332H482M498 332H514" stroke="#d99a3f" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <text x="171" y="386" font-size="16" font-weight="800" fill="#4a6152" text-anchor="middle">牛 · 吃草</text>
+            <text x="505" y="386" font-size="16" font-weight="800" fill="#4a6152" text-anchor="middle">鸡 · 杂食</text>
+          </svg>
+          <div class="hint" id="p5tip3">点右边的按钮，看看它们的肠胃。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>看看它们的肠胃</span><span id="p5state">都没选</span></div>
+            <div class="btnrow">
+              <button class="btn g" id="p5cow">牛 · 吃草</button>
+              <button class="btn o" id="p5hen">鸡 · 杂食</button>
+            </div>
+            <div class="kv"><span>胃</span><b id="p5k1">—</b></div>
+            <div class="kv"><span>小肠</span><b id="p5k2">—</b></div>
+            <div class="hint" id="p5tip">点一个动物，看看它的肠胃。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>比一比</span></div>
+            <table class="rec small">
+              <tr><th style="width:22%">动物</th><th style="width:26%">吃的</th><th style="width:26%">胃</th><th style="width:26%">小肠</th></tr>
+              <tr><td>牛</td><td>青草</td><td>4 个胃室</td><td>很长</td></tr>
+              <tr><td>鸡</td><td>谷物小虫</td><td>肌胃厚</td><td>适中</td></tr>
+            </table>
+            <div class="hint" id="p5tip2">肠胃结构，要适应自己吃的食物。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">四年级科学 · 胃和小肠里的变化 &nbsp;|&nbsp; 建议全屏（F11）投屏使用</footer>
+</div>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('section.page'));
+  function $(id){ return document.getElementById(id); }
+  function go(i){
+    pages.forEach(function(p, k){ p.classList.toggle('show', k === i); });
+    Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b, k){
+      b.classList.toggle('active', k === i);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b){
+    b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-go'), 10)); });
+  });
+  function markDone(i){
+    var b = nav.querySelector('[data-go="' + i + '"]');
+    if(b) b.classList.add('done');
+  }
+
+  /* ================= 1 聚焦：食物走一趟 ================= */
+  (function(){
+    var food = $('p0food'), state = $('p0state'), tip = $('p0tip');
+    var b1 = $('p0go1'), b2 = $('p0go2');
+    var cx = 0, cy = 0, busy = false, d1 = false, d2 = false;
+    function tween(dx, dy, cb){
+      busy = true;
+      var x0 = cx, y0 = cy, t = 0, n = 22;
+      var id = setInterval(function(){
+        t++;
+        var k = t / n; if(k > 1) k = 1;
+        var e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+        food.style.transform = 'translate(' + (x0 + dx*e).toFixed(2) + 'px,' + (y0 + dy*e).toFixed(2) + 'px)';
+        if(k >= 1){
+          clearInterval(id);
+          cx = x0 + dx; cy = y0 + dy; busy = false;
+          cb();
+        }
+      }, 34);
+    }
+    b1.addEventListener('click', function(){
+      if(busy || d1) return;
+      b1.disabled = true;
+      tween(-34, 126, function(){
+        d1 = true;
+        state.textContent = '到胃里了';
+        tip.className = 'hint';
+        tip.textContent = '食物顺着食道滑进胃里，胃开始工作。';
+        b2.disabled = false;
+      });
+    });
+    b2.addEventListener('click', function(){
+      if(busy || d2) return;
+      b2.disabled = true;
+      tween(16, 108, function(){
+        d2 = true;
+        state.textContent = '到小肠了';
+        tip.className = 'hint ok';
+        tip.textContent = '胃把食物磨成食糜，再慢慢送进小肠。';
+        markDone(0);
+      });
+    });
+  })();
+
+  /* ================= 2 探索① 画一画、猜一猜 ================= */
+  (function(){
+    var cards = [$('p1c1'), $('p1c2'), $('p1c3')];
+    var noEl = $('p1no'), tip = $('p1tip2'), tipR = $('p1tip');
+    var reveal = $('p1reveal');
+    var opened = {}, revealed = false;
+    cards.forEach(function(it, k){
+      it.querySelector('.qhead').addEventListener('click', function(){
+        it.classList.toggle('open');
+        if(it.classList.contains('open')) opened[k] = true;
+        var n = Object.keys(opened).length;
+        noEl.textContent = n + ' / 3';
+        if(n === 3){
+          tip.className = 'hint ok';
+          tip.textContent = '猜想写好了，用实验来验证吧。';
+          markDone(1);
+        }else{
+          tip.className = 'hint';
+          tip.textContent = '三张猜想卡都点开，就去验证。';
+        }
+      });
+    });
+    reveal.addEventListener('click', function(){
+      if(revealed) return;
+      revealed = true;
+      reveal.disabled = true;
+      $('p1guessG').setAttribute('opacity', '0');
+      $('p1realG').setAttribute('opacity', '1');
+      $('p1lead').setAttribute('opacity', '1');
+      tipR.className = 'hint ok';
+      tipR.textContent = '胃在上面，像袋子；小肠又细又长，盘在下面。';
+    });
+  })();
+
+  /* ================= 3 探索② 模拟胃的工作 ================= */
+  (function(){
+    var pieces = Array.prototype.slice.call(document.querySelectorAll('#p2food .fpiece'));
+    var handL = $('p2handL'), handR = $('p2handR'), bag = $('p2bag');
+    var rubBtn = $('p2rub'), openBtn = $('p2open');
+    var state = $('p2state'), nEl = $('p2n'), fEl = $('p2foodTxt');
+    var tip = $('p2tip'), after = $('p2after'), mush = $('p2mush');
+    var TXT = ['大块、坚硬', '开始变软', '变小变碎', '变成食糜'];
+    var n = 0, wig = null;
+
+    rubBtn.addEventListener('click', function(){
+      if(n >= 3) return;
+      n++;
+      var base = 1 - n * 0.24;
+      pieces.forEach(function(p, i){
+        var k = base + (i % 2 ? 0.04 : -0.04);
+        p.style.transform = 'scale(' + k.toFixed(3) + ')';
+      });
+      if(wig) clearInterval(wig);
+      var t = 0;
+      wig = setInterval(function(){
+        t++;
+        var d = (t % 2 ? 13 : 4);
+        handL.style.transform = 'translateX(' + d + 'px)';
+        handR.style.transform = 'translateX(-' + d + 'px)';
+        bag.style.transform = (t % 2)
+          ? 'scale(1.05,0.965)'
+          : 'scale(1,1)';
+        if(t >= 8){
+          clearInterval(wig); wig = null;
+          handL.style.transform = 'translateX(0px)';
+          handR.style.transform = 'translateX(0px)';
+          bag.style.transform = 'scale(1,1)';
+        }
+      }, 58);
+      nEl.textContent = n + ' 次';
+      fEl.textContent = TXT[n];
+      tip.className = 'hint';
+      if(n < 3){
+        tip.textContent = '再揉一揉，食物会越来越碎。';
+        state.textContent = '揉捏中';
+      }else{
+        tip.textContent = '食物被磨碎了，打开袋口看看吧。';
+        state.textContent = '揉捏完成';
+        rubBtn.disabled = true;
+        openBtn.disabled = false;
+        mush.setAttribute('opacity', '1');
+      }
+    });
+
+    openBtn.addEventListener('click', function(){
+      openBtn.disabled = true;
+      after.textContent = '细碎黏稠的糊状食糜';
+      after.className = 'filled';
+      tip.className = 'hint ok';
+      tip.textContent = '大块食物变成糊状食糜，这就是胃的初步消化。';
+      state.textContent = '观察完成';
+      markDone(2);
+    });
+  })();
+
+  /* ================= 4 探索③ 小肠有多长 ================= */
+  (function(){
+    var rng = $('p3range'), bar1 = $('p3bar1'), v1 = $('p3v1');
+    var dash = $('p3dash'), cmp = $('p3cmp');
+    var tip = $('p3tip'), tipT = $('p3tip3'), state = $('p3state');
+    var v3 = $('p3v3'), rd = $('p3rd');
+    var SCALE = 520 / 70;
+    var isLong = false, isCmp = false;
+
+    function finish(){
+      state.textContent = '对比完成';
+      tip.className = 'hint ok';
+      tip.textContent = '小肠约 5~7 米，比身高长得多。';
+      markDone(3);
+    }
+    function draw(){
+      var v = parseInt(rng.value, 10), L = v / 10;
+      var w = Math.round(v * SCALE);
+      bar1.setAttribute('width', w);
+      v1.setAttribute('x', String(70 + w));
+      v1.textContent = L.toFixed(1) + ' 米';
+      rd.textContent = L.toFixed(1) + ' 米';
+      $('p3bar1s').setAttribute('width', w);
+      $('p3bar1c').setAttribute('d', 'M70 104H' + (70 + w));
+      dash.setAttribute('d', 'M' + (70 + w) + ' 118V206');
+      if(L >= 4.5) isLong = true;
+      if(isLong && isCmp){
+        finish();
+        return;
+      }
+      if(isLong){
+        state.textContent = '已经很长了';
+        tip.className = 'hint';
+        tip.textContent = '已经比身高长了，点按钮比一比。';
+      }else{
+        state.textContent = '还比较短';
+        tip.className = 'hint';
+        tip.textContent = '继续拉长，比一比谁更长。';
+      }
+    }
+    rng.addEventListener('input', draw);
+    cmp.addEventListener('click', function(){
+      isCmp = true;
+      dash.setAttribute('opacity', '1');
+      v3.setAttribute('opacity', '1');
+      tipT.className = 'hint';
+      if(isLong){
+        finish();
+      }else{
+        tip.className = 'hint warn';
+        tip.textContent = '先把小肠拉到 4.5 米以上，再比一比。';
+      }
+    });
+    draw();
+  })();
+
+  /* ================= 5 研讨 ================= */
+  (function(){
+    var items = [$('p4q1'), $('p4q2'), $('p4q3')], tip = $('p4tip'), opened = {};
+    items.forEach(function(it, k){
+      it.querySelector('.qhead').addEventListener('click', function(){
+        it.classList.toggle('open');
+        if(it.classList.contains('open')) opened[k] = true;
+        if(Object.keys(opened).length === 3){
+          tip.className = 'hint ok';
+          tip.textContent = '三题都说清楚了，这一课就学完了。';
+          markDone(4);
+        }else{
+          tip.className = 'hint';
+          tip.textContent = '三道题都点开，说一说你的想法。';
+        }
+      });
+    });
+  })();
+
+  /* ================= 6 拓展 牛和鸡 ================= */
+  (function(){
+    var cow = $('p5cow'), hen = $('p5hen');
+    var cowG = $('p5cowG'), henG = $('p5henG');
+    var k1 = $('p5k1'), k2 = $('p5k2');
+    var state = $('p5state'), tip = $('p5tip'), stageTip = $('p5tip3');
+    var emptyG = $('p5emptyG'), grit = $('p5grit');
+
+    var DATA = {
+      cow:{ n:'牛 · 吃草', k1:'4 个胃室，很大', k2:'很长',
+            tip:'青草粗纤维多，要靠大胃反复研磨。',
+            stage:'草料先进 4 个胃室，再进很长的小肠。', ms:4600 },
+      hen:{ n:'鸡 · 杂食', k1:'肌胃厚，存石子', k2:'长度适中',
+            tip:'谷物外壳硬，靠石子帮助磨碎。',
+            stage:'谷物先进嗉囊，再到有石子的肌胃磨碎。', ms:3800 }
+    };
+    var SETS = {
+      cow:{ g:$('p5cowGutG'), p:$('p5cowP'), b:$('p5cowBallG'),
+            rooms:[['p5cowR0',120,132],['p5cowR1',186,112],['p5cowR2',230,144],['p5cowR3',272,112]] },
+      hen:{ g:$('p5henGutG'), p:$('p5henP'), b:$('p5henBallG'),
+            rooms:[['p5henS0',95,130],['p5henS1',130,106],['p5henS2',176,132]] }
+    };
+    var seen = {}, raf = 0, t0 = 0;
+
+    function nearest(P, cx, cy){
+      var L = P.getTotalLength(), best = 0, bd = 1e9, i, q, dx, dy, d;
+      for(i = 0; i <= 400; i++){
+        q = P.getPointAtLength(L * i / 400);
+        dx = q.x - cx; dy = q.y - cy; d = dx * dx + dy * dy;
+        if(d < bd){ bd = d; best = i / 400; }
+      }
+      return best;
+    }
+
+    function reset(){
+      if(raf){ clearTimeout(raf); raf = 0; }
+      ['cow','hen'].forEach(function(k){
+        var S = SETS[k];
+        S.b.setAttribute('opacity', '0');
+        S.b.removeAttribute('transform');
+        S.rooms.forEach(function(r){
+          var el = $(r[0]);
+          if(!el) return;
+          if(el.__f === undefined) el.__f = el.getAttribute('fill');
+          if(el.__s === undefined) el.__s = el.getAttribute('stroke');
+          el.setAttribute('fill', el.__f);
+          el.setAttribute('stroke', el.__s);
+        });
+      });
+      if(grit) grit.classList.remove('p5shaking');
+    }
+
+    function play(w){
+      reset();
+      var S = SETS[w], D = DATA[w];
+      emptyG.setAttribute('opacity', '0');
+      SETS.cow.g.setAttribute('opacity', w === 'cow' ? '1' : '0');
+      SETS.hen.g.setAttribute('opacity', w === 'hen' ? '1' : '0');
+      cowG.setAttribute('opacity', w === 'cow' ? '1' : '.3');
+      henG.setAttribute('opacity', w === 'hen' ? '1' : '.3');
+
+      var P = S.p, L = P.getTotalLength();
+      var marks = S.rooms.map(function(r){
+        return { el:$(r[0]), p:nearest(P, r[1], r[2]), on:false, id:r[0] };
+      }).sort(function(a, b){ return a.p - b.p; });
+
+      S.b.setAttribute('opacity', '1');
+      stageTip.className = 'hint';
+      stageTip.textContent = '食物正在一步一步往下走…';
+      t0 = 0;
+      function step(){
+        var now = performance.now();
+        if(!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / D.ms);
+        var pt = P.getPointAtLength(L * p);
+        S.b.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ')');
+        marks.forEach(function(m){
+          if(!m.on && p >= m.p){
+            m.on = true;
+            m.el.setAttribute('fill', '#ff9a55');
+            m.el.setAttribute('stroke', '#d2641f');
+            if(m.id === 'p5henS2' && grit) grit.classList.add('p5shaking');
+          }
+        });
+        if(p < 1){ raf = setTimeout(step, 16); }
+        else {
+          raf = 0;
+          setTimeout(function(){ S.b.setAttribute('opacity', '0'); }, 300);
+          if(grit) setTimeout(function(){ grit.classList.remove('p5shaking'); }, 900);
+          stageTip.className = 'hint ok';
+          stageTip.textContent = D.stage;
+        }
+      }
+      raf = setTimeout(step, 16);
+    }
+
+    function pick(w){
+      var d = DATA[w];
+      k1.textContent = d.k1;
+      k2.textContent = d.k2;
+      state.textContent = d.n;
+      tip.className = 'hint';
+      tip.textContent = d.tip;
+      cow.className = (w === 'cow') ? 'btn g' : 'btn ghost';
+      hen.className = (w === 'hen') ? 'btn o' : 'btn ghost';
+      play(w);
+      seen[w] = true;
+      if(seen.cow && seen.hen){
+        tip.className = 'hint ok';
+        tip.textContent = '吃草料的动物，胃更大、小肠更长。';
+        markDone(5);
+      }
+    }
+    cow.addEventListener('click', function(){ pick('cow'); });
+    hen.addEventListener('click', function(){ pick('hen'); });
+  })();
+
+  go(0);
+})();
+</script>
+</body>
+</html>

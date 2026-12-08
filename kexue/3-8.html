@@ -1,0 +1,3069 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>保护听力 · 四年级科学互动课件</title>
+<style>
+  :root{
+    --snd:#d9591f;
+    --snd-2:#ef8a3c;
+    --snd-soft:#fff0e4;
+    --deep:#1f6068;
+    --deep-soft:#e3f2f3;
+    --gold:#c9902f;
+    --ink:#2b211b;
+    --ink-2:#6d6158;
+    --line:#ecdfd3;
+    --card:#ffffff;
+    --bg:#fbf6f0;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(90,50,20,.09);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 8% -10%, #fdeade 0%, rgba(253,234,222,0) 62%),
+      radial-gradient(900px 480px at 96% 2%, #e6f2f3 0%, rgba(230,242,243,0) 58%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{padding:6px 8px 8px;}
+
+  header.top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#b8430f,#d9591f 52%,#f0994d);
+    color:#fff;border-radius:16px;padding:8px 14px;
+    box-shadow:0 8px 20px rgba(184,67,15,.22);
+  }
+  .unit-no{
+    width:46px;height:46px;flex:none;border-radius:13px;
+    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:35px;font-weight:800;line-height:1;
+  }
+  .top h1{margin:0;font-size:31px;letter-spacing:1px;}
+  .top p{margin:2px 0 0;font-size:19.5px;opacity:.94;letter-spacing:.3px;}
+  .top .spacer{flex:1;}
+  .top .pill{background:rgba(255,255,255,.22);color:#fff;font-weight:700;}
+
+  nav.steps{
+    display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 6px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;
+    box-shadow:var(--shadow);
+  }
+  nav.steps button{
+    flex:1 1 112px;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:22.5px;font-weight:700;
+    padding:8px 6px;border-radius:12px;cursor:pointer;
+    transition:.18s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  nav.steps button .dot{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:#f6ece2;color:#a08d7e;font-size:21px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  nav.steps button:hover{background:#fff6ee;color:var(--snd);}
+  nav.steps button.active{background:var(--snd);color:#fff;box-shadow:0 6px 14px rgba(217,89,31,.3);}
+  nav.steps button.active .dot{background:rgba(255,255,255,.28);color:#fff;}
+  nav.steps button.done .dot{background:var(--deep);color:#fff;}
+
+  section.page{display:none;}
+  section.page.show{display:block;animation:fade .34s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  /* 内容比屏幕矮的页（聚焦 0 / 研讨 3 / 拓展 4）：纵向撑满视口，底部不留空白 */
+  .wrap{min-height:100vh;display:flex;flex-direction:column;}
+  section.page.show{flex:1 0 auto;display:flex;flex-direction:column;}
+  section[data-page="0"] > .card,
+  section[data-page="4"] > .card,
+  section[data-page="6"] > .card{flex:1 0 auto;display:flex;flex-direction:column;margin-bottom:0;}
+  section[data-page="0"] .fggrid{flex:1 0 auto;}
+  section[data-page="0"] .fg-right{display:flex;flex-direction:column;}
+  /* 研讨页：两条问题条不再拉成大片空白，紧凑居中，留出呼吸感 */
+  section[data-page="4"] .qbig{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;}
+  section[data-page="4"] .qbig .qitem{flex:0 0 auto;margin-bottom:12px;min-height:clamp(96px,14vh,150px);
+    display:flex;flex-direction:column;}
+  section[data-page="4"] .qbig .qitem:last-child{margin-bottom:0;}
+  section[data-page="4"] .qbig .qitem .qhead{flex:0 0 auto;align-items:center;min-height:clamp(96px,14vh,150px);}
+  section[data-page="4"] .qbig .qitem .qno,
+  section[data-page="4"] .qbig .qitem .caret{margin-top:0;}
+
+  /* ===== 习题巩固页：一屏一题，答对才出下一题 ===== */
+  section[data-page="5"] > .card{flex:1 0 auto;display:flex;flex-direction:column;margin-bottom:0;}
+  section[data-page="5"] .quizone{display:flex;flex-direction:column;flex:1 0 auto;gap:6px;min-height:0;}
+  .qbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 2px;}
+  .qcount{font-size:20px;font-weight:700;color:var(--ink-2);letter-spacing:.4px;}
+  .qcount b{color:var(--snd);font-size:25px;}
+  .qdots{display:flex;gap:8px;}
+  .qdots i{width:28px;height:28px;border-radius:50%;border:2px solid #ded4c6;background:#fff;
+    font-style:normal;font-size:15px;font-weight:700;color:#a89b8b;
+    display:flex;align-items:center;justify-content:center;transition:.2s;}
+  .qdots i.cur{border-color:var(--snd);color:var(--snd);background:var(--snd-soft);}
+  .qdots i.ok{background:#2f7d5a;border-color:#2f7d5a;color:#fff;}
+  .qstage{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:0;padding:2px 0;}
+  .qz{display:none;width:100%;max-width:1400px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:24px 34px;flex-direction:column;justify-content:center;
+    min-height:clamp(280px,44vh,400px);box-shadow:var(--shadow);}
+  .qz.show{display:flex;animation:qin .3s ease both;}
+  @keyframes qin{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .qz.done{border-color:#2f7d5a;background:#f7fcf9;}
+  .qz .qztxt{display:flex;gap:12px;font-size:31px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:16px;}
+  .qz .qzn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--snd);color:#fff;
+    font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px;}
+  .qz.done .qzn{background:#2f7d5a;}
+  .qz{counter-reset:qopt;}                 /* 选项序号 A B C 按题重置 */
+  .qzopt{width:100%;display:flex;align-items:flex-start;gap:13px;
+    text-align:left;font:inherit;font-size:26px;line-height:1.45;color:var(--ink);
+    padding:16px 22px;margin-bottom:14px;border:1.6px solid var(--line);border-radius:11px;
+    background:#fdfbf7;cursor:pointer;transition:.18s;}
+  .qzopt::before{counter-increment:qopt;content:counter(qopt,upper-alpha);
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#f0e6d8;color:#9c6b3e;
+    font-size:19px;font-weight:700;line-height:34px;text-align:center;margin-top:2px;transition:.18s;}
+  .qzopt:last-child{margin-bottom:0;}
+  .qzopt:hover{background:#fdf1e6;border-color:#e8c9ac;}
+  .qzopt.bad{background:#fdeceb;border-color:#d9453a;color:#a3301f;font-weight:700;}
+  .qzopt.bad::before{background:#c93a2c;color:#fff;}
+  .qzopt.ok{background:#e9f6ef;border-color:#2f7d5a;color:#1f5f43;font-weight:700;}
+  .qzopt.ok::before{background:#28704e;color:#fff;}
+  .qz.done .qzopt{opacity:.55;cursor:default;}
+  .qz.done .qzopt.ok{opacity:1;}
+  .qfoot{display:flex;align-items:center;gap:14px;flex:0 0 auto;padding:2px 2px 0;}
+  .qfoot .hint{flex:1 0 auto;margin:0;font-size:21px;padding:9px 14px;}
+  .qnext{flex:0 0 auto;font:inherit;font-size:21px;font-weight:700;color:#fff;background:var(--snd);
+    border:0;border-radius:12px;padding:11px 28px;cursor:pointer;transition:.18s;box-shadow:0 4px 12px rgba(217,89,31,.25);}
+  .qnext[disabled]{background:#ddd4c7;color:#fff;cursor:not-allowed;box-shadow:none;}
+  .qnext:not([disabled]):hover{filter:brightness(1.07);transform:translateY(-1px);}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:10px 12px;box-shadow:var(--shadow);margin-bottom:8px;
+  }
+  .card h2{
+    margin:0 0 6px;font-size:28px;display:flex;align-items:center;gap:10px;
+    color:var(--snd);flex-wrap:wrap;
+  }
+  .card h2 .badge{
+    font-size:21px;font-weight:800;color:#fff;background:var(--snd);
+    border-radius:8px;padding:4px 11px;letter-spacing:.5px;flex:none;
+  }
+  .card h2 .badge.g{background:var(--deep);}
+  .card h2 .badge.k{background:var(--gold);}
+  .card p{margin:0 0 7px;font-size:23px;}
+  .card p.lead{color:var(--ink-2);font-size:23px;margin:0 0 6px;}
+
+  .grid2{display:grid;grid-template-columns:3.2fr 1fr;gap:12px;align-items:start;}
+  .grid2.eq{grid-template-columns:1fr 1fr;}
+  @media(max-width:980px){.grid2,.grid2.eq,.fggrid{grid-template-columns:1fr;}}
+
+  .stage{
+    background:linear-gradient(180deg,#fffdfa,#f7ece0);
+    border:1px solid var(--line);border-radius:14px;padding:4px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage > svg{display:block;width:100%;height:auto;max-height:clamp(260px,calc(100vh - 360px),720px);margin:0 auto;}
+  /* 探索页：舞台高度由画布宽高比决定（viewBox 1020×400），
+     这样 SVG 在宽屏里能铺满整列，不会两侧留白；超屏由 fitAll 兜底 */
+  .stage.fit{height:auto;aspect-ratio:1020/400;min-height:190px;align-items:stretch;}
+  .stage.fit > svg{width:100%;height:100%;max-height:none;}
+
+  .panel{background:#fdf7f1;border:1px solid var(--line);border-radius:14px;padding:10px 12px;}
+  .panel + .panel{margin-top:8px;}
+  .panel .lbl{font-size:21.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+
+  button.btn{
+    font-family:inherit;font-size:24px;font-weight:700;border:0;border-radius:12px;
+    padding:13px 20px;cursor:pointer;transition:.16s;color:#fff;background:var(--snd);
+    box-shadow:0 4px 12px rgba(217,89,31,.26);
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(217,89,31,.32);}
+  button.btn:active{transform:translateY(0);}
+  button.btn:disabled{background:#ced8d4;box-shadow:none;cursor:not-allowed;transform:none;}
+  button.btn.g{background:var(--deep);box-shadow:0 4px 12px rgba(31,96,104,.24);}
+  button.btn.ghost{background:#fff;color:var(--snd);border:1.5px solid #f0c8a8;box-shadow:none;}
+  button.btn.ghost:hover{background:#fff7ef;}
+  button.btn.on{background:var(--deep);border-color:var(--deep);color:#fff;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  .hint{
+    border-radius:12px;padding:10px 13px;font-size:22.5px;margin-top:8px;
+    background:var(--snd-soft);border-left:4px solid var(--snd);color:#9c4318;
+  }
+  .hint.ok{background:#e8f4ef;border-left-color:#2f7d5a;color:#256349;}
+  .hint.warn{background:#fdf1e2;border-left-color:var(--gold);color:#8a5e16;}
+  .hint.deep{background:var(--deep-soft);border-left-color:var(--deep);color:#175058;}
+
+  .qitem{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;background:#fff;}
+  .qitem .qhead{
+    display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer;
+    background:#fdf8f3;transition:.16s;
+  }
+  .qitem .qhead:hover{background:#fdf1e6;}
+  .qitem .qno{
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--snd);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;margin-top:2px;
+  }
+  .qitem .qtxt{flex:1;font-size:25px;font-weight:700;}
+  .qitem .caret{color:#c0a894;font-size:21px;margin-top:4px;transition:.24s;}
+  .qitem.open .caret{transform:rotate(180deg);}
+  .qitem .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fdfaf6;border-top:0 solid var(--line);}
+  .qitem.open .ans{max-height:900px;border-top:1px solid var(--line);}
+  .qitem .ans .inner{padding:12px 16px 14px 50px;font-size:23px;line-height:1.7;color:#4a3b30;width:100%;}
+  .qitem .ans .inner b{color:var(--snd);}
+
+  .pill{
+    display:inline-block;font-size:21px;font-weight:700;padding:5px 13px;border-radius:999px;
+    background:var(--snd-soft);color:#9c4318;margin:0 6px 6px 0;
+  }
+  .pill.g{background:var(--deep-soft);color:#175058;}
+
+  .rec{width:100%;border-collapse:collapse;font-size:22.5px;margin-top:6px;table-layout:fixed;}
+  .rec th,.rec td{border:1px solid #e6d3c2;padding:5px 7px;text-align:left;vertical-align:top;word-break:break-word;}
+  .rec th{background:#fdeee1;color:#9c4318;font-weight:700;font-size:21px;text-align:center;}
+  .rec td{font-size:21px;line-height:1.55;color:var(--ink-2);}
+  .rec td.c{text-align:center;}
+  .rec td.ans{cursor:pointer;user-select:none;transition:background .16s,box-shadow .16s;}
+  .rec td.ans:hover{background:#fff5e9;}
+  .rec td.ans .av{display:none;font-weight:700;color:#9c4318;}
+  .rec td.ans.on{background:#fdfaf4;box-shadow:inset 0 0 0 2px #f3c9a3;}
+  .rec td.ans.on .ph{display:none;}
+  .rec td.ans.on .av{display:inline-block;animation:ansPop .22s ease-out;}
+  .rec td.ans.ready:not(.on){box-shadow:inset 0 0 0 2px #f6c98a;}
+  @keyframes ansPop{from{opacity:0;transform:translateY(5px) scale(.9);}to{opacity:1;transform:none;}}
+
+  /* ===== 聚焦：电视音量 ===== */
+  .hidden{display:none !important;}
+  .fggrid{display:grid;grid-template-columns:2.7fr 1fr;gap:14px;align-items:center;}
+  .fg-tv{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#fff,#fff7f0);border:1px solid var(--line);
+    border-radius:16px;padding:12px;
+  }
+  .fg-tv svg{display:block;width:100%;height:auto;}
+  .fg-right{display:flex;flex-direction:column;gap:10px;justify-content:center;}
+  .volrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .volbtn{
+    flex:1;min-width:130px;border:2px solid #f0c8a8;background:#fff;color:#a03c0f;
+    border-radius:14px;padding:14px 10px;font-family:inherit;font-size:24px;font-weight:800;
+    cursor:pointer;transition:.16s;
+  }
+  .volbtn:hover{background:#fff7ef;border-color:#e79b62;}
+  .volbtn:disabled{opacity:.45;cursor:default;}
+  .volbar{display:flex;gap:6px;align-items:flex-end;height:74px;justify-content:center;}
+  .volbar i{display:block;width:26px;border-radius:6px 6px 3px 3px;background:#f0dcc9;transition:.18s;}
+  .volbar i.on{background:linear-gradient(180deg,#ff9d52,#d9591f);}
+  .vcap{font-size:22px;font-weight:800;color:#a03c0f;text-align:center;}
+
+  /* ===== 探索页通用 ===== */
+  .ctlbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:8px;}
+  .ctlbar .switcher{margin-bottom:0;flex:0 0 auto;}
+  .ctlbar .swbtn{flex:0 0 auto;padding:8px 14px;white-space:nowrap;}
+  .ctlbar .btnrow{margin-top:0!important;flex:0 0 auto;}
+  .ctlbar .hint{white-space:nowrap;}
+  .ctlbar .btn{padding:9px 14px;font-size:22px;white-space:nowrap;}
+  .switcher{display:flex;gap:8px;flex-wrap:wrap;}
+  .swbtn{
+    border:2px solid #e6d0b8;background:#fff;color:#7a6450;
+    border-radius:12px;padding:11px 10px;font-family:inherit;font-size:24px;font-weight:800;
+    cursor:pointer;transition:.16s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .swbtn:hover{border-color:#e0a06a;background:#fff7ef;}
+  .swbtn.active{background:linear-gradient(180deg,#ff9d52,#f07d27);color:#fff;border-color:#e06a18;
+    box-shadow:0 3px 10px rgba(224,106,24,.3);}
+  .forceg{display:flex;gap:10px;}
+  .forceg .btn{flex:1;}
+  .meter{margin-top:8px;}
+  .meter .mrow{display:flex;align-items:center;gap:10px;font-size:21.5px;font-weight:700;color:#6d6158;margin-top:6px;}
+  .meter .mtrack{flex:1;height:20px;border-radius:10px;background:#f0e2d6;overflow:hidden;}
+  .meter .mfill{height:100%;width:0;border-radius:10px;transition:width .2s;}
+  .meter .mfill.amp{background:linear-gradient(90deg,#ffc48a,#e06618);}
+  .meter .mfill.vol{background:linear-gradient(90deg,#9ecfdd,#1f6068);}
+  .meter .mval{width:60px;text-align:right;color:#a03c0f;}
+
+  /* ===== 拓展 ===== */
+  /* 拓展页：两栏按视口剩余高度撑满（高度必须确定，否则 SVG 的 100% 会把页面撑爆） */
+  section[data-page="6"] .grid2{flex:1 0 auto;align-items:stretch;}
+  section[data-page="6"] .grid2 > div:last-child{display:flex;flex-direction:column;gap:8px;justify-content:center;}
+  section[data-page="6"] .panel{flex:0 0 auto;}
+  section[data-page="6"] .placegrid{align-content:center;}
+  section[data-page="6"] .signwrap{height:calc(100vh - 350px);min-height:260px;}
+  section[data-page="6"] .signwrap svg{width:100%;height:100%;max-height:none;}
+  .placegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;}
+  @media(max-width:980px){.placegrid{grid-template-columns:repeat(2,1fr);}}
+  .placecard{
+    border:2px solid var(--line);border-radius:16px;background:#fff;padding:10px 8px;text-align:center;
+    cursor:pointer;transition:.16s;font-family:inherit;
+  }
+  .placecard:hover{border-color:#f0c19c;transform:translateY(-2px);box-shadow:0 8px 18px rgba(180,100,50,.13);}
+  .placecard svg{width:76px;height:76px;display:block;margin:0 auto 4px;}
+  .placecard .pn{font-size:23px;font-weight:800;color:var(--ink);}
+  .placecard .pw{font-size:20px;color:#9c4318;line-height:1.45;margin-top:4px;display:none;}
+  .placecard.open{border-color:#2f7d5a;background:#f2faf6;}
+  .placecard.open .pw{display:block;color:#256349;}
+  .signwrap{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#f2f6f8);border:1px solid var(--line);border-radius:16px;padding:8px;}
+  .signwrap svg{display:block;width:100%;height:auto;max-height:clamp(200px,calc(100vh - 430px),420px);}
+
+  /* ===== 3.3 专用：振动示波器 / 可点乐器 / 记录单输入 ===== */
+  .osc{background:linear-gradient(180deg,#14232e,#0e1a22);border-radius:12px;padding:6px 8px 4px;
+    box-shadow:inset 0 0 0 1px #24384a;}
+  .osc svg{display:block;width:100%;height:auto;}
+  .osc .osl{display:flex;justify-content:space-between;align-items:center;
+    font-size:15.5px;font-weight:700;color:#82a9c2;letter-spacing:.5px;padding:0 2px 2px;}
+  .hit{cursor:pointer;}
+  .hit:hover{filter:brightness(1.07);}
+  .lenrow{display:grid;grid-template-columns:1fr;gap:7px;}
+  .lenrow .swbtn{width:100%;padding:9px 6px;font-size:22px;}
+  .recdate{display:flex;align-items:center;gap:6px;justify-content:flex-end;
+    font-size:20px;color:#9c4318;font-weight:700;margin:0 0 5px;}
+  .recdate input{width:118px;border:0;border-bottom:1.6px solid #d9c0a6;background:transparent;
+    font:inherit;font-size:20px;color:#4a3b30;text-align:center;outline:none;padding:0 2px;}
+  .recdate input:focus{border-bottom-color:var(--snd);}
+  .rec td .cellin{width:100%;border:0;background:transparent;font:inherit;font-size:20.5px;
+    color:#4a3b30;outline:none;padding:1px 0;line-height:1.5;}
+  .rec td .cellin:focus{background:#fff7ef;}
+
+  /* ===== 点名系统浮层窗口（body 直属，不参与 fitAll 缩放） ===== */
+  .dm-btn{flex:0 0 auto;display:flex;align-items:center;gap:7px;font:inherit;font-size:18.5px;font-weight:700;
+    color:#b8430f;background:#fff;border:0;border-radius:999px;padding:7px 16px;cursor:pointer;
+    line-height:1.2;box-shadow:0 2px 8px rgba(60,20,0,.2);transition:.16s;}
+  .dm-btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(60,20,0,.28);}
+  .dm-btn:active{transform:none;}
+  .dm-btn .ico{font-size:19px;line-height:1;}
+  .dm-mask{position:fixed;inset:0;z-index:900;display:none;background:rgba(35,18,8,.42);}
+  .dm-mask.on{display:block;}
+  .dm-win{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(1180px,92vw);height:min(800px,86vh);background:#fff;border-radius:14px;overflow:hidden;
+    box-shadow:0 24px 64px rgba(30,12,0,.4);display:flex;flex-direction:column;}
+  .dm-mask.on .dm-win{animation:dmIn .18s ease-out;}   /* 只做位移/缩放，不碰 opacity：
+      整层 opacity 动画会把 iframe 也一起变半透明，动画没走完时窗口就是“透”的 */
+  @keyframes dmIn{from{transform:translate(-50%,-50%) scale(.955);}to{transform:translate(-50%,-50%) scale(1);}}
+  .dm-bar{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:7px 12px;cursor:move;user-select:none;
+    background:linear-gradient(120deg,#b8430f,#d9591f 58%,#f0994d);color:#fff;touch-action:none;}
+  .dm-dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#ffd7b0;box-shadow:0 0 0 3px rgba(255,255,255,.22);}
+  .dm-t{font-size:18px;font-weight:700;letter-spacing:.5px;}
+  .dm-s{font-size:15px;opacity:.85;}
+  .dm-sp{flex:1 0 auto;}
+  .dm-close{flex:0 0 auto;width:34px;height:34px;border:0;border-radius:9px;background:rgba(255,255,255,.16);
+    color:#fff;font-size:18px;line-height:1;cursor:pointer;transition:.15s;}
+  .dm-close:hover{background:rgba(255,255,255,.34);}
+  .dm-frame{flex:1 0 auto;min-height:0;width:100%;border:0;display:block;background:#fff;}
+  .dm-foot{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#fdf6f0;
+    border-top:1px solid #f0e2d5;font-size:15px;color:#8a7666;}
+  .dm-foot a{color:#c2531c;font-weight:700;text-decoration:none;}
+  .dm-foot a:hover{text-decoration:underline;}
+
+  /* ===== 课堂口径：页面上不出现提示条（用户 2026-11-04「不要出现任何提示」）=====
+     只隐藏、不删节点：JS 仍照常维护文案，日后想恢复提示，删掉下面两行即可。
+     注意 #fgQ 是教材原问句、拓展页末尾那句是教材思考题，两者不算提示，保留。===== */
+  #fgTip,#p2tip,#p3tip,#p4tip,#p5tip,#qztip,#p6tip{display:none!important;}
+  .qfoot{justify-content:flex-end;}
+  /* ===== 通用小按钮 ===== */
+  .btn.sm{font-size:21px;padding:7px 12px}
+
+  /* ===== 3.8：舞台 2/3、侧栏 1/3（全站规范） ===== */
+  .grid2.rec-right{grid-template-columns:minmax(0,2fr) minmax(360px,1fr);align-items:start;gap:14px;}
+  section[data-page="0"] > .card,
+  section[data-page="1"] > .card,
+  section[data-page="4"] > .card,
+  section[data-page="6"] > .card{flex:1 0 auto;display:flex;flex-direction:column;margin-bottom:0;}
+  section[data-page="0"] .grid2.rec-right,
+  section[data-page="1"] .grid2.rec-right,
+  section[data-page="4"] .grid2.rec-right,
+  section[data-page="6"] .grid2.rec-right{flex:0 0 auto;margin:auto 0;}
+  section[data-page="4"] .grid2.rec-right > div:first-child{display:flex;flex-direction:column;gap:8px;min-width:0;}
+
+  /* ===== 舞台统一规则：按画布真实比例 + 视口限高 =====
+     ① 必须限高：aspect-ratio 满宽元素的高度会随 fitAll 的宽度反补偿一起涨，
+        不封顶就成了"越缩越放不下"，整页被缩到 0.69、21px 字变 14px（3.8 曾如此）。
+     ② 限高时按比例反推 max-width，盒子才不会被拉得比图宽、两侧露出空白边。
+     ③ 高度不够时先让舞台缩，文字始终保持 21px —— 不靠整页缩放。
+        公式里光 header(104)+nav(57)+卡片内标题/说明/按钮 ~190 就要占掉 ~350。 */
+  .wrap{--shg:clamp(230px,calc(100vh - 270px),560px);      /* 两栏、无说明行（聚焦/拓展） */
+        --shf:clamp(200px,calc(100vh - 408px),640px);      /* 满宽 + 说明行 + 按钮行（鼓膜模拟） */
+        --shc:clamp(220px,calc(100vh - 374px),520px);      /* 两栏 + 说明行 + 按钮行（穿孔实验） */
+        --she:clamp(250px,calc(100vh - 300px),620px);}     /* 两栏 + 说明行（人耳结构） */
+  section[data-page="0"] .stage.fit{aspect-ratio:1020/400!important;height:auto;width:100%;
+    margin-left:auto;margin-right:auto;
+    max-height:var(--shg)!important;max-width:calc(var(--shg) * 2.55)!important;}
+  section[data-page="6"] .stage.fit{aspect-ratio:500/400!important;height:auto;width:100%;
+    margin-left:auto;margin-right:auto;
+    max-height:var(--shg)!important;max-width:calc(var(--shg) * 1.25)!important;}
+  section[data-page="3"] .stage.fit{aspect-ratio:1020/400!important;height:auto;width:100%;
+    margin-left:auto;margin-right:auto;flex:0 0 auto;margin-top:6px;
+    max-height:var(--shf)!important;max-width:calc(var(--shf) * 2.55)!important;}
+  section[data-page="4"] .stage.fit{aspect-ratio:1020/400!important;height:auto;width:100%;
+    margin-left:auto;margin-right:auto;
+    max-height:var(--shc)!important;max-width:calc(var(--shc) * 2.55)!important;}
+  section[data-page="1"] .stage.fit{aspect-ratio:1020/540!important;height:auto;width:100%;
+    margin-left:auto;margin-right:auto;
+    max-height:var(--she)!important;max-width:calc(var(--she) * 1.889)!important;}
+  section[data-page="3"] > .card{flex:1 0 auto;display:flex;flex-direction:column;margin-bottom:0;}
+  section[data-page="3"] .chiprow{flex:0 0 auto;}
+
+  /* 耳部位高亮 */
+  .earpart.on path{stroke:#e07a2c !important;}
+  .earpart.on circle{stroke:#e07a2c !important;}
+  .earpart:hover{filter:brightness(1.04);}
+
+  /* 已观察到的部位 */
+  .earname{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf7f1;border:1px solid var(--line);
+    border-radius:14px;padding:10px 12px;margin-top:9px;}
+  .earname .enlbl{font-size:20px;font-weight:800;color:#a08d7e;}
+  .enchip{font-size:20.5px;font-weight:700;padding:6px 14px;border-radius:999px;background:#f6ece2;
+    color:#a08d7e;border:1.6px solid #ecdfd3;cursor:pointer;transition:.16s;user-select:none;}
+  .enchip:hover{border-color:#e07a2c;color:#c2531c;}
+  .enchip.on{background:var(--snd);border-color:var(--snd);color:#fff;}
+
+  /* 教材气泡 */
+  .bubble{position:relative;margin:12px 0 0;padding:12px 16px 12px 18px;background:#e9f6f0;
+    border:2px dashed #86c6a8;border-radius:16px;font-size:21px;font-weight:700;color:#2f7d5a;text-align:center;}
+  .bubble:before{content:"";position:absolute;left:26px;top:-12px;width:0;height:0;
+    border:11px solid transparent;border-bottom-color:#86c6a8;}
+
+  /* 记录单输入行高 */
+  section[data-page="2"] > .card,
+  section[data-page="4"] .recpanel{flex:1 0 auto;}
+  section[data-page="2"] .rec td,
+  section[data-page="4"] .rec td{height:clamp(76px,9.5vh,120px);}
+  section[data-page="2"] > .card > .panel{flex:1 0 auto;display:flex;flex-direction:column;}
+  section[data-page="2"] .rec td{height:clamp(64px,11.5vh,140px);vertical-align:middle;}
+
+  /* 研讨页 */
+  section[data-page="5"] > .card{flex:1 0 auto;display:flex;flex-direction:column;margin-bottom:0;}
+  section[data-page="5"] .qbig{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:16px;}
+  section[data-page="5"] .qbig .qitem{flex:0 0 auto;margin-bottom:0;}
+  section[data-page="5"] .qbig .qitem .qhead{min-height:clamp(104px,12.5vh,152px);padding:18px 22px;gap:14px;align-items:center;}
+  section[data-page="5"] .qbig .qitem .qtxt{font-size:clamp(26px,1.95vw,34px);line-height:1.45;}
+  section[data-page="5"] .qbig .qitem .qno{width:34px;height:34px;font-size:23px;}
+  section[data-page="5"] .qbig .qitem .ans .inner{font-size:clamp(21px,1.4vw,26px);line-height:1.75;
+    padding:14px 18px 16px 70px;}
+
+
+  /* 按钮行：骨架里没有 .chiprow 定义，之前按钮是 inline 流、挤在左边还和文字重叠 */
+  .chiprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;}
+  .chiptip{font-size:21px;color:#a08d7e;font-weight:700;align-self:center;}
+  .btn.danger{background:#fff2ec;border-color:#efc2ae;color:#b03a12;}
+  .btn.danger:hover{background:#ffe6da;border-color:#d9603a;}
+</style>
+</head>
+<body>
+
+<!-- 点名系统浮层窗口（每页共用；放在 .wrap 外，不被整页缩放） -->
+<div class="dm-mask" id="dmMask">
+  <div class="dm-win" id="dmWin">
+    <div class="dm-bar" id="dmBar">
+      <span class="dm-dot"></span>
+      <span class="dm-t">课堂点名</span>
+      <span class="dm-sp"></span>
+      <button class="dm-close" id="dmClose" title="关闭（Esc）">✕</button>
+    </div>
+    <iframe class="dm-frame" id="dmFrame" title="课堂点名系统" src="about:blank"
+            allowfullscreen allow="fullscreen; autoplay"></iframe>
+    <div class="dm-foot">
+      <span>窗口可拖动 · 按 Esc 关闭</span>
+      <span class="dm-sp"></span>
+      <a id="dmOpen" href="#" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- 课堂点名系统（整页内联；iframe 用 srcdoc 加载，见 _s4.html 的 DM 段） -->
+<script type="text/plain" id="dmDoc">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课堂点名系统<\/title>
+<style>
+:root{
+  --bg:#eef1f7;
+  --card:#ffffff;
+  --ink:#1f2a44;
+  --ink2:#5c6b8a;
+  --line:#dfe4ee;
+  --brand:#4f6ef7;
+  --brand-d:#3a56d4;
+  --warm:#ff8a3d;
+  --gold:#f7b32b;
+  --ok:#2fb37a;
+  --shadow:0 4px 18px rgba(31,42,68,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
+  background:linear-gradient(180deg,#eef1f7 0%,#e6ebf5 100%);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.app{max-width:1240px;margin:0 auto;padding:0 18px 40px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  background:linear-gradient(100deg,#2b3a67 0%,#3a56d4 55%,#4f6ef7 100%);
+  color:#fff;border-radius:0 0 18px 18px;
+  padding:14px 26px;margin-bottom:16px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  box-shadow:0 6px 22px rgba(43,58,103,.28);
+}
+.topbar h1{font-size:22px;letter-spacing:2px;font-weight:700}
+.topbar .sub{font-size:12px;opacity:.75;margin-left:2px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.src-tag{
+  font-size:12px;background:rgba(255,255,255,.16);
+  padding:4px 10px;border-radius:20px;white-space:nowrap;
+}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+.tbtn{
+  background:rgba(255,255,255,.16);color:#fff;font-size:13px;
+  padding:7px 14px;border-radius:8px;transition:.15s;
+}
+.tbtn:hover{background:rgba(255,255,255,.32)}
+.gbtn{
+  background:#fff;color:var(--ink2);border:1px solid var(--line);
+  font-size:12px;padding:5px 12px;border-radius:7px;transition:.15s;
+}
+.gbtn:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- 控制面板 ---------- */
+.panel{
+  background:var(--card);border-radius:14px;padding:14px 18px;
+  box-shadow:var(--shadow);margin-bottom:16px;
+}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 0}
+.row + .row{border-top:1px dashed var(--line)}
+.row .label{
+  font-size:13px;color:var(--ink2);font-weight:700;
+  min-width:62px;letter-spacing:1px;
+}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  background:#f2f4fa;color:var(--ink2);border:1px solid transparent;
+  padding:7px 16px;border-radius:9px;font-size:15px;font-weight:600;transition:.15s;
+}
+.tab:hover{background:#e6eaf7;color:var(--brand)}
+.tab.on{
+  background:var(--brand);color:#fff;
+  box-shadow:0 4px 12px rgba(79,110,247,.32);
+}
+.tab .n{font-size:11px;opacity:.7;margin-left:4px;font-weight:400}
+.tab.sm{padding:6px 14px;font-size:14px}
+.chk{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:13px;color:var(--ink2);cursor:pointer;user-select:none;
+}
+.chk input{width:15px;height:15px;accent-color:var(--brand);cursor:pointer}
+.mode-tag{
+  font-size:11px;color:#8b93a8;background:#f2f4fa;border-radius:20px;
+  padding:3px 11px;white-space:nowrap;
+}
+.spacer{flex:1}
+
+/* ---------- 舞台 ---------- */
+.stage{
+  background:linear-gradient(180deg,#ffffff 0%,#f7f9fd 100%);
+  border-radius:16px;padding:22px 18px 18px;
+  box-shadow:var(--shadow);margin-bottom:16px;text-align:center;
+}
+.reels{
+  display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+  margin-bottom:18px;min-height:130px;
+}
+.reel-box{
+  width:190px;max-width:44vw;background:#fff;
+  border:2px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:.25s;
+}
+.reel-box.running{border-color:var(--brand);box-shadow:0 0 0 4px rgba(79,110,247,.12)}
+.reel-box.hit{
+  border-color:var(--gold);
+  box-shadow:0 0 0 5px rgba(247,179,43,.22),0 10px 26px rgba(247,179,43,.3);
+}
+.reel-idx{
+  font-size:12px;color:var(--ink2);padding:6px 0;
+  background:#f7f9fd;border-top:1px solid var(--line);letter-spacing:1px;
+}
+.reel-box.hit .reel-idx{background:#fff8e8;color:#a9761a;font-weight:700}
+.reel-window{
+  height:112px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#fff,#fbfcff);
+}
+.reel-window::before,.reel-window::after{
+  content:"";position:absolute;left:0;right:0;height:26px;z-index:3;pointer-events:none;
+}
+.reel-window::before{top:0;background:linear-gradient(180deg,#fff,rgba(255,255,255,0))}
+.reel-window::after{bottom:0;background:linear-gradient(0deg,#fff,rgba(255,255,255,0))}
+.reel{will-change:transform}
+.reel .nm{
+  height:112px;line-height:112px;font-size:40px;font-weight:700;
+  color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.reel-box.idle .reel .nm{color:#c3c9d8;font-size:34px}
+.reel-box.hit .reel .nm{color:var(--warm);font-size:44px;animation:pop .5s ease}
+@keyframes pop{
+  0%{transform:scale(.72);opacity:.3}
+  55%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+.stage-actions{display:flex;justify-content:center;gap:14px;align-items:center}
+.big{
+  font-size:19px;font-weight:700;letter-spacing:3px;
+  padding:14px 52px;border-radius:12px;color:#fff;
+  background:linear-gradient(135deg,#4f6ef7,#7a4ff7);
+  box-shadow:0 8px 22px rgba(79,110,247,.36);transition:.15s;
+}
+.big:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(79,110,247,.44)}
+.big:active{transform:translateY(0)}
+.big:disabled{background:#c5cbdc;box-shadow:none;cursor:not-allowed;transform:none}
+.big.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line);box-shadow:none}
+.big.ghost:hover{border-color:var(--warm);color:var(--warm)}
+.big.ghost:disabled{opacity:.4}
+.result-tip{
+  margin-top:14px;font-size:15px;color:var(--ink2);min-height:22px;letter-spacing:.5px;
+}
+.result-tip b{color:var(--warm);font-size:17px}
+.kbd{
+  display:inline-block;font-size:11px;color:#96a0b8;background:#f2f4fa;
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px;
+}
+
+/* ---------- 下部 ---------- */
+.bottom{display:grid;grid-template-columns:1fr 300px;gap:16px}
+@media(max-width:900px){.bottom{grid-template-columns:1fr}}
+.box{background:var(--card);border-radius:14px;padding:14px 18px 18px;box-shadow:var(--shadow)}
+.box h3{
+  font-size:14px;color:var(--ink2);margin-bottom:12px;letter-spacing:1px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.box h3 .cnt{font-size:12px;color:#96a0b8;font-weight:400}
+.box h3 .fr{margin-left:auto;display:flex;gap:6px}
+.grid{display:flex;flex-wrap:wrap;gap:7px}
+.stu{
+  padding:7px 13px;border-radius:8px;font-size:15px;
+  background:#f4f6fc;color:var(--ink);border:1px solid transparent;transition:.2s;
+}
+.stu.picked{background:#eef0f4;color:#aab2c4;text-decoration:line-through}
+.stu.now{
+  background:linear-gradient(135deg,#ff8a3d,#ffb066);color:#fff;font-weight:700;
+  text-decoration:none;transform:scale(1.14);
+  box-shadow:0 6px 16px rgba(255,138,61,.42);
+}
+.stu.win{animation:win .7s ease}
+@keyframes win{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.5) rotate(-4deg)}
+  100%{transform:scale(1.14)}
+}
+.hist{list-style:none;max-height:430px;overflow-y:auto}
+.hist li{
+  font-size:13px;padding:7px 4px;border-bottom:1px dashed var(--line);
+  display:flex;gap:10px;color:var(--ink);
+}
+.hist li .t{color:#96a0b8;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist li .w{font-weight:600}
+.hist li:last-child{border-bottom:none}
+.empty{color:#aab2c4;font-size:13px;padding:26px 4px;text-align:center;line-height:2}
+
+/* ---------- 弹层 ---------- */
+.mask{
+  position:fixed;inset:0;background:rgba(24,32,52,.5);
+  display:none;align-items:center;justify-content:center;z-index:99;
+  backdrop-filter:blur(3px);
+}
+.mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;padding:26px 30px;width:min(520px,92vw);
+  box-shadow:0 20px 60px rgba(0,0,0,.28);
+}
+.modal h4{font-size:17px;margin-bottom:8px}
+.modal p{font-size:13px;color:var(--ink2);line-height:1.9;margin-bottom:14px}
+.modal p code{
+  background:#f2f4fa;padding:1px 6px;border-radius:4px;font-size:12px;color:var(--brand);
+}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.pbtn{
+  background:var(--brand);color:#fff;padding:9px 22px;border-radius:9px;
+  font-size:14px;font-weight:600;transition:.15s;
+}
+.pbtn:hover{background:var(--brand-d)}
+.pbtn.gray{background:#eef0f6;color:var(--ink2)}
+.pbtn.gray:hover{background:#e2e6f0}
+.toast{
+  position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);
+  background:rgba(31,42,68,.94);color:#fff;padding:11px 24px;border-radius:10px;
+  font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+<\/style>
+<\/head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <h1>课堂点名系统<\/h1>
+    <span class="sub">丁香路小学 · 离线本机运行<\/span>
+    <div class="top-actions">
+      <span class="src-tag" id="srcTag">名单来源：内置数据<\/span>
+      <button class="tbtn" id="btnImport">导入 / 更新名单<\/button>
+      <button class="tbtn" id="btnFull">全屏<\/button>
+    <\/div>
+  <\/header>
+
+  <section class="panel">
+    <div class="row">
+      <span class="label">选择班级<\/span>
+      <div class="tabs" id="classTabs"><\/div>
+    <\/div>
+    <div class="row">
+      <span class="label">抽取人数<\/span>
+      <div class="tabs" id="countTabs"><\/div>
+      <span class="spacer"><\/span>
+      <label class="chk"><input type="checkbox" id="noRepeat">不重复抽取<\/label>
+      <span id="modeTag" class="mode-tag">有放回（每次都抽全班）<\/span>
+      <label class="chk"><input type="checkbox" id="soundOn" checked>音效<\/label>
+      <button class="gbtn" id="btnResetPicked">清空已点<\/button>
+    <\/div>
+    <div class="row">
+      <span class="label">滚动时长<\/span>
+      <div class="tabs" id="durTabs"><\/div>
+      <span class="spacer"><\/span>
+      <span style="font-size:12px;color:#96a0b8">空格键开始 / 停止 · 数字键切换人数<\/span>
+    <\/div>
+  <\/section>
+
+  <section class="stage">
+    <div class="reels" id="reels"><\/div>
+    <div class="stage-actions">
+      <button class="big" id="btnStart">开始点名<\/button>
+      <button class="big ghost" id="btnStop" disabled>立即停止<\/button>
+    <\/div>
+    <div class="result-tip" id="resultTip">选择班级后点击「开始点名」<span class="kbd">空格<\/span><\/div>
+  <\/section>
+
+  <div class="bottom">
+    <div class="box">
+      <h3>本班学生名单 <span class="cnt" id="clsInfo"><\/span>
+        <span class="fr">
+          <button class="gbtn" id="btnExport">导出记录<\/button>
+          <button class="gbtn" id="btnClearHist">清空本班记录<\/button>
+        <\/span>
+      <\/h3>
+      <div class="grid" id="grid"><\/div>
+    <\/div>
+    <div class="box">
+      <h3><span id="histTitle">点名记录<\/span> <span class="cnt" id="histCnt"><\/span><\/h3>
+      <div style="font-size:11px;color:#a3abbf;margin:-6px 0 8px">各班级记录分开保存，关闭浏览器不会丢失<\/div>
+      <ol class="hist" id="hist"><\/ol>
+    <\/div>
+  <\/div>
+<\/div>
+
+<!-- 导入说明弹层 -->
+<div class="mask" id="mask">
+  <div class="modal">
+    <h4 id="mTitle">导入 / 更新名单<\/h4>
+    <div id="mBody"><\/div>
+    <div class="acts">
+      <button class="pbtn gray" id="mClose">知道了<\/button>
+      <button class="pbtn gray" id="mDir">选择名单文件夹<\/button>
+      <button class="pbtn" id="mPick">选择 xlsx 文件<\/button>
+    <\/div>
+  <\/div>
+<\/div>
+
+<div class="toast" id="toast"><\/div>
+<input type="file" id="filePick" accept=".xlsx" multiple style="display:none">
+<input type="file" id="dirPick" webkitdirectory directory multiple style="display:none">
+
+<script>
+/* ============ 内置兜底数据（students.js 缺失时使用） ============ */
+var FALLBACK_TIME = 1788182765;
+var FALLBACK_DATA = {"4.2班":["徐子霖","赵夏一","葛文铠","郭梓轩","任韬","马萨","丁梓洺","郝峻暄","米馨玥","刘怡辰","张栩赫","徐诺","张谨璇","武子硕","王子瞳","南迪亚","任佳奕","董沐泽","高晟嘉","赵浦睿韬","李璟慕","刘佳垚","高语彤","李玄","李梓仪","赵可暄","闫璇","李柯萱","张哲宇","戊恩齐","杨丹阳","刘富瑶","王翊弢","武建尧","孙嘉妙","刘芷菡","赵禹墨","云诗淇","侯昊璇","施东烨","李颖","郭漫淋","范钰涵","付嵩尧","郭思辰","郭杰","乔小米","刘梓琪","赵旌绣","石苏米亚","王乐"],"4.4班":["李瞐嘉","魏子宸","李思源","曹雯智","杨懿邯","潘雨柔","樊曦月","杨欣怡","刘佳","勾晨希","潘九硕","姚砚铭","田沐阳","李明达","贾允颜","温子桐","吴语萱","王梓","王聚彬","韩泽睿","张嘉妍","聂艺晨","赵一轩","肖宇航","秦奕炘","王子琪","韩昊轩","边博颜","赵柏宇","李思颖","高炜彤","米紫玥","田益阁","王若嫣","袁京溥","郝清扬","徐艺洋","张博洋","宋涵希","王斯弘","蔡名博","云奕玮","孙佳桭","董新浩","王娅雯","姚沐希","李熙禾","张白轩","杨哲昊","邢易臻"],"4.5班":["白欣瑶","陈桦","成梓玙","范宇宁","冯裕森","高锦轩","郭雅欣","郭璇","韩佳霖","韩佳澍","韩滢煊","何恩赫伦","侯家舜","胡馨予","李宇锋","李羽轩","李宥辰","马垲雯","马路阳","南世潇","庞博轩","苏嘉诚","唐懿恺","田一祎","王彦华","王悦可","王子璇","王馨","王瀚","王珂","夏衍泽","邢柯蕊","徐哲","薛之辰","杨桐","杨瀚博","杨雯淇","于琬琰","云柏霖","战诗岳","张慧敏","张嘉轩","胡欣玥","张语默","张郁昕","张溥喆雯","张梓琪","赵姝辰","卓枫皓"],"4.6班":["周诺妍","李泽睿","贺柏宁","葛子希","丁姝涵","侯佳欣","邵乘鹏","张梓惜","张梓晨","赵浩成","张舒涵","王子夫","赵檬萱","杨蕊","张欣宇","王译曼","石可欣","兰轩","闫妤露","邢陌哲","牛奕然","韩垚伊","闫凌斐","梁硕","骞子硕","刘欧日根","武昊泽","赵阳","张祉佑","陈林","侯沂梵","翟荣妍","王墨伊","张沐","李柏澄","张熙冉","张静姝","刘泓成","赵圃楠","王子诚","石梓浩","吴佳容","魏湘","张舒媛","张毅帆","穆昊廷","孙恺琦","梁奕歆","金辰宇","杜沂玹"],"4.7班":["阿茹娜","阿优夫","安奕璇","祃栋航","陈智辉","窦一丹","付一辰","耿绍阳","赫宸","贺梓涵","侯昕冉","焦冉","焦文哲","景虹禎","雷东晓","李依凡","李昕阳","李雨轩","李卓融","刘佳琪","刘坤","刘一诺","刘书洋","鲁屹伦","马率宸","聂若言","牛子阳","乔嘉禾","邱煊莹","贠姝彤","孙梓曦","滕和","辛启","王瀚萱","王继尧","王溪妍","王晟旭","王晰","王一涵","王一淏","王子谦","王子睿","闫子涵","尹博涵","于思涵","银玥","张雨涵","张洪浩","张宇泽","赵初阳","朱婧祯","文曦"],"4.8班":["崔文博","岑易燊","辛昊宇","袁子淇","李敏","曲子萱","朱圣冶","张耀洋","于米淇","图如故","郭景安","丁文轩","高续恩","李泽睿","张景伦","骆琳","张嫣洁","张泽轩","郝艺馨","马璐宜","燕峥齐","席子墨","陈思彤","张翊","苏弈萌","宋梓豪","冯研姝","齐子乐","王浩楠","白颖豪","张梓伊","荣怡鑫","高梦瑶","陈麒旭","张潇颖","王雅菲","梁梓橦","张芯芮","李子航","杜泽","王曼妮","李杰","高杰","崔家瑞","阿思如","郭浠雯","刘芯辰","张维烜","宋欣子萱","贾旖馨","郑钰馨"],"4.9班":[],"4.10班":["王昱博","王浩然","郭宇峰","武雯婧","曹斐雅","张可馨","雷铠泽","韩皓晅","连思雯","冯朵","马依诺","刘芷菡","杨昀泽","姚诺","祁思妙","马靖萱","刘占勋","张晨旭","蒋旭伦","任书泽","孔令轩","张启航","王怡浓","武赫琳","李佳旻","白一凡","周钰洋","高孟曦","邱楚涵","张艺晗","李佩瑄","刘佳凡","庞靖凡","关梓瑶","张子皓","魏梓瑄","张哲源","周艺凡","张栩仲","王奕霏","刘栢琛","云子恒","张然桐","闫昊廷","侯嘉豪","孙浩然","代楚瑞","秦子轩","李佳牧","米霓艾伊斯"]};
+<\/script>
+<script>
+// 本文件由「更新名单.py」自动生成，请勿手动编辑
+// 在 Excel 里改完姓名后，双击「更新名单.bat」重新生成本文件
+// 名单基准时间（取最新修改的 Excel）：2026-09-29 08:13:03
+window.CLASS_DATA_TIME = 1790640783;
+window.CLASS_DATA = {
+  "4.2班": [
+    "丁梓洺",
+    "董沐泽",
+    "范钰涵",
+    "付嵩尧",
+    "高晟嘉",
+    "高语彤",
+    "葛文铠",
+    "郭杰",
+    "郭漫淋",
+    "郭思辰",
+    "郭梓轩",
+    "郝峻暄",
+    "侯昊璇",
+    "李璟慕",
+    "李柯萱",
+    "李玄",
+    "李颖",
+    "李梓仪",
+    "刘富瑶",
+    "刘佳垚",
+    "刘怡辰",
+    "刘芷菡",
+    "刘梓琪",
+    "马萨",
+    "米馨玥",
+    "南迪亚",
+    "乔小米",
+    "任佳奕",
+    "任韬",
+    "施东烨",
+    "石苏米亚",
+    "孙嘉妙",
+    "王翊弢",
+    "王子瞳",
+    "武建尧",
+    "武子硕",
+    "戊恩齐",
+    "徐诺",
+    "徐子霖",
+    "闫璇",
+    "杨丹阳",
+    "云诗淇",
+    "张谨璇",
+    "张栩赫",
+    "张哲宇",
+    "赵旌绣",
+    "赵可暄",
+    "赵浦睿韬",
+    "赵夏一",
+    "赵禹墨",
+    "阿那尔"
+  ],
+  "4.4班": [
+    "边博颜",
+    "蔡名博",
+    "曹雯智",
+    "董新浩",
+    "樊曦月",
+    "高炜彤",
+    "勾晨希",
+    "韩昊轩",
+    "韩泽睿",
+    "郝清扬",
+    "贾允颜",
+    "李明达",
+    "李瞐嘉",
+    "李思颖",
+    "李思源",
+    "李熙禾",
+    "刘佳",
+    "米紫玥",
+    "聂艺晨",
+    "潘九硕",
+    "潘雨柔",
+    "秦奕炘",
+    "宋涵希",
+    "孙佳桭",
+    "田沐阳",
+    "田益阁",
+    "王聚彬",
+    "王若嫣",
+    "王斯弘",
+    "王娅雯",
+    "王子琪",
+    "王梓",
+    "魏子宸",
+    "温子桐",
+    "吴语萱",
+    "肖宇航",
+    "邢易臻",
+    "徐艺洋",
+    "杨欣怡",
+    "杨懿邯",
+    "杨哲昊",
+    "姚沐希",
+    "姚砚铭",
+    "袁京溥",
+    "云奕玮",
+    "张白轩",
+    "张博洋",
+    "张嘉妍",
+    "赵柏宇",
+    "赵一轩",
+    "李心悦"
+  ],
+  "4.5班": [
+    "白欣瑶",
+    "陈桦",
+    "成梓玙",
+    "范宇宁",
+    "冯裕森",
+    "高锦轩",
+    "郭璇",
+    "郭雅欣",
+    "韩佳霖",
+    "韩佳澍",
+    "韩滢煊",
+    "何恩赫伦",
+    "侯家舜",
+    "胡欣玥",
+    "胡馨予",
+    "李宥辰",
+    "李宇锋",
+    "李羽轩",
+    "马垲雯",
+    "马路阳",
+    "南世潇",
+    "庞博轩",
+    "苏嘉诚",
+    "唐懿恺",
+    "田一祎",
+    "王瀚",
+    "王珂",
+    "王馨",
+    "王彦华",
+    "王悦可",
+    "王子璇",
+    "夏衍泽",
+    "邢柯蕊",
+    "徐哲",
+    "薛之辰",
+    "杨瀚博",
+    "杨桐",
+    "杨雯淇",
+    "于琬琰",
+    "云柏霖",
+    "战诗岳",
+    "张慧敏",
+    "张嘉轩",
+    "张溥喆雯",
+    "张语默",
+    "张郁昕",
+    "张梓琪",
+    "赵姝辰",
+    "卓枫皓"
+  ],
+  "4.6班": [
+    "陈林",
+    "翟荣妍",
+    "丁姝涵",
+    "杜沂玹",
+    "葛子希",
+    "韩垚伊",
+    "贺柏宁",
+    "侯佳欣",
+    "侯沂梵",
+    "金辰宇",
+    "兰轩",
+    "李柏澄",
+    "李泽睿",
+    "梁硕",
+    "梁奕歆",
+    "刘泓成",
+    "刘欧日根",
+    "穆昊廷",
+    "牛奕然",
+    "骞子硕",
+    "邵乘鹏",
+    "石可欣",
+    "石梓浩",
+    "孙恺琦",
+    "王墨伊",
+    "王译曼",
+    "王子诚",
+    "王子夫",
+    "魏湘",
+    "吴佳容",
+    "武昊泽",
+    "邢陌哲",
+    "闫凌斐",
+    "闫妤露",
+    "杨蕊",
+    "张静姝",
+    "张沐",
+    "张舒涵",
+    "张舒媛",
+    "张熙冉",
+    "张欣宇",
+    "张毅帆",
+    "张祉佑",
+    "张梓晨",
+    "张梓惜",
+    "赵浩成",
+    "赵檬萱",
+    "赵圃楠",
+    "赵阳",
+    "周诺妍"
+  ],
+  "4.7班": [
+    "阿茹娜",
+    "阿优夫",
+    "安奕璇",
+    "陈智辉",
+    "窦一丹",
+    "付一辰",
+    "耿绍阳",
+    "贺梓涵",
+    "赫宸",
+    "侯昕冉",
+    "焦冉",
+    "焦文哲",
+    "景虹禎",
+    "雷东晓",
+    "李昕阳",
+    "李依凡",
+    "李雨轩",
+    "李卓融",
+    "刘佳琪",
+    "刘坤",
+    "刘书洋",
+    "刘一诺",
+    "鲁屹伦",
+    "马率宸",
+    "祃栋航",
+    "聂若言",
+    "牛子阳",
+    "乔嘉禾",
+    "邱煊莹",
+    "孙梓曦",
+    "滕和",
+    "王晟旭",
+    "王瀚萱",
+    "王继尧",
+    "王晰",
+    "王溪妍",
+    "王一涵",
+    "王一淏",
+    "王子谦",
+    "王子睿",
+    "文曦",
+    "辛启",
+    "闫子涵",
+    "银玥",
+    "尹博涵",
+    "于思涵",
+    "贠姝彤",
+    "张洪浩",
+    "张宇泽",
+    "张雨涵",
+    "赵初阳",
+    "朱婧祯"
+  ],
+  "4.8班": [
+    "阿思如",
+    "白颖豪",
+    "岑易燊",
+    "陈麒旭",
+    "陈思彤",
+    "崔家瑞",
+    "崔文博",
+    "丁文轩",
+    "杜泽",
+    "冯研姝",
+    "高杰",
+    "高梦瑶",
+    "高续恩",
+    "郭景安",
+    "郭浠雯",
+    "郝艺馨",
+    "贾旖馨",
+    "李杰",
+    "李敏",
+    "李泽睿",
+    "李子航",
+    "梁梓橦",
+    "刘芯辰",
+    "骆琳",
+    "马璐宜",
+    "齐子乐",
+    "曲子萱",
+    "荣怡鑫",
+    "宋欣子萱",
+    "宋梓豪",
+    "苏弈萌",
+    "图如故",
+    "王浩楠",
+    "王曼妮",
+    "王雅菲",
+    "席子墨",
+    "辛昊宇",
+    "燕峥齐",
+    "于米淇",
+    "袁子淇",
+    "张景伦",
+    "张维烜",
+    "张潇颖",
+    "张芯芮",
+    "张嫣洁",
+    "张耀洋",
+    "张翊",
+    "张泽轩",
+    "张梓伊",
+    "郑钰馨",
+    "朱圣冶"
+  ],
+  "4.9班": [
+    "白恩泽",
+    "毕梓川",
+    "曹佳怡",
+    "陈奕安",
+    "程旨艺",
+    "单一鸣",
+    "董子楠",
+    "高沐尧",
+    "高宇轩",
+    "郭潇楠",
+    "郭乙莹",
+    "郝东祺",
+    "贾皓轩",
+    "李沐瑶",
+    "李昕悦",
+    "李怡诺",
+    "刘彬辰",
+    "刘杭盖",
+    "吕昊轩",
+    "马浩钦",
+    "马琦朵",
+    "孟林耀",
+    "裴彦锟",
+    "任娅辰",
+    "任紫含",
+    "沈宗葳",
+    "思佳琳",
+    "斯欽布赫",
+    "苏芝安",
+    "王博",
+    "王岩溪",
+    "王一晗",
+    "王雨嘉",
+    "王悦祎",
+    "王梓洋",
+    "邬浩天",
+    "谢博阳",
+    "邢涵嫣",
+    "杨雨鑫",
+    "杨紫琦",
+    "于心瑶",
+    "云昕冉",
+    "张昊冉",
+    "张若琪",
+    "张兴悦",
+    "赵文希迪",
+    "赵怡雯",
+    "赵艺舒",
+    "赵泽林"
+  ],
+  "4.10班": [
+    "白一凡",
+    "曹斐雅",
+    "代楚瑞",
+    "冯朵",
+    "高玉庭",
+    "关梓瑶",
+    "郭宇峰",
+    "韩皓晅",
+    "侯嘉豪",
+    "蒋旭伦",
+    "孔令轩",
+    "雷铠泽",
+    "李佳旻",
+    "李佳牧",
+    "李佩瑄",
+    "连思雯",
+    "刘栢琛",
+    "刘佳凡",
+    "刘占勋",
+    "刘芷菡",
+    "马靖萱",
+    "马依诺",
+    "米霓艾伊斯",
+    "庞靖凡",
+    "祁思妙",
+    "秦子轩",
+    "邱楚涵",
+    "任书泽",
+    "孙浩然",
+    "王浩然",
+    "王怡浓",
+    "王奕霏",
+    "王昱博",
+    "魏梓瑄",
+    "武赫琳",
+    "武雯婧",
+    "闫昊廷",
+    "杨昀泽",
+    "姚诺",
+    "云子恒",
+    "张晨旭",
+    "张可馨",
+    "张启航",
+    "张然桐",
+    "张栩仲",
+    "张艺晗",
+    "张哲源",
+    "张子皓",
+    "周艺凡",
+    "周钰洋",
+    "安怡洋"
+  ]
+};
+
+<\/script>
+<script>
+function boot(){
+'use strict';
+
+/* ==================== 数据层 ====================
+   名单有两个来源：students.js（双击「更新名单.bat」生成）
+   和页面内导入（存在浏览器缓存里）。谁的时间戳新就用谁，
+   这样 Excel 改完跑一次 bat，一定能盖过旧的缓存数据。 */
+var LS_DATA = 'dm_classdata_v1';
+var LS_HIST = 'dm_history_v1';
+var DATA = {}, SOURCE = '内置兜底数据';
+
+function fmtTime(sec){
+  if(!sec) return '未知时间';
+  var d = new Date(sec * 1000), p = function(n){ return n<10?'0'+n:''+n; };
+  return (d.getMonth()+1) + '月' + d.getDate() + '日 ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+try{
+  var tJS = window.CLASS_DATA_TIME || 0;
+  var box = null;
+  try{ box = JSON.parse(localStorage.getItem(LS_DATA) || 'null'); }catch(e){}
+  var tLS = (box && box.time) ? box.time : 0;
+  if(box && box.data && Object.keys(box.data).length && tLS > tJS){
+    DATA = box.data; SOURCE = '页面导入 · ' + fmtTime(tLS);
+  } else if(window.CLASS_DATA && Object.keys(window.CLASS_DATA).length){
+    DATA = window.CLASS_DATA; SOURCE = '名单文件 · ' + fmtTime(tJS);
+  } else if(box && box.data && Object.keys(box.data).length){
+    DATA = box.data; SOURCE = '页面导入 · ' + fmtTime(tLS);
+  } else { DATA = FALLBACK_DATA || {}; }
+}catch(e){ DATA = FALLBACK_DATA || {}; }
+
+function classOrder(){
+  return Object.keys(DATA).sort(function(a,b){
+    var ma=a.match(/^(\d+)\D+(\d+)/), mb=b.match(/^(\d+)\D+(\d+)/);
+    if(ma&&mb) return (ma[1]-mb[1]) || (ma[2]-mb[2]);
+    return a.localeCompare(b,'zh');
+  });
+}
+
+/* ==================== 状态 ==================== */
+var state = {
+  cls: null,
+  count: 1,
+  duration: 2000,
+  noRepeat: false,   // 默认「有放回」：每次都从全班抽，抽过的人还会再被抽到
+  sound: true,
+  running: false,
+  ctrl: null,        // 当前滚动动画控制器
+  picked: {},        // cls -> [name,...]
+  history: [],       // {t, cls, names}
+  lastWin: []
+};
+var REEL_H = 112;
+
+/* ==================== DOM ==================== */
+var $ = function(id){ return document.getElementById(id); };
+var elClass = $('classTabs'), elCount = $('countTabs'), elDur = $('durTabs');
+var elReels = $('reels'), elGrid = $('grid'), elHist = $('hist');
+
+/* ==================== 工具 ==================== */
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');},2200);
+}
+function shuffle(a){
+  var r=a.slice();
+  for(var i=r.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=r[i]; r[i]=r[j]; r[j]=tmp;
+  }
+  return r;
+}
+function nowTime(){
+  var d=new Date(), p=function(n){return n<10?'0'+n:''+n;};
+  return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+/* ---- 点名记录：按班级分开存，关掉浏览器也不会丢 ---- */
+function todayStr(){
+  var d=new Date(), p=function(n){return n<10?'0'+n:''+n;};
+  return p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function allHist(){
+  try{ return JSON.parse(localStorage.getItem(LS_HIST) || '{}') || {}; }catch(e){ return {}; }
+}
+function saveAllHist(o){ try{ localStorage.setItem(LS_HIST, JSON.stringify(o)); }catch(e){} }
+function loadHistory(c){
+  state.history = allHist()[c] || [];
+}
+function pushHistory(c, names){
+  var a = allHist();
+  if(!a[c]) a[c] = [];
+  a[c].unshift({ d: todayStr(), t: nowTime(), cls: c, names: names.slice() });
+  if(a[c].length > 500) a[c].length = 500;
+  saveAllHist(a);
+  state.history = a[c];
+}
+function clearHistory(c){
+  var a = allHist();
+  a[c] = [];
+  saveAllHist(a);
+  state.history = [];
+}
+
+/* ---- 点名进度：按班级单独存 ---- */
+function lsKey(c){ return 'dm_picked_'+c; }
+function loadPicked(c){
+  if(state.picked[c]) return state.picked[c];
+  var arr=[];
+  try{ arr = JSON.parse(localStorage.getItem(lsKey(c))||'[]'); }catch(e){ arr=[]; }
+  state.picked[c]=arr;
+  return arr;
+}
+function savePicked(c){
+  try{ localStorage.setItem(lsKey(c), JSON.stringify(state.picked[c]||[])); }catch(e){}
+}
+
+/* ==================== 音效（Web Audio 合成，无外部文件） ==================== */
+var Audio2 = {
+  ctx:null, tickTimer:null,
+  ac:function(){
+    if(!this.ctx){
+      var C = window.AudioContext || window.webkitAudioContext;
+      if(!C) return null;
+      this.ctx = new C();
+    }
+    if(this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  blip:function(freq, dur, vol, type){
+    var ac; try{ ac=this.ac(); }catch(e){ return; }
+    if(!ac) return;
+    try{
+    var o=ac.createOscillator(), g=ac.createGain();
+    o.type=type||'square'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0, ac.currentTime);
+    g.gain.linearRampToValueAtTime(vol||0.03, ac.currentTime+0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime+dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime+dur+0.02);
+    }catch(e){}
+  },
+  startTick:function(){
+    var self=this;
+    this.stopTick();
+    this.tickTimer = setInterval(function(){ self.blip(1200, 0.02, 0.018, 'square'); }, 62);
+  },
+  stopTick:function(){ if(this.tickTimer){ clearInterval(this.tickTimer); this.tickTimer=null; } },
+  chime:function(){
+    var ac; try{ ac=this.ac(); }catch(e){ return; }
+    if(!ac) return;
+    var notes=[523.25, 659.25, 783.99, 1046.5], self=this;
+    notes.forEach(function(f,i){
+      setTimeout(function(){
+        try{
+          var o=ac.createOscillator(), g=ac.createGain();
+          o.type='sine'; o.frequency.value=f;
+          g.gain.setValueAtTime(0, ac.currentTime);
+          g.gain.linearRampToValueAtTime(0.16, ac.currentTime+0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime+0.55);
+          o.connect(g); g.connect(ac.destination);
+          o.start(); o.stop(ac.currentTime+0.6);
+        }catch(e){}
+      }, i*110);
+    });
+  }
+};
+
+/* ==================== 渲染：班级 / 人数 / 时长 ==================== */
+function renderClasses(){
+  var list = classOrder();
+  if(!list.length){
+    elClass.innerHTML='<span style="color:#aab2c4;font-size:13px">暂无班级，请点击右上角「导入 / 更新名单」<\/span>';
+    return;
+  }
+  elClass.innerHTML='';
+  list.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='tab'+(c===state.cls?' on':'');
+    b.innerHTML=c+'<span class="n">'+(DATA[c]||[]).length+'人<\/span>';
+    b.onclick=function(){ selectClass(c); };
+    elClass.appendChild(b);
+  });
+}
+function renderTabs(){
+  elCount.innerHTML='';
+  [1,2,3,4].forEach(function(n){
+    var b=document.createElement('button');
+    b.className='tab sm'+(n===state.count?' on':'');
+    b.textContent=n+' 人';
+    b.onclick=function(){ state.count=n; renderTabs(); buildReels(); };
+    elCount.appendChild(b);
+  });
+  elDur.innerHTML='';
+  [2,4,6,8].forEach(function(s){
+    var b=document.createElement('button');
+    b.className='tab sm'+(s*1000===state.duration?' on':'');
+    b.textContent=s+' 秒';
+    b.onclick=function(){ state.duration=s*1000; renderTabs(); };
+    elDur.appendChild(b);
+  });
+}
+function selectClass(c){
+  state.cls=c;
+  renderClasses();
+  renderGrid();
+  buildReels();
+  loadHistory(c);
+  renderHist();
+  $('resultTip').innerHTML='已选择 '+c+'，点击「开始点名」<span class="kbd">空格<\/span>';
+}
+
+/* ==================== 渲染：学生网格 ==================== */
+/* 统计本班每个学生被点到的次数（有放回模式下用来看谁被点得多） */
+function hitCount(c){
+  var h = allHist()[c] || [], m = {};
+  for(var i=0;i<h.length;i++){
+    var ns = h[i].names || [];
+    for(var j=0;j<ns.length;j++) m[ns[j]] = (m[ns[j]]||0) + 1;
+  }
+  return m;
+}
+function topHit(c){
+  var m = hitCount(c), best = null, bn = 1;
+  for(var k in m){ if(m[k] > bn){ bn = m[k]; best = k; } }
+  return best ? (best + '（' + bn + '次）') : null;
+}
+/* 同步「抽取模式」相关的界面状态 */
+function syncModeUI(){
+  var on = state.noRepeat, b = $('btnResetPicked'), tag = $('modeTag'), cb = $('noRepeat');
+  if(cb) cb.checked = on;
+  if(b){
+    b.disabled = !on;
+    b.style.opacity = on ? '1' : '.4';
+    b.title = on ? '' : '有放回模式下没有点名进度';
+  }
+  if(tag){
+    tag.textContent = on ? '不重复（抽过的不再抽）' : '有放回（每次都抽全班）';
+    tag.style.background = on ? '#eaf3ff' : '#f2f4fa';
+    tag.style.color = on ? '#3a56d4' : '#8b93a8';
+  }
+}
+function clsInfoText(c){
+  var all = DATA[c] || [];
+  if(state.noRepeat){
+    var p = loadPicked(c);
+    return c + ' · 共 ' + all.length + ' 人 · 已点 ' + p.length +
+           ' 人 · 剩余 ' + (all.length - p.length) + ' 人';
+  }
+  var times = (allHist()[c] || []).length;
+  var top = topHit(c);
+  return c + ' · 共 ' + all.length + ' 人 · 有放回抽取 · 累计点名 ' + times + ' 次' +
+         (top ? ' · 被点最多：' + top : '');
+}
+function renderGrid(){
+  var c=state.cls;
+  if(!c){ elGrid.innerHTML=''; $('clsInfo').textContent=''; return; }
+  var all=DATA[c]||[];
+  var ps={};
+  if(state.noRepeat){
+    loadPicked(c).forEach(function(n){ ps[n]=1; });
+  }
+  $('clsInfo').textContent = clsInfoText(c);
+  elGrid.innerHTML='';
+  if(!all.length){
+    elGrid.innerHTML='<div class="empty">该班名单为空<br>请在 Excel 中填写学生姓名后，点击右上角「导入 / 更新名单」<\/div>';
+    return;
+  }
+  all.forEach(function(n){
+    var s=document.createElement('span');
+    s.className='stu'+(ps[n]?' picked':'');
+    s.textContent=n; s.dataset.name=n;
+    elGrid.appendChild(s);
+  });
+}
+
+/* ==================== 老虎机 ==================== */
+function buildReels(n){
+  elReels.innerHTML='';
+  n = n || state.count;
+  for(var i=0;i<n;i++){
+    var box=document.createElement('div');
+    box.className='reel-box idle';
+    box.innerHTML='<div class="reel-window"><div class="reel"><div class="nm">准备<\/div><\/div><\/div>'+
+                  '<div class="reel-idx">第 '+(i+1)+' 位<\/div>';
+    elReels.appendChild(box);
+  }
+}
+
+function startRoll(){
+  if(state.running) return;
+  var c=state.cls;
+  if(!c){ toast('请先选择班级'); return; }
+  var all=(DATA[c]||[]).slice();
+  if(!all.length){ toast('该班名单为空，请先导入名单'); return; }
+
+  var picked = loadPicked(c);
+  var ps={}; picked.forEach(function(n){ps[n]=1;});
+  var pool = state.noRepeat ? all.filter(function(n){return !ps[n];}) : all.slice();
+
+  if(!pool.length){
+    if(state.noRepeat){
+      state.picked[c]=[]; savePicked(c);
+      pool = all.slice();
+      toast('全班已点完，已自动重置，重新开始抽');
+      renderGrid();
+    } else { pool = all.slice(); }
+  }
+
+  var need = Math.min(state.count, pool.length);
+  var winners = shuffle(pool).slice(0, need);
+  if(winners.length < state.count){
+    toast('剩余人数不足，本次只抽 ' + winners.length + ' 人');
+  }
+
+  state.running = true;
+  state.lastWin = winners;
+  $('btnStart').disabled = true;
+  $('btnStop').disabled = false;
+  $('resultTip').textContent = '正在抽取…';
+
+  buildReels(need);
+  var boxes = elReels.querySelectorAll('.reel-box');
+
+  // 每个轮盘：名单重复多轮，末段减速定格到目标
+  var anims = [];
+  var baseLoops = Math.max(8, Math.min(60, Math.ceil(420 / pool.length)));
+
+  winners.forEach(function(winner, k){
+    var box = boxes[k]; if(!box) return;
+    box.className = 'reel-box running';
+    var reel = box.querySelector('.reel');
+
+    var loops = baseLoops + k*2 + Math.floor(Math.random()*3);
+    var html = '';
+    for(var L=0;L<loops;L++){
+      for(var j=0;j<pool.length;j++){
+        html += '<div class="nm">'+esc(pool[j])+'<\/div>';
+      }
+    }
+    reel.innerHTML = html;
+    reel.style.transform = 'translateY(0px)';
+
+    var targetIdx = pool.indexOf(winner);
+    var stopRow = (loops-3)*pool.length + targetIdx;
+    anims.push({reel:reel, box:box, dist: stopRow * REEL_H, winner:winner, curY: 0});
+  });
+
+  if(state.sound) Audio2.startTick();
+  spin(anims, state.duration, zeros(anims), easeRoll);
+}
+
+function zeros(anims){ return anims.map(function(){ return 0; }); }
+
+// 先匀速疾驰，最后 25% 匀减速定格
+function easeRoll(t){
+  var T1 = 0.75, a = 0.857;
+  if(t <= T1) return a * t / T1;
+  var u = (t - T1) / (1 - T1);
+  return a + (1 - a) * (2*u - u*u);
+}
+function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+
+/* 统一的滚动控制器：state.ctrl 变化即代表旧动画作废 */
+function spin(anims, duration, fromY, ease){
+  var t0 = performance.now();
+  var ctrl = { anims: anims, ease: ease };
+  state.ctrl = ctrl;
+  function frame(now){
+    if(state.ctrl !== ctrl) return;          // 已被新动画接管
+    var t = Math.min(1, (now - t0) / duration);
+    var e = ease(t);
+    for(var i=0;i<anims.length;i++){
+      var a = anims[i];
+      a.curY = fromY[i] + (a.dist - fromY[i]) * e;
+      a.reel.style.transform = 'translateY(' + (-a.curY) + 'px)';
+    }
+    if(t >= 1){
+      state.ctrl = null;
+      for(var k=0;k<anims.length;k++){
+        anims[k].reel.style.transform = 'translateY(' + (-anims[k].dist) + 'px)';
+      }
+      finish(state.lastWin);
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* 立即停止：从当前位置用 400ms 平滑收敛到已定目标，不会停错人 */
+function stopRoll(){
+  if(!state.running || !state.ctrl) return;
+  var anims = state.ctrl.anims;
+  var fromY = anims.map(function(a){ return a.curY; });
+  state.ctrl = null;
+  $('btnStop').disabled = true;
+  spin(anims, 400, fromY, easeOut);
+}
+
+function finish(winners){
+  state.running = false;
+  $('btnStart').disabled = false;
+  $('btnStop').disabled = true;
+  Audio2.stopTick();
+  if(state.sound) Audio2.chime();
+
+  var boxes = elReels.querySelectorAll('.reel-box');
+  for(var i=0;i<boxes.length;i++){
+    boxes[i].classList.remove('running');
+    boxes[i].classList.add('hit');
+  }
+
+  var c = state.cls;
+  if(state.noRepeat){
+    var p = loadPicked(c);
+    winners.forEach(function(n){ if(p.indexOf(n)<0) p.push(n); });
+    state.picked[c]=p; savePicked(c);
+  }
+  pushHistory(c, winners);
+  renderHist();
+
+  // 网格高亮
+  var nodes = elGrid.querySelectorAll('.stu');
+  var set = {}; winners.forEach(function(n){ set[n]=1; });
+  for(var k=0;k<nodes.length;k++){
+    var nm = nodes[k].dataset.name;
+    if(set[nm]){
+      nodes[k].classList.remove('picked');
+      nodes[k].classList.add('now','win');
+      (function(node){ setTimeout(function(){ node.classList.remove('win'); }, 750); })(nodes[k]);
+      (function(node){
+        setTimeout(function(){
+          node.classList.remove('now');
+          if(state.noRepeat) node.classList.add('picked');   // 有放回模式不划掉，下次还能抽到
+        }, 4000);
+      })(nodes[k]);
+    }
+  }
+  updateClsInfo();
+
+  var rest = (DATA[c]||[]).length - loadPicked(c).length;
+  $('resultTip').innerHTML = '本次抽中：<b>' + winners.join('、') + '<\/b>' +
+    (state.noRepeat ? '　剩余 ' + Math.max(0, rest) + ' 人未点' : '');
+}
+
+// 只刷新统计文字，保留名单上的高亮状态
+function updateClsInfo(){
+  if(state.cls) $('clsInfo').textContent = clsInfoText(state.cls);
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];
+  });
+}
+
+/* ==================== 记录 ==================== */
+function renderHist(){
+  elHist.innerHTML='';
+  var n = state.history.length;
+  $('histCnt').textContent = n ? '（'+n+' 次）' : '';
+  $('histTitle').textContent = '点名记录' + (state.cls ? ' · ' + state.cls : '');
+  if(!n){
+    elHist.innerHTML='<div class="empty">本班暂无点名记录<\/div>';
+    return;
+  }
+  var today = todayStr();
+  state.history.slice(0,80).forEach(function(h){
+    var stamp = (h.d && h.d !== today) ? (h.d + ' ' + h.t) : (h.t || '');
+    var li=document.createElement('li');
+    li.innerHTML='<span class="t">'+esc(stamp)+'<\/span><span class="w">'+esc(h.names.join('、'))+'<\/span>';
+    elHist.appendChild(li);
+  });
+}
+function exportCSV(){
+  if(!state.history.length){ toast('本班暂无记录可导出'); return; }
+  var rows=[['日期','时间','班级','抽中学生']];
+  state.history.slice().reverse().forEach(function(h){
+    rows.push([h.d || '', h.t || '', h.cls || state.cls || '', h.names.join('、')]);
+  });
+  var csv = '\ufeff' + rows.map(function(r){
+    return r.map(function(x){ return '"'+String(x).replace(/"/g,'""')+'"'; }).join(',');
+  }).join('\r\n');
+  var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '点名记录_'+(state.cls||'全部')+'_'+todayStr().replace('-','')+'.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  toast('记录已导出为 CSV');
+}
+
+/* ==================== xlsx 解析（纯本地，不联网） ==================== */
+function readZip(buf){
+  var dv = new DataView(buf), u8 = new Uint8Array(buf);
+  // 找 EOCD
+  var eocd = -1;
+  for(var i = u8.length - 22; i >= 0 && i > u8.length - 22 - 65536; i--){
+    if(dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if(eocd < 0) throw new Error('不是有效的 xlsx 文件');
+  var cnt = dv.getUint16(eocd + 10, true);
+  var cdOff = dv.getUint32(eocd + 16, true);
+  var files = {}, p = cdOff;
+  for(var n = 0; n < cnt; n++){
+    if(dv.getUint32(p, true) !== 0x02014b50) break;
+    var method = dv.getUint16(p + 10, true);
+    var csize  = dv.getUint32(p + 20, true);
+    var usize  = dv.getUint32(p + 24, true);
+    var nlen   = dv.getUint16(p + 28, true);
+    var elen   = dv.getUint16(p + 30, true);
+    var clen   = dv.getUint16(p + 32, true);
+    var lho    = dv.getUint32(p + 42, true);
+    var name   = '';
+    for(var q = 0; q < nlen; q++) name += String.fromCharCode(u8[p + 46 + q]);
+    // 定位 local header 数据区
+    var lnlen = dv.getUint16(lho + 26, true);
+    var lelen = dv.getUint16(lho + 28, true);
+    var dstart = lho + 30 + lnlen + lelen;
+    files[name] = { method: method, csize: csize, usize: usize,
+                    data: u8.subarray(dstart, dstart + csize) };
+    p += 46 + nlen + elen + clen;
+  }
+  return files;
+}
+function inflateRaw(u8){
+  if(typeof DecompressionStream === 'undefined') return Promise.reject(new Error('no-ds'));
+  var ds = new DecompressionStream('deflate-raw');
+  var stream = new Blob([u8]).stream().pipeThrough(ds);
+  return new Response(stream).arrayBuffer();
+}
+function inflate(entry){
+  if(entry.method === 0) return Promise.resolve(entry.data.buffer.slice(entry.data.byteOffset, entry.data.byteOffset + entry.data.length));
+  return inflateRaw(entry.data);
+}
+function colIndex(ref){
+  var m = String(ref).match(/^([A-Z]+)/);
+  if(!m) return 0;
+  var s = m[1], v = 0;
+  for(var i=0;i<s.length;i++) v = v*26 + (s.charCodeAt(i) - 64);
+  return v - 1;
+}
+function txtOf(node){
+  var out = '';
+  var ts = node.getElementsByTagName('t');
+  for(var i=0;i<ts.length;i++) out += ts[i].textContent;
+  return out;
+}
+function parseSheetXML(doc, shared){
+  if(!doc || doc.getElementsByTagName('parsererror').length) throw new Error('工作表解析失败');
+  var rows = doc.getElementsByTagName('row');
+  var grid = [];
+  for(var r=0;r<rows.length;r++){
+    var cs = rows[r].getElementsByTagName('c');
+    var arr = [];
+    for(var i=0;i<cs.length;i++){
+      var c = cs[i], ci = colIndex(c.getAttribute('r') || ''), t = c.getAttribute('t'), val = null;
+      if(t === 's'){
+        var v = c.getElementsByTagName('v')[0];
+        var idx = v ? parseInt(v.textContent, 10) : -1;
+        val = (shared && idx >= 0) ? (shared[idx] || '') : '';
+      } else if(t === 'inlineStr'){
+        var is = c.getElementsByTagName('is')[0];
+        val = is ? txtOf(is) : '';
+      } else {
+        var v2 = c.getElementsByTagName('v')[0];
+        val = v2 ? v2.textContent : '';
+      }
+      while(arr.length < ci) arr.push('');
+      arr[ci] = val;
+    }
+    grid.push(arr);
+  }
+  return grid;
+}
+function isNameJS(s){
+  if(s === null || s === undefined) return false;
+  s = String(s).trim().replace(/\u3000/g,'').replace(/\s/g,'');
+  if(!s || s.length < 2 || s.length > 10) return false;
+  if(/\d/.test(s)) return false;
+  var bad = ['姓名','学生姓名','序号','性别','男','女','学号','班级','名字','学生','班主任','合计'];
+  if(bad.indexOf(s) >= 0) return false;
+  if(/花名册|名册|合计|小计|总计|统计|备注|说明/.test(s)) return false;
+  return /^[\u4e00-\u9fa5A-Za-z·・.、\-（）()]{2,10}$/.test(s);
+}
+function pickCol(grid){
+  var best = 0, bestN = -1, maxC = 0;
+  grid.forEach(function(r){ if(r.length > maxC) maxC = r.length; });
+  for(var c=0;c<maxC;c++){
+    var n=0;
+    grid.forEach(function(r){ if(isNameJS(r[c])) n++; });
+    if(n > bestN){ bestN = n; best = c; }
+  }
+  return bestN > 0 ? best : 0;
+}
+function namesFromGrid(grid){
+  var col = pickCol(grid), out = [], seen = {};
+  grid.forEach(function(r){
+    var v = r[col];
+    if(!isNameJS(v)) return;
+    var nm = String(v).trim().replace(/\u3000/g,'').replace(/\s/g,'');
+    if(!seen[nm]){ seen[nm]=1; out.push(nm); }
+  });
+  return out;
+}
+function parseXML(ab){
+  return new DOMParser().parseFromString(new TextDecoder('utf-8').decode(ab), 'text/xml');
+}
+// 按 workbook.xml 中的顺序挑工作表：优先「名单/花名册/用户数据」，否则第一张
+function pickSheetPath(files, order){
+  var i;
+  for(i=0;i<order.length;i++){
+    if(/名单|花名册|用户数据/.test(order[i].name) && files[order[i].path]) return order[i].path;
+  }
+  for(i=0;i<order.length;i++){ if(files[order[i].path]) return order[i].path; }
+  var ks = Object.keys(files).filter(function(k){
+    return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);
+  }).sort();
+  return ks[0] || null;
+}
+function parseXlsx(arrayBuffer){
+  return readZipAsync(arrayBuffer).then(function(files){
+    var shared = null, tasks = [], order = [];
+
+    if(files['xl/sharedStrings.xml']){
+      tasks.push(inflate(files['xl/sharedStrings.xml']).then(function(ab){
+        var doc = parseXML(ab), sis = doc.getElementsByTagName('si');
+        shared = [];
+        for(var i=0;i<sis.length;i++) shared.push(txtOf(sis[i]));
+      }));
+    }
+    if(files['xl/workbook.xml'] && files['xl/_rels/workbook.xml.rels']){
+      tasks.push(Promise.all([
+        inflate(files['xl/workbook.xml']),
+        inflate(files['xl/_rels/workbook.xml.rels'])
+      ]).then(function(abs){
+        var wb = parseXML(abs[0]), rl = parseXML(abs[1]), rmap = {};
+        var rels = rl.getElementsByTagName('Relationship');
+        for(var i=0;i<rels.length;i++) rmap[rels[i].getAttribute('Id')] = rels[i].getAttribute('Target');
+        var sheets = wb.getElementsByTagName('sheet');
+        for(var j=0;j<sheets.length;j++){
+          var rid = sheets[j].getAttribute('r:id') || sheets[j].getAttribute('id') || '';
+          var tg = rmap[rid] || '';
+          if(tg.charAt(0) === '/') tg = tg.slice(1);
+          else if(tg.indexOf('xl/') !== 0) tg = 'xl/' + tg;
+          order.push({ name: sheets[j].getAttribute('name') || '', path: tg });
+        }
+      }).catch(function(){}));
+    }
+
+    return Promise.all(tasks).then(function(){
+      var target = pickSheetPath(files, order);
+      if(!target) throw new Error('未找到工作表');
+      return inflate(files[target]).then(function(ab){
+        return namesFromGrid(parseSheetXML(parseXML(ab), shared));
+      });
+    });
+  });
+}
+function readZipAsync(buf){ return Promise.resolve().then(function(){ return readZip(buf); }); }
+
+/* ==================== 导入 ==================== */
+function handleFiles(fileList){
+  var files = Array.prototype.slice.call(fileList).filter(function(f){
+    return /\.xlsx$/i.test(f.name) && !/^~/.test(f.name);
+  });
+  if(!files.length){ toast('没有找到 xlsx 文件'); return; }
+  var jobs = files.map(function(f){
+    return f.arrayBuffer().then(function(ab){
+      return parseXlsx(ab).then(function(names){
+        return { cls: f.name.replace(/\.xlsx$/i,'').trim(), names: names };
+      }).catch(function(e){ return { cls: f.name.replace(/\.xlsx$/i,'').trim(), names: [], err: e.message }; });
+    });
+  });
+  Promise.all(jobs).then(function(res){
+    var ok = 0, total = 0, fail = [];
+    res.forEach(function(r){
+      if(r.names && r.names.length){ DATA[r.cls] = r.names; ok++; total += r.names.length; }
+      else fail.push(r.cls);
+    });
+    if(!ok){
+      var err = (res[0] && res[0].err) || '未识别到学生姓名';
+      if(err === 'no-ds'){
+        alert('当前浏览器不支持本机解压组件（需要 Chrome / Edge 103 以上版本）。\n\n请改用另一种更新方式：双击本文件夹里的「更新名单.bat」。');
+      } else {
+        toast('导入失败：' + err + '（也可改用「更新名单.bat」）');
+      }
+      return;
+    }
+    // 以所选文件中最新的修改时间作为名单时间戳，供下次和 students.js 比较新旧
+    var mt = 0;
+    files.forEach(function(f){
+      if(f.lastModified && f.lastModified / 1000 > mt) mt = f.lastModified / 1000;
+    });
+    mt = Math.floor(mt) || Math.floor(Date.now() / 1000);
+    try{ localStorage.setItem(LS_DATA, JSON.stringify({ time: mt, data: DATA })); }catch(e){}
+    SOURCE = '页面导入 · ' + fmtTime(mt);
+    $('srcTag').textContent = '名单来源：' + SOURCE + ' · ' + ok + ' 个班 / ' + total + ' 人';
+    if(!DATA[state.cls]) state.cls = classOrder()[0];
+    renderClasses(); renderGrid(); buildReels();
+    toast('已导入 ' + ok + ' 个班级，共 ' + total + ' 名学生' + (fail.length ? '（' + fail.length + ' 个文件未识别）' : ''));
+    closeMask();
+  });
+}
+
+/* ==================== 弹层 ==================== */
+function openMask(){
+  $('mBody').innerHTML =
+    '<p>Excel 里改完学生姓名后，任选一种方式更新：<br>' +
+    '① 点下面按钮，选中全部班级 xlsx 文件（支持多选）；<br>' +
+    '② 双击本文件夹里的 <code>更新名单.bat<\/code>，自动重写 <code>students.js<\/code>；<br>' +
+    '③ 新增班级：直接按 <code>班级名.xlsx<\/code> 命名新文件即可，如 <code>4.11班.xlsx<\/code>。<br>' +
+    '首行是否为表头、姓名在第几列都能自动识别，多余的空行会被忽略。<\/p>';
+  $('mask').classList.add('show');
+}
+function closeMask(){ $('mask').classList.remove('show'); }
+
+/* ==================== 事件绑定 ==================== */
+$('btnStart').onclick = function(){ startRoll(); };
+$('btnStop').onclick  = function(){ stopRoll(); };
+$('btnImport').onclick = function(){ openMask(); };
+$('mClose').onclick = closeMask;
+$('mDir').onclick = function(){ $('dirPick').click(); };
+$('mPick').onclick = function(){ $('filePick').click(); };
+$('filePick').onchange = function(){ handleFiles(this.files); this.value=''; };
+$('dirPick').onchange = function(){ handleFiles(this.files); this.value=''; };
+$('btnFull').onclick = function(){
+  if(!document.fullscreenElement){ document.documentElement.requestFullscreen(); }
+  else { document.exitFullscreen(); }
+};
+$('noRepeat').onchange = function(){
+  state.noRepeat = this.checked;
+  syncModeUI();
+  renderGrid();
+  toast(state.noRepeat ? '已切到「不重复」模式：抽过的同学不再抽'
+                       : '已切到「有放回」模式：每次都从全班抽');
+};
+$('soundOn').onchange = function(){ state.sound = this.checked; if(!this.checked) Audio2.stopTick(); };
+$('btnResetPicked').onclick = function(){
+  if(!state.cls) return;
+  if(!state.noRepeat){ toast('当前是有放回模式，没有点名进度需要清空'); return; }
+  state.picked[state.cls] = []; savePicked(state.cls);
+  renderGrid(); toast('已清空「'+state.cls+'」的点名进度');
+};
+$('btnClearHist').onclick = function(){
+  if(!state.cls) return;
+  if(state.history.length && !confirm('确定清空「'+state.cls+'」的全部点名记录吗？')) return;
+  clearHistory(state.cls); renderHist(); toast('已清空「'+state.cls+'」的点名记录');
+};
+$('btnExport').onclick = exportCSV;
+$('mask').onclick = function(e){ if(e.target === this) closeMask(); };
+
+document.addEventListener('keydown', function(e){
+  if(e.code === 'Space'){
+    e.preventDefault();
+    if(state.running) stopRoll(); else startRoll();
+  } else if(e.key >= '1' && e.key <= '4'){
+    state.count = parseInt(e.key,10); renderTabs(); buildReels();
+  }
+});
+
+/* ==================== 启动 ==================== */
+$('srcTag').textContent = '名单来源：' + SOURCE;
+renderTabs();
+syncModeUI();
+renderClasses();
+var first = classOrder().filter(function(c){ return (DATA[c]||[]).length; })[0] || classOrder()[0];
+if(first) selectClass(first);
+renderHist();
+
+}
+
+/* 名单已随课件内联，直接启动 */
+try{ boot(); }catch(e){ var _t=document.getElementById("srcTag"); if(_t) _t.textContent="初始化出错："+e.message; }
+<\/script>
+<\/body>
+<\/html>
+
+</script>
+
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="unit-no">4</div>
+    <div>
+      <h1>保护听力</h1>
+      <p>四年级科学 · 第三单元 声音</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill">护好耳朵 · 听清世界</span>
+    <button class="dm-btn" id="dmBtn" title="打开课堂点名系统"><span class="ico">🎲</span>点名</button>
+  </header>
+
+  <nav class="steps" id="nav">
+    <button data-go="0"><span class="dot">1</span>聚焦</button>
+    <button data-go="1"><span class="dot">2</span>探索①</button>
+    <button data-go="2"><span class="dot">3</span>记录单</button>
+    <button data-go="3"><span class="dot">4</span>探索②</button>
+    <button data-go="4"><span class="dot">5</span>穿孔实验</button>
+    <button data-go="5"><span class="dot">6</span>研讨</button>
+    <button data-go="6"><span class="dot">7</span>拓展</button>
+  </nav>
+
+
+  <!-- ========== 0 聚焦：保护听力 ========== -->
+  <section class="page" data-page="0">
+    <div class="card">
+      <h2><span class="badge">聚 焦</span>保护听力</h2>
+      <div class="grid2 rec-right fg8">
+        <div>
+          <div class="stage fit" style="max-height:none">
+            <svg id="h0svg" viewBox="0 0 1020 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="h0bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b4750"/><stop offset="100%" stop-color="#222a30"/>
+                </linearGradient>
+                <linearGradient id="h0mat" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffd75e"/><stop offset="100%" stop-color="#e8ab1f"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="400" rx="10" fill="url(#h0bg)"/>
+              <!-- 靶道背景 -->
+              <g opacity=".18" stroke="#9fb3c0" stroke-width="2">
+                <line x1="0" y1="140" x2="1020" y2="140"/>
+                <line x1="0" y1="240" x2="1020" y2="240"/>
+              </g>
+
+              <!-- 运动员（半身，侧向前方） -->
+              <g>
+                <path d="M296 400 C302 318 336 288 386 288 C436 288 470 318 476 400 Z" fill="#33414c"/>
+                <rect x="368" y="256" width="34" height="40" rx="12" fill="#eec5a4"/>
+                <ellipse cx="386" cy="212" rx="47" ry="51" fill="#f2cba8"/>
+                <path d="M340 200 C338 158 434 152 437 198 C424 176 356 174 340 200 Z" fill="#2b343c"/>
+                <!-- 眼睛、鼻子、嘴 -->
+                <circle cx="410" cy="208" r="4.4" fill="#3a2f28"/>
+                <path d="M433 218 C438 222 438 226 432 227" fill="none" stroke="#d9a887" stroke-width="3" stroke-linecap="round"/>
+                <path d="M414 236 C420 238 426 237 430 234" fill="none" stroke="#c98f74" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- 耳罩 -->
+                <path d="M368 184 C392 162 424 164 438 182" fill="none" stroke="#e8ab1f" stroke-width="13" stroke-linecap="round"/>
+                <ellipse cx="366" cy="216" rx="26" ry="31" fill="url(#h0mat)" stroke="#c98f10" stroke-width="3"/>
+                <ellipse cx="366" cy="216" rx="15" ry="19" fill="#e8ab1f"/>
+                <!-- 手臂 -->
+                <path d="M440 316 C486 316 528 312 566 308" stroke="#33414c" stroke-width="34" fill="none" stroke-linecap="round"/>
+                <path d="M352 330 C396 340 468 342 520 336" stroke="#3b4a56" stroke-width="30" fill="none" stroke-linecap="round"/>
+                <circle cx="572" cy="306" r="15" fill="#eec5a4"/>
+                <circle cx="528" cy="336" r="14" fill="#eec5a4"/>
+              </g>
+
+              <!-- 气步枪（双手托举，枪口朝右） -->
+              <g>
+                <path d="M492 318 L566 300 L586 316 L506 344 Z" fill="#5b4632"/>
+                <rect x="560" y="306" width="320" height="13" rx="5" fill="#3c4650"/>
+                <rect x="626" y="292" width="84" height="13" rx="5" fill="#4b5762"/>
+                <rect x="634" y="302" width="8" height="8" fill="#333c44"/>
+                <rect x="694" y="302" width="8" height="8" fill="#333c44"/>
+                <rect x="586" y="316" width="20" height="30" rx="6" fill="#2b333b"/>
+                <path d="M604 336 C618 340 626 344 622 352" fill="none" stroke="#2b333b" stroke-width="5"/>
+                <circle cx="878" cy="312" r="8" fill="#20272d"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div style="font-size:22px;line-height:1.8;color:#4a3b30">
+              射击运动员比赛时通常会戴耳罩，<br>目的是保护运动员的听力。
+            </div>
+          </div>
+          <div class="hint deep" id="h0q" style="margin-top:10px;font-size:24px">
+            生活中，我们应该怎样保护听力？
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 1 探索① 人耳的结构 ========== -->
+  <section class="page" data-page="1">
+    <div class="card">
+      <h2><span class="badge">探索 ①</span>观察耳朵的结构</h2>
+      <p class="lead">借助人耳结构示意图，观察耳朵的结构，推测各部位的功能并记录。</p>
+      <div class="grid2 rec-right fg8">
+        <div>
+          <div class="stage fit" style="max-height:none">
+            <svg id="h1svg" viewBox="0 0 1020 540" xmlns="http://www.w3.org/2000/svg">
+              <g transform="scale(1.28) translate(6,10)"><defs><linearGradient id="e8skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbe3d2"/><stop offset="100%" stop-color="#f2cdb6"/></linearGradient><linearGradient id="e8canal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d98e73"/><stop offset="100%" stop-color="#b96a51"/></linearGradient><linearGradient id="e8drum" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f2fa"/><stop offset="100%" stop-color="#a9c6dd"/></linearGradient></defs><path d="M60 46 C200 20 320 80 322 200 C324 320 220 372 120 366 L60 366 Z" fill="#fdeee6" stroke="#eccdb9" stroke-width="2"/><g class="earpart" data-p="0" style="cursor:pointer"><path d="M176 116 C118 112 88 162 94 212 C100 262 130 306 176 316" fill="none" stroke="#efb996" stroke-width="34" stroke-linecap="round"/><path d="M176 116 C118 112 88 162 94 212 C100 262 130 306 176 316" fill="none" stroke="#c98363" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><ellipse cx="150" cy="216" rx="30" ry="40" fill="#e8a487" stroke="#c98363" stroke-width="2"/><ellipse cx="152" cy="218" rx="18" ry="26" fill="#d98e73"/></g><g class="earpart" data-p="1" style="cursor:pointer"><path d="M196 208 L408 216" stroke="url(#e8canal)" stroke-width="40" stroke-linecap="round"/><path d="M198 200 L406 208" stroke="#8e4f39" stroke-width="26" stroke-linecap="round" opacity=".55"/></g><path d="M404 150 C470 138 512 168 512 208 C512 250 468 278 404 268 Z" fill="#fdeee2" stroke="#e0b7a0" stroke-width="2"/><g stroke="#c9a06a" stroke-width="7" stroke-linecap="round" fill="none"><path d="M414 196 L442 176"/><path d="M442 176 L462 200"/><path d="M462 200 L486 214"/></g><circle cx="414" cy="196" r="8" fill="#e2c295" stroke="#c9a06a" stroke-width="2"/><circle cx="442" cy="176" r="7" fill="#e2c295" stroke="#c9a06a" stroke-width="2"/><circle cx="486" cy="214" r="7" fill="#e2c295" stroke="#c9a06a" stroke-width="2"/><g class="earpart" data-p="2" style="cursor:pointer"><path d="M404 156 C392 180 392 238 404 262 C414 238 414 180 404 156 Z" fill="url(#e8drum)" stroke="#6f95b6" stroke-width="2.2"/><path d="M398 176 C394 196 394 222 398 242" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".7"/></g><g class="earpart" data-p="3" style="cursor:pointer"><circle cx="612" cy="206" r="40" fill="#f3b7a6" stroke="#d9836f" stroke-width="2.4"/><path d="M612.0 172.0 L619.0 173.1 L625.5 175.6 L631.3 179.4 L636.2 184.3 L639.8 189.9 L642.2 196.2 L643.2 202.7 L642.8 209.2 L641.1 215.5 L638.2 221.1 L634.2 226.0 L629.3 229.9 L623.8 232.6 L618.0 234.1 L612.0 234.4 L606.2 233.4 L600.8 231.2 L596.0 228.0 L592.0 224.0 L589.1 219.2 L587.2 214.1 L586.4 208.7 L586.8 203.3 L588.2 198.3 L590.7 193.7 L594.0 189.8 L598.0 186.7 L602.4 184.5 L607.2 183.4 L612.0 183.2 L616.7 184.1 L620.9 185.9 L624.7 188.5 L627.8 191.8 L630.1 195.6 L631.5 199.7 L632.0 203.9 L631.6 208.1 L630.4 212.0 L628.5 215.5 L625.8 218.5 L622.7 220.8 L619.3 222.3 L615.6 223.1 L612.0 223.1 L608.5 222.4 L605.3 221.0 L602.6 218.9 L600.4 216.5 L598.8 213.6 L597.9 210.6 L597.6 207.5 L598.0 204.5 L598.9 201.8 L600.4 199.3 L602.3 197.3 L604.6 195.8 L607.0 194.8 L609.5 194.4 L612.0 194.5 L614.3 195.1 L616.4 196.2 L618.1 197.6 L619.4 199.3 L620.3 201.2 L620.8 203.1 L620.8 205.1 L620.5 206.9 L619.7 208.5 L618.7 209.9 L617.5 210.9 L616.1 211.7" fill="none" stroke="#cf6f5c" stroke-width="8" stroke-linecap="round"/></g><g stroke="#c8b2a0" stroke-width="5" stroke-linecap="round" opacity=".95"><path d="M652 200 L742 186"/><path d="M652 212 L748 214"/><path d="M650 224 L740 244"/></g><path d="M740 176 C790 208 790 236 738 254 Z" fill="#f6e4d6" stroke="#dcc0ab" stroke-width="2"/><g font-size="24" font-weight="800" fill="#7a5340"><line x1="130" y1="96" x2="150" y2="150" stroke="#b98d72" stroke-width="1.8"/><text x="46" y="88">耳郭</text><line x1="250" y1="248" x2="268" y2="272" stroke="#b98d72" stroke-width="1.8"/><text x="206" y="300">外耳道</text><line x1="470" y1="290" x2="452" y2="266" stroke="#b98d72" stroke-width="1.8"/><text x="452" y="330">鼓膜</text><line x1="676" y1="262" x2="640" y2="248" stroke="#b98d72" stroke-width="1.8"/><text x="672" y="292">耳蜗</text></g><g stroke="#8fb6cf" stroke-width="3" fill="none" opacity=".85"><path d="M30 150 A74 74 0 0 1 30 248"/><path d="M6 132 A104 104 0 0 1 6 266"/></g></g>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>资 料</span></div>
+            <div style="font-size:21.5px;line-height:1.72;color:#4a3b30">
+              人耳的外耳道就像一个隧道，声音通过这条隧道到达鼓膜。鼓膜很薄而且有弹性，即使是轻微的声音，都会使它产生振动。
+            </div>
+          </div>
+          <div class="earname" id="h1name">
+            <span class="enlbl">已观察</span>
+            <span class="enchip" data-p="0">耳郭</span>
+            <span class="enchip" data-p="1">外耳道</span>
+            <span class="enchip" data-p="2">鼓膜</span>
+            <span class="enchip" data-p="3">耳蜗</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2 记录单：人耳的结构和功能 ========== -->
+  <section class="page" data-page="2">
+    <div class="card">
+      <h2><span class="badge">记 录</span>人耳的结构和功能</h2>
+      <div class="panel recpanel">
+        <div class="lbl">
+          <span>记录单 · 人耳的结构和功能</span>
+          <span class="recdate">日期：<input id="h2date" type="text" placeholder="　"></span>
+        </div>
+        <table class="rec">
+          <tr>
+            <th style="width:22%">人耳的结构</th>
+            <th style="width:34%">特点</th>
+            <th>功能</th>
+          </tr>
+          <tr>
+            <td class="c" style="font-weight:800;color:#4a3b30;font-size:22px">耳郭</td>
+            <td><input class="cellin" id="h2a0" type="text" placeholder="　"></td>
+            <td><input class="cellin" id="h2c0" type="text" placeholder="　"></td>
+          </tr>
+          <tr>
+            <td class="c" style="font-weight:800;color:#4a3b30;font-size:22px">外耳道</td>
+            <td><input class="cellin" id="h2a1" type="text" placeholder="　"></td>
+            <td><input class="cellin" id="h2c1" type="text" placeholder="　"></td>
+          </tr>
+          <tr>
+            <td class="c" style="font-weight:800;color:#4a3b30;font-size:22px">鼓膜</td>
+            <td><input class="cellin" id="h2a2" type="text" placeholder="　"></td>
+            <td><input class="cellin" id="h2c2" type="text" placeholder="　"></td>
+          </tr>
+          <tr>
+            <td class="c" style="font-weight:800;color:#4a3b30;font-size:22px">耳蜗</td>
+            <td><input class="cellin" id="h2a3" type="text" placeholder="　"></td>
+            <td><input class="cellin" id="h2c3" type="text" placeholder="　"></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== 3 探索② 鼓膜模拟实验 ========== -->
+  <section class="page" data-page="3">
+    <div class="card">
+      <h2><span class="badge">探索 ②</span>鼓膜模拟实验</h2>
+      <p class="lead">在杯口蒙一层气球皮，用橡皮筋固定并使气球皮绷紧，模拟鼓膜。在“鼓膜”上放少量细沙或碎纸屑，
+        用音叉或其他能发声的物体，在离“鼓膜”远近相同的地方制造强弱不同的声音，观察“鼓膜”的变化。</p>
+      <div class="stage fit" style="max-height:none">
+        <svg id="h3svg" viewBox="0 0 1020 400" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="h3glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/><stop offset="45%" stop-color="#e8f2f7" stop-opacity=".5"/><stop offset="100%" stop-color="#cfe2ec" stop-opacity=".85"/></linearGradient><radialGradient id="h3skin" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe0cc"/><stop offset="100%" stop-color="#f0b998"/></radialGradient></defs><rect x="0" y="336" width="1020" height="64" fill="#efe1d0"/><line x1="0" y1="336" x2="1020" y2="336" stroke="#dcc7ad" stroke-width="3"/><g transform="translate(88,-20)"><path d="M420 186 L432 330 A38 26 0 0 0 588 330 L600 186 Z" fill="url(#h3glass)" stroke="#8fb0c4" stroke-width="2.6"/><ellipse cx="510" cy="186" rx="90" ry="16" fill="#eaf4fa" stroke="#8fb0c4" stroke-width="2.4"/><g id="h3membrane"><ellipse cx="510" cy="182" rx="92" ry="18" fill="rgba(255,214,214,.55)" stroke="#d98b8b" stroke-width="2.4"/><path d="M418 182 A92 18 0 0 0 602 182" fill="none" stroke="#c76b6b" stroke-width="2"/></g><ellipse cx="510" cy="196" rx="96" ry="15" fill="none" stroke="#c98f5e" stroke-width="6"/><g id="h3sand" fill="#8d6f52"><circle cx="489.6" cy="167.8" r="3.0"/><circle cx="460.4" cy="172.4" r="2.6"/><circle cx="458.7" cy="172.1" r="2.2"/><circle cx="502.3" cy="166.8" r="2.3"/><circle cx="501.2" cy="175.9" r="2.3"/><circle cx="477.9" cy="173.5" r="3.3"/><circle cx="518.9" cy="170.8" r="3.4"/><circle cx="457.4" cy="176.3" r="2.5"/><circle cx="468.7" cy="167.4" r="2.6"/><circle cx="546.7" cy="168.2" r="2.9"/><circle cx="526.1" cy="170.5" r="2.9"/><circle cx="459.3" cy="166.7" r="2.4"/><circle cx="530.9" cy="171.1" r="2.6"/><circle cx="519.9" cy="171.4" r="2.6"/><circle cx="544.1" cy="174.4" r="2.5"/><circle cx="518.6" cy="172.3" r="3.3"/><circle cx="536.6" cy="169.5" r="3.4"/><circle cx="465.7" cy="171.0" r="3.1"/><circle cx="469.6" cy="171.9" r="2.2"/><circle cx="529.5" cy="175.2" r="2.9"/><circle cx="553.6" cy="169.8" r="3.0"/><circle cx="520.9" cy="173.0" r="2.7"/></g><g id="h3fork"><path d="M188 118 L188 214 C188 236 210 236 210 214 L210 118" fill="none" stroke="#b8c3cb" stroke-width="15" stroke-linecap="round"/><path d="M199 232 L199 292" stroke="#b8c3cb" stroke-width="13" stroke-linecap="round"/><circle cx="199" cy="300" r="13" fill="#9aa7b0"/><text x="199" y="80" font-size="21" font-weight="800" fill="#7c8b95" text-anchor="middle">音叉</text></g><g stroke="#9aa7b0" stroke-width="2" stroke-dasharray="7 7"><line x1="216" y1="322" x2="418" y2="322"/></g><text x="316" y="352" font-size="21" font-weight="800" fill="#7c8b95" text-anchor="middle">距离相同</text></g>
+        </svg>
+      </div>
+      <div class="chiprow" style="margin-top:8px;justify-content:center">
+        <button class="btn sm" id="h3light">轻敲音叉</button>
+        <button class="btn sm" id="h3hard">重敲音叉</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4 刺破“鼓膜” + 记录单 ========== -->
+  <section class="page" data-page="4">
+    <div class="card">
+      <h2><span class="badge">探索 ②</span>鼓膜穿孔了会怎样</h2>
+      <p class="lead">用针刺破“鼓膜”，模拟鼓膜穿孔，重复刚才的实验。</p>
+      <div class="grid2 rec-right fg8">
+        <div>
+          <div class="stage fit" style="max-height:none">
+            <svg id="h4svg" viewBox="0 0 1020 400" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="h4glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/><stop offset="45%" stop-color="#e8f2f7" stop-opacity=".5"/><stop offset="100%" stop-color="#cfe2ec" stop-opacity=".85"/></linearGradient><radialGradient id="h4skin" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe0cc"/><stop offset="100%" stop-color="#f0b998"/></radialGradient></defs><rect x="0" y="336" width="1020" height="64" fill="#efe1d0"/><line x1="0" y1="336" x2="1020" y2="336" stroke="#dcc7ad" stroke-width="3"/><g transform="translate(88,-20)"><path d="M420 186 L432 330 A38 26 0 0 0 588 330 L600 186 Z" fill="url(#h4glass)" stroke="#8fb0c4" stroke-width="2.6"/><ellipse cx="510" cy="186" rx="90" ry="16" fill="#eaf4fa" stroke="#8fb0c4" stroke-width="2.4"/><g id="h4membrane"><ellipse cx="510" cy="182" rx="92" ry="18" fill="rgba(255,214,214,.55)" stroke="#d98b8b" stroke-width="2.4"/><path d="M418 182 A92 18 0 0 0 602 182" fill="none" stroke="#c76b6b" stroke-width="2"/></g><ellipse cx="510" cy="196" rx="96" ry="15" fill="none" stroke="#c98f5e" stroke-width="6"/><g id="h4sand" fill="#8d6f52"><circle cx="489.6" cy="167.8" r="3.0"/><circle cx="460.4" cy="172.4" r="2.6"/><circle cx="458.7" cy="172.1" r="2.2"/><circle cx="502.3" cy="166.8" r="2.3"/><circle cx="501.2" cy="175.9" r="2.3"/><circle cx="477.9" cy="173.5" r="3.3"/><circle cx="518.9" cy="170.8" r="3.4"/><circle cx="457.4" cy="176.3" r="2.5"/><circle cx="468.7" cy="167.4" r="2.6"/><circle cx="546.7" cy="168.2" r="2.9"/><circle cx="526.1" cy="170.5" r="2.9"/><circle cx="459.3" cy="166.7" r="2.4"/><circle cx="530.9" cy="171.1" r="2.6"/><circle cx="519.9" cy="171.4" r="2.6"/><circle cx="544.1" cy="174.4" r="2.5"/><circle cx="518.6" cy="172.3" r="3.3"/><circle cx="536.6" cy="169.5" r="3.4"/><circle cx="465.7" cy="171.0" r="3.1"/><circle cx="469.6" cy="171.9" r="2.2"/><circle cx="529.5" cy="175.2" r="2.9"/><circle cx="553.6" cy="169.8" r="3.0"/><circle cx="520.9" cy="173.0" r="2.7"/></g><g id="h4fork"><path d="M188 118 L188 214 C188 236 210 236 210 214 L210 118" fill="none" stroke="#b8c3cb" stroke-width="15" stroke-linecap="round"/><path d="M199 232 L199 292" stroke="#b8c3cb" stroke-width="13" stroke-linecap="round"/><circle cx="199" cy="300" r="13" fill="#9aa7b0"/><text x="199" y="80" font-size="21" font-weight="800" fill="#7c8b95" text-anchor="middle">音叉</text></g><g stroke="#9aa7b0" stroke-width="2" stroke-dasharray="7 7"><line x1="216" y1="322" x2="418" y2="322"/></g><text x="316" y="352" font-size="21" font-weight="800" fill="#7c8b95" text-anchor="middle">距离相同</text><g id="h4needle" opacity=".85"><line x1="612" y1="46" x2="520" y2="172" stroke="#7f8c96" stroke-width="6" stroke-linecap="round"/><circle cx="617" cy="40" r="10" fill="#6d7a85"/></g></g>
+            </svg>
+          </div>
+          <div class="chiprow" style="margin-top:8px;justify-content:center">
+            <button class="btn sm" id="h4light">轻敲音叉</button>
+            <button class="btn sm" id="h4hard">重敲音叉</button>
+            <button class="btn sm danger" id="h4pierce">用针刺破“鼓膜”</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel recpanel">
+            <div class="lbl">
+              <span>记录单 · 鼓膜模拟实验</span>
+              <span class="recdate">日期：<input id="h4date" type="text" placeholder="　"></span>
+            </div>
+            <table class="rec">
+              <tr>
+                <th style="width:40%">模拟方法</th>
+                <th>鼓膜振动情况</th>
+              </tr>
+              <tr>
+                <td class="c" style="font-weight:700">轻敲音叉</td>
+                <td class="ans" data-k="a"><span class="ph">—</span><span class="av">轻微振动，细沙轻轻跳动</span></td>
+              </tr>
+              <tr>
+                <td class="c" style="font-weight:700">重敲音叉</td>
+                <td class="ans" data-k="b"><span class="ph">—</span><span class="av">振动明显，细沙跳得高</span></td>
+              </tr>
+              <tr>
+                <td class="c" style="font-weight:700">用针刺破“鼓膜”</td>
+                <td class="ans" data-k="c"><span class="ph">—</span><span class="av">不再振动，细沙不动</span></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== 5 研讨 ========== -->
+  <section class="page" data-page="5">
+    <div class="card">
+      <h2><span class="badge">研 讨</span></h2>
+      <div class="panel qbig">
+        <div class="qitem" id="h5q0">
+          <div class="qhead"><span class="qno">1</span>
+            <span class="qtxt">声音强弱与鼓膜振动有什么联系？声音过强会对鼓膜造成什么影响呢？</span>
+            <span class="caret">▾</span></div>
+          <div class="ans"><div class="inner">
+            声音越强，鼓膜振动得越明显；<br>
+            声音过强可能损伤鼓膜，让听力下降。
+          </div></div>
+        </div>
+        <div class="qitem" id="h5q1">
+          <div class="qhead"><span class="qno">2</span>
+            <span class="qtxt">为什么鼓膜穿孔会影响听力？</span>
+            <span class="caret">▾</span></div>
+          <div class="ans"><div class="inner">
+            鼓膜破了就不能正常振动，<br>
+            声音传不到里面，听力就下降了。
+          </div></div>
+        </div>
+        <div class="qitem" id="h5q2">
+          <div class="qhead"><span class="qno">3</span>
+            <span class="qtxt">我们应该怎样保护听力？</span>
+            <span class="caret">▾</span></div>
+          <div class="ans"><div class="inner">
+            不长时间戴耳机、音量不开太大；<br>
+            遇到很响的声音捂住耳朵或戴耳罩；<br>
+            不随便掏耳朵，不往耳朵里塞东西。
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6 拓展：分贝与分贝仪 ========== -->
+  <section class="page" data-page="6">
+    <div class="card">
+      <h2><span class="badge k">拓 展</span>分贝与分贝仪</h2>
+      <div class="grid2 rec-right fg8">
+        <div>
+          <div class="stage fit" style="max-height:none;position:relative">
+            <svg id="h6svg" viewBox="260 0 500 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="h6body" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#eef2f5"/><stop offset="55%" stop-color="#cfd8de"/>
+                  <stop offset="100%" stop-color="#aab6bf"/></linearGradient>
+                <linearGradient id="h6scr" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#123a2c"/><stop offset="100%" stop-color="#0a2419"/></linearGradient>
+              </defs>
+              <rect x="0" y="336" width="1020" height="64" fill="#efe1d0"/>
+              <line x1="0" y1="336" x2="1020" y2="336" stroke="#dcc7ad" stroke-width="3"/>
+
+              <g id="h6meter" style="cursor:pointer">
+                <!-- 话筒 -->
+                <circle cx="510" cy="96" r="34" fill="#4a5560"/>
+                <circle cx="510" cy="96" r="34" fill="none" stroke="#2f3942" stroke-width="3"/>
+                <g stroke="#6d7a85" stroke-width="1.6" opacity=".7">
+                  <line x1="486" y1="80" x2="534" y2="80"/><line x1="482" y1="92" x2="538" y2="92"/>
+                  <line x1="482" y1="104" x2="538" y2="104"/><line x1="486" y1="116" x2="534" y2="116"/>
+                </g>
+                <!-- 机身 -->
+                <rect x="432" y="130" width="156" height="196" rx="22" fill="url(#h6body)" stroke="#8c99a3" stroke-width="2.6"/>
+                <!-- 屏幕 -->
+                <rect x="452" y="150" width="116" height="78" rx="9" fill="url(#h6scr)" stroke="#2b4c3d" stroke-width="2"/>
+                <text x="510" y="192" font-size="40" font-weight="800" fill="#6ef2b4" text-anchor="middle"
+                      font-family="Consolas,monospace" id="h6num">--</text>
+                <text x="510" y="216" font-size="22" font-weight="700" fill="#54b98a" text-anchor="middle"
+                      font-family="Consolas,monospace">dB</text>
+                <!-- 电平条 -->
+                <rect x="452" y="238" width="116" height="12" rx="6" fill="#dfe6ea"/>
+                <rect x="452" y="238" width="0" height="12" rx="6" fill="#4fc08d" id="h6bar"/>
+                <!-- 按钮 -->
+                <circle cx="486" cy="276" r="15" fill="#7d8c97"/>
+                <circle cx="534" cy="276" r="15" fill="#e0733c"/>
+                <rect x="470" y="300" width="80" height="8" rx="4" fill="#9aa8b2"/>
+                <!-- 握把 -->
+                <rect x="492" y="322" width="36" height="18" rx="6" fill="#8c99a3"/>
+              </g>
+              <text x="510" y="382" font-size="24" font-weight="800" fill="#8a7666" text-anchor="middle">分贝仪</text>
+
+              <!-- 声波 -->
+              <g stroke="#8fb6cf" stroke-width="3" fill="none" opacity=".8">
+                <path d="M598 86 A56 56 0 0 1 598 114"/>
+                <path d="M624 72 A84 84 0 0 1 624 128"/>
+              </g>
+
+            </svg>
+            <!-- 状态提示浮在舞台顶部空白区，不占布局高度（否则整页被 fitAll 缩掉 10%） -->
+            <div style="position:absolute;left:0;right:0;top:6px;text-align:center;
+                        pointer-events:none;line-height:1.22">
+              <div id="h6tip" style="font-size:22px;font-weight:800;color:#8a7666">点机身开始测量</div>
+              <div id="h6tip2" style="font-size:18.5px;font-weight:700;color:#a89787">需要允许使用麦克风</div>
+              <div id="h6tip3" style="font-size:17px;font-weight:700;color:#bba894"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>用分贝仪测一测</span></div>
+            <div style="font-size:21px;line-height:1.78;color:#4a3b30">
+              人长期处于大音量环境中，听力会受到伤害。音量大小的测量单位叫“分贝”，相应的测量仪器叫分贝仪。尝试用分贝仪测量我们说话时的音量。
+            </div>
+          </div>
+          <div class="bubble">在公共场所要轻声说话</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('section.page'));
+  function $(id){ return document.getElementById(id); }
+  function fitAll(retry){
+    var wrap = document.querySelector('.wrap');
+    if(!wrap) return;
+    wrap.style.width = '';
+    wrap.style.transform = 'none';
+    wrap.style.transformOrigin = 'top left';
+    var ih = window.innerHeight - 8;
+    /* .wrap 有 min-height:100vh，短页面也会被顶成满屏高度、误判"超高"再缩掉 5%，
+       字跟着一起变小。量高度时先摘掉它。 */
+    wrap.style.minHeight = '0';
+    if(wrap.scrollHeight > ih + 1){
+      /* 等比缩放到刚好填满视口高度；同时按 1/s 反向补偿布局宽度，
+         使缩放后的视觉宽度仍贴边满屏 —— 左右不再留白。用二分法求 s。
+         反补偿封顶 108%：aspect-ratio 舞台的高度会跟着宽度一起涨，
+         不封顶就成了"越缩越放不下"，一路缩到 0.45。 */
+      var probe = function(s){
+        wrap.style.width = Math.min(100 / s, 108) + '%';
+        return wrap.scrollHeight;
+      };
+      var lo = 0.45, hi = 1;
+      for(var k = 0; k < 12; k++){
+        var mid = (lo + hi) / 2;
+        if(probe(mid) * mid > ih) hi = mid; else lo = mid;
+      }
+      var s = Math.min(1, lo);
+      wrap.style.width = Math.min(100 / s, 108) + '%';
+      wrap.style.transform = 'scale(' + s + ')';
+      document.body.style.overflow = 'hidden';
+    } else {
+      wrap.style.width = '';
+      wrap.style.transform = 'none';
+      document.body.style.overflow = '';
+    }
+    wrap.style.minHeight = '';
+    /* 舞台/flex 布局可能晚一帧才稳定，再校正一次 */
+    if(!retry){
+      clearTimeout(window.__fitT);
+      window.__fitT = setTimeout(function(){ fitAll(true); }, 200);
+    }
+  }
+  window.fitAll = fitAll;
+  function go(i){
+    pages.forEach(function(p, k){ p.classList.toggle('show', k === i); });
+    Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b, k){
+      b.classList.toggle('active', k === i);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+    requestAnimationFrame(fitAll);
+  }
+  window.go = go;
+  window.addEventListener('resize', fitAll);
+  window.addEventListener('load', fitAll);
+  Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b){
+    b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-go'), 10)); });
+  });
+  function markDone(i){
+    var b = nav.querySelector('[data-go="' + i + '"]');
+    if(b) b.classList.add('done');
+  }
+  window.markDone = markDone;
+
+  /* ==================== 点名系统浮层窗口 ==================== */
+  (function(){
+    /* 桌面原始文件：只给底部“在新窗口打开”用（那里能拿到最新名单） */
+    var DM_URL = 'file:///C:/Users/Administrator/Desktop/%E4%B8%81%E9%A6%994%E5%B9%B4%E7%BA%A7%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95/%E7%82%B9%E5%90%8D%E7%B3%BB%E7%BB%9F.html';
+    var btn = $('dmBtn'), mask = $('dmMask'), win = $('dmWin'), bar = $('dmBar'),
+        closeBtn = $('dmClose'), frame = $('dmFrame'), link = $('dmOpen');
+    if(!btn || !mask || !win) return;
+    var loaded = false, drag = null;
+
+    function clampPos(){
+      if(!win.style.left) return;
+      var w = win.offsetWidth, h = win.offsetHeight;
+      win.style.left = Math.min(Math.max(0, parseFloat(win.style.left)), Math.max(0, window.innerWidth - w)) + 'px';
+      win.style.top = Math.min(Math.max(0, parseFloat(win.style.top)), Math.max(0, window.innerHeight - h)) + 'px';
+    }
+    function openWin(){
+      mask.classList.add('on');
+      if(!loaded){
+        /* 点名系统整页内联在本文件里（页面顶部那个 dmDoc 文本块），
+           这里用 srcdoc 灌进 iframe。为什么不直接用 frame.src 指向桌面的 html：
+           课件本身是 file:// 打开的，再让 iframe 去读另一个 file:// 目录，
+           部分浏览器/安全策略会直接拦成空白页。内联后不读任何外部文件，永远能显示。 */
+        var doc = document.getElementById('dmDoc');
+        if(doc) frame.srcdoc = doc.textContent.split('<\\/').join('</');
+        if(link) link.href = DM_URL;
+        loaded = true;
+        setTimeout(function(){ try{ frame.focus(); }catch(e){} }, 80);
+      }
+      clampPos();
+    }
+    function closeWin(){ mask.classList.remove('on'); drag = null; }
+
+    btn.addEventListener('click', openWin);
+    closeBtn.addEventListener('click', function(e){ e.stopPropagation(); closeWin(); });
+    mask.addEventListener('click', function(e){ if(e.target === mask) closeWin(); });
+    document.addEventListener('keydown', function(e){
+      if((e.key === 'Escape' || e.keyCode === 27) && mask.classList.contains('on')) closeWin();
+    });
+
+    /* 拖动标题栏 → 真的像一扇窗口；鼠标、触摸一体机都吃 */
+    bar.addEventListener('pointerdown', function(e){
+      if(e.target.closest && e.target.closest('.dm-close')) return;
+      var r = win.getBoundingClientRect();
+      var lw = win.offsetWidth, lh = win.offsetHeight;   /* 布局尺寸，不受入场动画缩放影响 */
+      win.style.animation = 'none';                      /* 动画的 transform 会盖掉 inline transform，必须先摘掉 */
+      win.style.transform = 'none';
+      win.style.width = lw + 'px';
+      win.style.height = lh + 'px';
+      win.style.left = r.left + 'px';
+      win.style.top = r.top + 'px';
+      drag = {dx: e.clientX - r.left, dy: e.clientY - r.top};
+      try{ bar.setPointerCapture(e.pointerId); }catch(err){}
+      e.preventDefault();
+    });
+    bar.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      var w = win.offsetWidth, h = win.offsetHeight;
+      win.style.left = Math.min(Math.max(0, e.clientX - drag.dx), Math.max(0, window.innerWidth - w)) + 'px';
+      win.style.top = Math.min(Math.max(0, e.clientY - drag.dy), Math.max(0, window.innerHeight - h)) + 'px';
+    });
+    bar.addEventListener('pointerup', function(){ drag = null; });
+    bar.addEventListener('pointercancel', function(){ drag = null; });
+    window.addEventListener('resize', function(){ if(mask.classList.contains('on')) clampPos(); });
+  })();
+
+  /* ==================== 声音引擎（全部实时合成，不依赖音频文件） ==================== */
+  var AC = null, MASTER = null, LIVE = [], NOAUD = false;
+
+  function ac(){
+    if(NOAUD) return null;
+    if(!AC){
+      var C = window.AudioContext || window.webkitAudioContext;
+      if(!C){ NOAUD = true; return null; }
+      try{ AC = new C(); }catch(e){ NOAUD = true; return null; }
+      MASTER = AC.createGain();
+      MASTER.gain.value = 0.9;
+      MASTER.connect(AC.destination);
+    }
+    if(AC.state === 'suspended'){ try{ AC.resume(); }catch(e){} }
+    return AC;
+  }
+
+  function nbuf(dur){
+    var n = Math.max(1, Math.floor(AC.sampleRate * dur));
+    var b = AC.createBuffer(1, n, AC.sampleRate);
+    var d = b.getChannelData(0);
+    for(var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+
+  function silence(){
+    if(!AC) return;
+    var t = AC.currentTime;
+    LIVE.forEach(function(o){
+      try{
+        if(o.g){
+          o.g.gain.cancelScheduledValues(t);
+          o.g.gain.setValueAtTime(Math.max(0.0001, o.g.gain.value), t);
+          o.g.gain.linearRampToValueAtTime(0.0001, t + 0.03);
+        }
+        if(o.o && o.o.stop) o.o.stop(t + 0.06);
+      }catch(e){}
+    });
+    LIVE = [];
+  }
+
+  function tone(o){
+    if(!ac()) return;
+    var osc = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + (o.when || 0);
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(o.f0, t);
+    if(o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.f1), t + o.dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, o.vol), t + (o.atk || 0.006));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+    var last = g;
+    if(o.lp){
+      var f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp;
+      g.connect(f); last = f;
+    }
+    osc.connect(g); last.connect(MASTER);
+    osc.start(t); osc.stop(t + o.dur + 0.08);
+    LIVE.push({o: osc, g: g});
+  }
+
+  function nz(o){
+    if(!ac()) return;
+    var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    s.buffer = nbuf(o.dur + 0.06);
+    f.type = o.type || 'bandpass'; f.frequency.value = o.freq || 1200; f.Q.value = o.q || 1;
+    var t = AC.currentTime + (o.when || 0);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, o.vol), t + (o.atk || 0.012));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+    s.connect(f); f.connect(g); g.connect(MASTER);
+    s.start(t); s.stop(t + o.dur + 0.1);
+    LIVE.push({o: s, g: g});
+  }
+
+  /* 铝片琴：金属音条，基频 + 泛音，余音短促清亮 */
+  function sMallet(freq, vol){
+    vol = vol === undefined ? 0.6 : vol;
+    if(vol <= 0.001) return;
+    tone({f0:freq, dur:1.05, vol:0.46*vol, atk:0.003});
+    tone({f0:freq*2.01, dur:0.52, vol:0.19*vol, atk:0.003});
+    tone({f0:freq*3.02, dur:0.30, vol:0.08*vol, atk:0.002});
+    nz({type:'bandpass', freq:3400, q:1.2, dur:0.028, vol:0.18*vol, atk:0.001});
+  }
+
+  /* 钢尺：低频“噔——”，伸出越长音越低 */
+  function sRuler(freq, vol){
+    vol = vol === undefined ? 0.6 : vol;
+    if(vol <= 0.001) return;
+    tone({type:'triangle', f0:freq*1.55, f1:freq, dur:0.80, vol:0.40*vol, atk:0.005, lp:1500});
+    tone({type:'sine', f0:freq*2.9, f1:freq*2, dur:0.34, vol:0.11*vol, atk:0.004});
+    nz({type:'bandpass', freq:880, q:1.4, dur:0.05, vol:0.20*vol, atk:0.002});
+  }
+
+  /* 金属管：管鸣，共鸣长 */
+  function sPipe(freq, vol){
+    vol = vol === undefined ? 0.6 : vol;
+    if(vol <= 0.001) return;
+    tone({f0:freq, dur:1.35, vol:0.40*vol, atk:0.005});
+    tone({f0:freq*2.02, dur:0.72, vol:0.16*vol, atk:0.005});
+    tone({f0:freq*3.9, dur:0.40, vol:0.07*vol, atk:0.004});
+    nz({type:'bandpass', freq:2200, q:1.6, dur:0.04, vol:0.20*vol, atk:0.001});
+  }
+
+  /* 玻璃试管：敲击声尖细、脆 */
+  function sGlass(freq, vol){
+    vol = vol === undefined ? 0.6 : vol;
+    if(vol <= 0.001) return;
+    tone({f0:freq, dur:0.80, vol:0.36*vol, atk:0.002});
+    tone({f0:freq*2.72, dur:0.40, vol:0.13*vol, atk:0.002});
+    nz({type:'highpass', freq:4200, dur:0.035, vol:0.22*vol, atk:0.001});
+  }
+
+  /* 音叉：金属余音长 */
+  function sFork(vol){
+    vol = vol === undefined ? 0.7 : vol;
+    if(vol <= 0.001) return;
+    tone({f0:880, dur:1.5, vol:0.34*vol, atk:0.004});
+    tone({f0:1770, dur:0.9, vol:0.14*vol, atk:0.004});
+    tone({f0:2660, dur:0.5, vol:0.07*vol, atk:0.003});
+    nz({type:'bandpass', freq:4200, q:1.5, dur:0.03, vol:0.16*vol, atk:0.001});
+  }
+
+  /* 刺破气球皮 */
+  function sPierce(){
+    nz({type:'highpass', freq:2600, dur:0.09, vol:0.34, atk:0.001});
+    tone({type:'triangle', f0:520, f1:150, dur:0.16, vol:0.16, atk:0.002});
+  }
+
+  window.SND = {sMallet:sMallet, sRuler:sRuler, sPipe:sPipe, sGlass:sGlass,
+                sFork:sFork, sPierce:sPierce, silence:silence};
+
+  /* ==================== 振动波形示波器（把“快慢”变成看得见的疏密） ==================== */
+  var OSC = (function(){
+    function shape(f, ph, env){
+      var d = '', N = 64;
+      for(var k = 0; k <= N; k++){
+        var x = 300 * k / N;
+        var y = 48 - 27 * env * Math.sin(2 * Math.PI * f * k / N + ph);
+        d += (k ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      return d;
+    }
+    /* pathEl: 波形路径；hzEl: 右上角档位字；f: 波形疏密；ms: 持续时长；label: 文字 */
+    function run(pathEl, hzEl, f, ms, label){
+      if(!pathEl) return;
+      if(pathEl.__t){ clearInterval(pathEl.__t); pathEl.__t = null; }
+      if(hzEl) hzEl.textContent = label || '';
+      var t0 = Date.now(), ph = 0;
+      pathEl.__t = setInterval(function(){
+        var el = Date.now() - t0;
+        if(el > ms){
+          clearInterval(pathEl.__t); pathEl.__t = null;
+          pathEl.setAttribute('d', shape(f, 0, 0));
+          if(hzEl) hzEl.textContent = '—';
+          return;
+        }
+        ph += 0.62;
+        pathEl.setAttribute('d', shape(f, ph, Math.max(0.12, 1 - el / ms)));
+      }, 40);
+    }
+    return {run:run};
+  })();
+  window.OSC = OSC;
+
+  /* ==================== 乐器图形构建（音条 / 金属管 / 试管） ==================== */
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for(var k in attrs) if(attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  var KEY_COL = ['#d9534a','#f0913c','#f3c93f','#9fc84a','#58b7a0','#5ab4d6','#5d7fc4','#e88bb0'];
+
+  /* 铝片琴：8 根音条，左长右短（长度差 12，中线对齐） */
+  function buildKeys(gid, prefix){
+    var g = document.getElementById(gid);
+    if(!g) return [];
+    var out = [];
+    for(var i = 0; i < 8; i++){
+      var L = 236 - i * 15, x = 112 + i * 108, y0 = 200 - L / 2;
+      var grp = mk('g', {id: prefix + 'K' + i});
+      var r = mk('rect', {x:x, y:y0, width:40, height:L, rx:8, fill:KEY_COL[i],
+        stroke:'rgba(0,0,0,.18)', 'stroke-width':1.6, 'class':'hit', 'data-i':i});
+      grp.appendChild(r);
+      grp.appendChild(mk('rect', {x:x+5, y:y0+9, width:8, height:L-18, rx:4,
+        fill:'#ffffff', opacity:.24, 'pointer-events':'none'}));
+      [16, L-16].forEach(function(dy){
+        grp.appendChild(mk('circle', {cx:x+20, cy:y0+dy, r:5.2, fill:'#f7f1e2',
+          stroke:'#d6c9ae', 'stroke-width':1.4, 'pointer-events':'none'}));
+      });
+      g.appendChild(grp);
+      out.push({g:grp, rect:r, base:y0, len:L, i:i});
+    }
+    return out;
+  }
+
+  /* 金属管：6 根，左细右粗，管口朝观察者。
+     绘制顺序必须“粗 → 细”：粗管在后面，细管压在上面，
+     否则粗管的管身矩形会把前面 5 个管口整个盖掉（只剩一根大管子）。 */
+  function buildPipes(gid){
+    var g = document.getElementById(gid);
+    if(!g) return [];
+    var out = [];
+    for(var i = 5; i >= 0; i--){
+      var x0 = 170 + i * 140, r = 22 + i * 9, cy = 268 - i * 16, y = cy - r, w = x0 - r - 70;
+      var grp = mk('g', {id:'p4P' + i});
+      grp.appendChild(mk('rect', {x:70, y:y, width:w + r * 0.5, height:r * 2, rx:r * 0.28,
+        fill:'url(#p4pipe)', stroke:'#6f7b84', 'stroke-width':1.8}));
+      grp.appendChild(mk('rect', {x:70, y:y + r * 0.30, width:w + r * 0.5, height:r * 0.46,
+        fill:'#ffffff', opacity:.44}));
+      grp.appendChild(mk('ellipse', {cx:70, cy:cy, rx:r * 0.16, ry:r, fill:'#8a969f', opacity:.85}));
+      grp.appendChild(mk('circle', {cx:x0, cy:cy, r:r, fill:'url(#p4face)', stroke:'#7d8992', 'stroke-width':2.2}));
+      grp.appendChild(mk('circle', {cx:x0, cy:cy, r:r * 0.76, fill:'#c3ccd2'}));
+      grp.appendChild(mk('circle', {cx:x0, cy:cy, r:r * 0.62, fill:'#4d565d'}));
+      grp.appendChild(mk('circle', {cx:x0 - r * 0.14, cy:cy - r * 0.16, r:r * 0.54, fill:'#333b41'}));
+      grp.appendChild(mk('rect', {x:x0 - r * 1.55, y:y, width:r * 2.55, height:r * 2,
+        fill:'transparent', 'class':'hit', 'data-i':i}));
+      g.appendChild(grp);
+      out.unshift({g:grp, x0:x0, r:r, i:i});
+    }
+    return out;
+  }
+
+  /* 装水试管：8 支，水位从左到右递增 */
+  function buildTubes(gid){
+    var g = document.getElementById(gid);
+    if(!g) return [];
+    var out = [];
+    for(var i = 0; i < 8; i++){
+      var x = 100 + i * 106, w = 44, yTop = 110, yBot = 300;
+      var h = 42 + i * 19, wy = 322 - h;          /* 水位高度、水面 y */
+      var grp = mk('g', {id:'p6T' + i});
+      /* 玻璃管身 */
+      var dBody = 'M' + x + ' ' + yTop + ' L' + x + ' ' + yBot + ' A22 22 0 0 0 ' + (x + w) + ' ' + yBot +
+                  ' L' + (x + w) + ' ' + yTop;
+      grp.appendChild(mk('path', {d:dBody, fill:'url(#p6glass)', stroke:'#7fa9bd', 'stroke-width':2.4}));
+      /* 水 */
+      var dWater = 'M' + (x + 2.6) + ' ' + wy.toFixed(1) + ' L' + (x + 2.6) + ' ' + yBot +
+                   ' A19.4 19.4 0 0 0 ' + (x + w - 2.6) + ' ' + yBot + ' L' + (x + w - 2.6) + ' ' + wy.toFixed(1) + ' Z';
+      grp.appendChild(mk('path', {d:dWater, fill:'url(#p6water)', opacity:.92}));
+      grp.appendChild(mk('ellipse', {cx:x + w / 2, cy:wy, rx:(w - 5.2) / 2, ry:4.4, fill:'#bfeaf6', opacity:.95}));
+      /* 管口 */
+      grp.appendChild(mk('ellipse', {cx:x + w / 2, cy:yTop, rx:w / 2, ry:5, fill:'#eef8fb',
+        stroke:'#7fa9bd', 'stroke-width':2.2}));
+      /* 高光 */
+      grp.appendChild(mk('rect', {x:x + 6, y:yTop + 10, width:5, height:170, rx:2.5,
+        fill:'#ffffff', opacity:.55, 'pointer-events':'none'}));
+      grp.appendChild(mk('rect', {x:x, y:yTop - 4, width:w, height:yBot - yTop + 30,
+        fill:'transparent', 'class':'hit', 'data-i':i}));
+      g.appendChild(grp);
+      out.push({g:grp, cx:x + w / 2, i:i, wy:wy});
+    }
+    return out;
+  }
+
+  window.INSTR = {keys:buildKeys, pipes:buildPipes, tubes:buildTubes, KEY_COL:KEY_COL};
+
+  /* ==================== 记录单：点格子才出答案（全站通用） ==================== */
+  Array.prototype.slice.call(document.querySelectorAll('table.rec td.ans')).forEach(function(td){
+    td.addEventListener('click', function(){
+      var on = td.classList.toggle('on');
+      if(on) td.classList.remove('ready');
+    });
+  });
+
+  /* ==================== 0 聚焦：敲铝片琴 ==================== */
+  (function(){
+    var keys = buildKeys('fgKeys', 'fg');
+    var tip = $('fgTip');
+    if(!keys.length) return;
+    var F = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
+    var heard = {};
+
+    function shake(grp){
+      var t0 = Date.now();
+      if(grp.__t) clearInterval(grp.__t);
+      grp.__t = setInterval(function(){
+        var el = Date.now() - t0;
+        if(el > 700){
+          clearInterval(grp.__t); grp.__t = null;
+          grp.setAttribute('transform', 'translate(0,0)'); return;
+        }
+        var env = 1 - el / 700;
+        var dy = -1.8 * env * Math.abs(Math.sin(el * Math.PI * 2 * 7));
+        grp.setAttribute('transform', 'translate(0,' + dy.toFixed(2) + ')');
+      }, 40);
+    }
+
+    keys.forEach(function(k){
+      k.rect.addEventListener('click', function(){
+        window.SND.silence();
+        window.SND.sMallet(F[k.i], 0.62);
+        shake(k.g);
+        heard[k.i] = true;
+        var n = Object.keys(heard).length;
+        if(n >= 3){
+          tip.className = 'hint ok';
+          tip.textContent = '敲了 ' + n + ' 根音条 —— 它们的声音一样高吗？';
+          window.markDone(0);
+        }else{
+          tip.className = 'hint';
+          tip.textContent = '再换一根试试。';
+        }
+      });
+    });
+  })();
+})();
+</script>
+
+
+<script>
+
+/* ==================== 1 探索①：点人耳各部位 ==================== */
+(function(){
+  var svg = document.getElementById('h1svg');
+  if(!svg) return;
+  var seen = {};
+  var NAME = ['耳郭', '外耳道', '鼓膜', '耳蜗'];
+  function pick(p){
+    seen[p] = true;
+    Array.prototype.slice.call(svg.querySelectorAll('.earpart')).forEach(function(g){
+      g.classList.toggle('on', +g.getAttribute('data-p') === p);
+    });
+    var chip = document.querySelector('.enchip[data-p="' + p + '"]');
+    if(chip) chip.classList.add('on');
+    if(Object.keys(seen).length >= 4) window.markDone(1);
+  }
+  Array.prototype.slice.call(svg.querySelectorAll('.earpart')).forEach(function(g){
+    g.addEventListener('click', function(){ pick(+g.getAttribute('data-p')); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.enchip')).forEach(function(c){
+    c.addEventListener('click', function(){ pick(+c.getAttribute('data-p')); });
+  });
+})();
+
+/* ==================== 3 / 4：鼓膜模拟 ==================== */
+(function(){
+  var s3 = document.getElementById('h3svg'), s4 = document.getElementById('h4svg');
+  if(!s3 && !s4) return;
+
+  function make(svg, pfx, canPierce){
+    if(!svg) return null;
+    var st = {pierced: false, timer: null};
+    var fork = document.getElementById(pfx + 'fork');
+    var sand = document.getElementById(pfx + 'sand');
+    var memb = document.getElementById(pfx + 'membrane');
+
+    st.hit = function(level){
+      if(window.SND){
+        window.SND.silence();
+        window.SND.sFork(level === 2 ? 0.9 : 0.5);
+      }
+      var amp = level === 2 ? 15 : 5;
+      var jit = level === 2 ? 9 : 4;
+      var t0 = Date.now(), n = 0;
+      if(st.timer) clearInterval(st.timer);
+      /* 音叉振动 */
+      if(fork){
+        fork.__t && clearInterval(fork.__t);
+        fork.__t = setInterval(function(){
+          var el = Date.now() - t0;
+          if(el > 900){ clearInterval(fork.__t); fork.__t = null; fork.removeAttribute('transform'); return; }
+          var dx = jit * Math.exp(-el / 420) * (n % 2 ? -1 : 1); n++;
+          fork.setAttribute('transform', 'translate(' + dx.toFixed(1) + ',0)');
+        }, 32);
+      }
+      if(st.pierced) return;   /* 穿孔后细沙不再跳 */
+      st.timer = setInterval(function(){
+        var el = Date.now() - t0;
+        if(el > 1100){ clearInterval(st.timer); st.timer = null;
+          if(sand) sand.removeAttribute('transform');
+          if(memb) memb.removeAttribute('transform');
+          return; }
+        var env = Math.exp(-el / 620);
+        var up = -amp * env * Math.abs(Math.sin(el / 55));
+        if(sand) sand.setAttribute('transform', 'translate(0,' + up.toFixed(1) + ')');
+        if(memb) memb.setAttribute('transform', 'translate(0,' + (env * (level === 2 ? 5 : 2)).toFixed(1) + ')');
+      }, 30);
+    };
+
+    st.pierce = function(){
+      if(st.pierced) return;
+      st.pierced = true;
+      if(window.SND){ window.SND.silence(); window.SND.sPierce(); }
+      /* 破口 */
+      var hole = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+      hole.setAttribute('cx', '514'); hole.setAttribute('cy', '181');
+      hole.setAttribute('rx', '11'); hole.setAttribute('ry', '5');
+      hole.setAttribute('fill', '#5b3b30');
+      hole.setAttribute('opacity', '.9');
+      svg.appendChild(hole);
+      /* 针刺动作 */
+      var needle = document.getElementById(pfx + 'needle');
+      if(needle){
+        needle.setAttribute('opacity', '1');
+        needle.setAttribute('transform', 'translate(0,-46)');
+        setTimeout(function(){
+          needle.setAttribute('transform', 'translate(0,0)');
+        }, 60);
+        setTimeout(function(){ needle.setAttribute('opacity', '.25'); }, 1200);
+      }
+      window.markDone(4);
+    };
+    return st;
+  }
+
+  var m3 = make(s3, 'h3', false);
+  var m4 = make(s4, 'h4', true);
+
+  function bind(id, fn){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener('click', fn);
+  }
+  bind('h3light', function(){ m3 && m3.hit(1); });
+  bind('h3hard', function(){ m3 && m3.hit(2); });
+  bind('h4light', function(){ m4 && m4.hit(1); });
+  bind('h4hard', function(){ m4 && m4.hit(2); });
+  bind('h4pierce', function(){ m4 && m4.pierce(); });
+})();
+
+/* ==================== 4：记录单点开答案 ==================== */
+/* 骨架 script1_rest 已自带 table.rec td.ans 的 toggle，这里不再重复绑定 */
+
+/* ==================== 5 研讨：三问折叠 ==================== */
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('section[data-page="5"] .qitem'));
+  if(!items.length) return;
+  function refresh(){
+    if(items.every(function(q){ return q.classList.contains('open'); })) window.markDone(5);
+  }
+  items.forEach(function(q){
+    q.querySelector('.qhead').addEventListener('click', function(){
+      q.classList.toggle('open');
+      setTimeout(function(){ if(window.fitAll) window.fitAll(); }, 340);
+      refresh();
+    });
+  });
+})();
+
+/* ==================== 6 拓展：分贝仪（真实麦克风） ==================== */
+(function(){
+  var meter = document.getElementById('h6meter');
+  if(!meter) return;
+  var num = document.getElementById('h6num'), bar = document.getElementById('h6bar'),
+      tip = document.getElementById('h6tip'), tip2 = document.getElementById('h6tip2'),
+      tip3 = document.getElementById('h6tip3');
+  var on = false, tm = null, ctx = null, analyser = null, buf = null, stream = null, real = false, sm = 0, quiet = 0, deniedKnown = false;
+
+  function setTip(a, b, color, c){
+    if(tip){ tip.textContent = a || ''; if(color) tip.style.color = color; }
+    if(tip2) tip2.textContent = b || '';
+    if(tip3) tip3.textContent = c || '';
+  }
+  function paint(v){
+    var n = Math.round(v);
+    if(num) num.textContent = n;
+    if(bar) bar.setAttribute('width', Math.max(0, Math.min(116, (n - 30) * 116 / 80)).toFixed(0));
+  }
+  function sample(){
+    analyser.getByteTimeDomainData(buf);
+    var s = 0;
+    for(var i = 0; i < buf.length; i++){ var d = (buf[i] - 128) / 128; s += d * d; }
+    var rms = Math.sqrt(s / buf.length);
+    /* 麦克风拿到了却一直没波形：系统静音、设备选错、输入音量被调到 0 */
+    if(rms < 2e-4){
+      if(++quiet === 22) setTip('没有收到声音', '检查系统麦克风的输入音量', '#b06a3a', '');
+    }else{
+      if(quiet >= 22) setTip('麦克风已开启，对着它说话', '再点机身可关闭', '#3f8f63', '');
+      quiet = 0;
+    }
+    /* 满刻度约 94dB 的常用近似；只能保证相对准确 */
+    var db = 20 * Math.log10(rms > 1e-7 ? rms : 1e-7) + 94;
+    if(db < 30) db = 30;
+    if(db > 110) db = 110;
+    sm = (sm > 0) ? sm * 0.45 + db * 0.55 : db;
+    return sm;
+  }
+  function stop(){
+    on = false; real = false;
+    if(tm){ clearInterval(tm); tm = null; }
+    if(stream){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} stream = null; }
+    if(ctx && ctx.state !== 'closed'){ try{ ctx.close(); }catch(e){} }
+    ctx = null; analyser = null; buf = null; sm = 0;
+    if(num) num.textContent = '--';
+    if(bar) bar.setAttribute('width', '0');
+    setTip('点机身开始测量', '需要允许使用麦克风', '#8a7666', '');
+  }
+  function tick(){
+    if(real && analyser && buf){ paint(sample()); }
+    else{ paint(62 + Math.sin(Date.now() / 260) * 7 + Math.random() * 5); }
+  }
+  function fallback(a, b){
+    real = false;
+    setTip(a, b, '#b06a3a', '改用「启用麦克风」启动即可');
+    if(!tm) tm = setInterval(tick, 120);
+    window.markDone(6);
+  }
+
+  meter.addEventListener('click', function(){
+    if(on){ stop(); return; }
+    on = true;
+    /* 已经确认被拒过就别再等浏览器（它不会弹窗了），直接给恢复路径 */
+    if(deniedKnown){
+      fallback('浏览器记住了之前的"拒绝"', '点地址栏左侧的小锁改回允许');
+      return;
+    }
+    setTip('正在打开麦克风…', '', '#8a7666', '');
+    var AG = window.AudioContext || window.webkitAudioContext;
+    /* 必须在点击的同步流程里建 context，否则被浏览器挂起 */
+    if(AG && !ctx){ try{ ctx = new AG(); }catch(e){ ctx = null; } }
+    if(ctx && ctx.state === 'suspended'){ try{ ctx.resume(); }catch(e){} }
+
+    var md = navigator.mediaDevices;
+    if(!md || !md.getUserMedia || !ctx){
+      fallback('这个环境不允许使用麦克风', '下面是模拟读数');
+      return;
+    }
+    var settled = false;
+    var guard = setTimeout(function(){
+      if(settled) return;
+      settled = true;
+      fallback('没等到麦克风授权', '下面是模拟读数');
+    }, 6000);
+    md.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}})
+      .then(function(s){
+        settled = true; clearTimeout(guard);
+        if(!on){ try{ s.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} return; }
+        stream = s;
+        var src = ctx.createMediaStreamSource(s);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.25;
+        src.connect(analyser);
+        /* analyser 必须挂到输出端，整个音频图才会被驱动，否则读出来全是静音。
+           但直接连 destination 会把麦克风声音回放出来（啸叫），所以串一个 0 增益。 */
+        var mute = ctx.createGain();
+        mute.gain.value = 0;
+        analyser.connect(mute);
+        mute.connect(ctx.destination);
+        buf = new Uint8Array(analyser.fftSize);
+        real = true; sm = 0;
+        setTip('麦克风已开启，对着它说话', '再点机身可关闭', '#3f8f63', '');
+        tm = setInterval(tick, 100);
+        window.markDone(6);
+      })
+      .catch(function(e){
+        settled = true; clearTimeout(guard);
+        var n = (e && e.name) || '';
+        if(n === 'NotAllowedError' || n === 'SecurityError'){
+          fallback('浏览器拦住了麦克风', '点地址栏左侧的小锁改回允许');
+        }else if(n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError'){
+          fallback('没找到可用的麦克风', '检查电脑有没有麦克风设备');
+        }else if(n === 'NotReadableError' || n === 'AbortError'){
+          fallback('麦克风被别的程序占着', '关掉录音或会议软件再试');
+        }else{
+          fallback('没有拿到麦克风权限', '下面是模拟读数');
+        }
+      });
+  });
+
+  /* 之前被拒绝过的 origin（比如点了"阻止"并记住），浏览器不会再弹窗，
+     直接给准确的恢复路径，别让老师在"正在打开"上干等。 */
+  function checkDenied(){
+    if(!navigator.permissions || !navigator.permissions.query) return;
+    try{
+      navigator.permissions.query({name: 'microphone'}).then(function(st){
+        deniedKnown = (st.state === 'denied');
+        if(!on && !real && deniedKnown){
+          setTip('浏览器记住了之前的"拒绝"', '点地址栏左侧的小锁改回允许', '#b06a3a', '');
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  /* 切到别的页就关掉麦克风，别一直占着；进入第 7 页才查权限状态 */
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-go]') : null;
+    if(!b) return;
+    var g = b.getAttribute('data-go');
+    if(g !== '6' && on) stop();
+    if(g === '6') setTimeout(checkDenied, 80);
+  }, true);
+})();
+
+</script>
+<script>/* 首屏兜底：早期版本漏了初始 go(0)，打开是空白页 */
+(function(){var ps=document.querySelectorAll('section.page');if(!ps.length)return;
+for(var i=0;i<ps.length;i++){if(ps[i].classList.contains('show'))return;}
+if(window.go){window.go(0);}else{ps[0].classList.add('show');}})();
+</script>
+</body>
+</html>

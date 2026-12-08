@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小学科学互动课件 · 何学江</title>
+<meta name="description" content="教科版小学科学互动课件，单文件、零依赖、离线可用。按单元归档，点开就能上课。">
+<meta name="theme-color" content="#0e7490">
+<style>
+:root{
+  --bg:#f4f7f9;
+  --surface:#ffffff;
+  --surface-2:#eef3f6;
+  --text:#16222e;
+  --text-2:#5b6b7a;
+  --text-3:#8b9aa8;
+  --line:#e2e9ef;
+  --line-2:#d3dde5;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+  --shadow-md:0 2px 4px rgba(16,24,40,.04), 0 12px 28px -14px rgba(16,24,40,.18);
+  --drawer-w:266px;
+  --bar-h:58px;
+  --r:14px;
+  --u1:#0e7490; --u1-soft:#e0f2f7;
+  --u2:#b45309; --u2-soft:#fdf1e0;
+  --u3:#6d28d9; --u3-soft:#f0eafd;
+}
+html[data-theme="dark"]{
+  --bg:#0e141a;
+  --surface:#151e27;
+  --surface-2:#1b2631;
+  --text:#e7eef5;
+  --text-2:#9aabbb;
+  --text-3:#71828f;
+  --line:#232f3b;
+  --line-2:#2d3b49;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow-md:0 2px 4px rgba(0,0,0,.25), 0 14px 30px -16px rgba(0,0,0,.7);
+  --u1:#38bdd8; --u1-soft:#123440;
+  --u2:#e0a252; --u2-soft:#3a2c15;
+  --u3:#a78bfa; --u3-soft:#2a2145;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============ 抽屉 ============ */
+.drawer{
+  position:fixed;top:0;left:0;bottom:0;width:var(--drawer-w);z-index:60;
+  background:var(--surface);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+  transform:translateX(-101%);
+  transition:transform .28s cubic-bezier(.32,.72,0,1);
+  will-change:transform;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 16px 14px;border-bottom:1px solid var(--line);
+}
+.logo{
+  width:32px;height:32px;flex:0 0 32px;border-radius:9px;
+  background:linear-gradient(140deg,var(--u1),var(--u3));
+  display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;
+}
+.drawer-title{font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.25}
+.drawer-title small{display:block;font-size:11px;font-weight:500;color:var(--text-3);letter-spacing:.06em;margin-top:2px}
+.icon-btn{
+  width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;
+  border-radius:9px;color:var(--text-2);transition:background .15s,color .15s;
+}
+.icon-btn:hover{background:var(--surface-2);color:var(--text)}
+.drawer-close{display:none;margin-left:auto}
+
+.nav{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 10px 20px}
+.nav-group{border-radius:10px;margin-bottom:2px}
+.nav-group summary{
+  list-style:none;display:flex;align-items:center;gap:8px;
+  padding:9px 10px;border-radius:9px;cursor:pointer;
+  font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--text-2);
+  transition:background .15s,color .15s;
+}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group summary:hover{background:var(--surface-2);color:var(--text)}
+.nav-group summary .dot{width:7px;height:7px;border-radius:50%;background:var(--gc,var(--u1));flex:0 0 7px}
+.nav-group summary .cnt{margin-left:auto;font-size:11px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums}
+.nav-group summary .chev{width:12px;height:12px;flex:0 0 12px;color:var(--text-3);transition:transform .2s}
+.nav-group[open] summary .chev{transform:rotate(90deg)}
+.nav-group ul{list-style:none;margin:2px 0 8px;padding:0 0 0 6px}
+.nav-group li a{
+  display:flex;align-items:baseline;gap:8px;
+  padding:6px 10px 6px 14px;border-radius:8px;font-size:13.5px;color:var(--text-2);
+  border-left:2px solid transparent;transition:.15s;
+}
+.nav-group li a:hover{background:var(--surface-2);color:var(--text)}
+.nav-group li a.cur{color:var(--gc,var(--u1));font-weight:600;background:var(--gs,var(--u1-soft));border-left-color:var(--gc,var(--u1))}
+.nav-group li a .n{font-size:11.5px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.nav-group li a.cur .n{color:inherit;opacity:.75}
+[data-g="1"]{--gc:var(--u1);--gs:var(--u1-soft)}
+[data-g="2"]{--gc:var(--u2);--gs:var(--u2-soft)}
+[data-g="3"]{--gc:var(--u3);--gs:var(--u3-soft)}
+
+.scrim{
+  position:fixed;inset:0;background:rgba(10,18,26,.42);z-index:55;
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+  backdrop-filter:blur(1px);
+}
+.scrim.on{opacity:1;visibility:visible}
+
+/* ============ 顶栏 ============ */
+.main{margin-left:0;min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:40;height:var(--bar-h);
+  display:flex;align-items:center;gap:10px;
+  padding:0 14px;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:saturate(1.4) blur(12px);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s;
+}
+.topbar.stuck{border-bottom-color:var(--line)}
+.burger{display:grid}
+.topbar .brand{font-size:14.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.search{
+  margin-left:auto;position:relative;display:flex;align-items:center;
+  width:min(240px,45vw);
+}
+.search svg{position:absolute;left:10px;width:15px;height:15px;color:var(--text-3);pointer-events:none}
+.search input{
+  width:100%;height:36px;padding:0 30px 0 31px;border-radius:10px;
+  border:1px solid var(--line-2);background:var(--surface);color:var(--text);
+  font-size:13.5px;transition:border-color .15s,box-shadow .15s;
+}
+.search input::placeholder{color:var(--text-3)}
+.search input:focus{outline:none;border-color:var(--u1);box-shadow:0 0 0 3px color-mix(in srgb,var(--u1) 18%,transparent)}
+.search .clear{
+  position:absolute;right:5px;width:24px;height:24px;border-radius:7px;
+  display:none;place-items:center;color:var(--text-3);
+}
+.search .clear:hover{background:var(--surface-2);color:var(--text)}
+.search.filled .clear{display:grid}
+
+/* ============ 内容 ============ */
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:8px 16px 64px}
+.hero{padding:26px 4px 14px}
+.hero h1{
+  margin:0 0 10px;font-size:clamp(26px,5.2vw,38px);line-height:1.2;
+  letter-spacing:-.01em;font-weight:800;
+}
+.hero h1 em{
+  font-style:normal;background:linear-gradient(96deg,var(--u1),var(--u3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{margin:0;max-width:38em;color:var(--text-2);font-size:15px;line-height:1.75}
+
+.unit{margin-top:34px;scroll-margin-top:74px}
+.unit-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:0 2px}
+.unit-badge{
+  font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:6px;
+  color:var(--accent);background:var(--accent-soft);
+}
+.unit-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:.01em}
+.unit-meta{font-size:12px;color:var(--text-3);margin-left:auto;letter-spacing:.04em}
+.unit[data-g="1"]{--accent:var(--u1);--accent-soft:var(--u1-soft)}
+.unit[data-g="2"]{--accent:var(--u2);--accent-soft:var(--u2-soft)}
+.unit[data-g="3"]{--accent:var(--u3);--accent-soft:var(--u3-soft)}
+
+.grid{display:grid;gap:12px;grid-template-columns:1fr;align-items:stretch}
+.card{
+  position:relative;display:flex;flex-direction:column;align-self:stretch;
+  padding:15px 16px 13px;border-radius:var(--r);
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+  transition:transform .18s cubic-bezier(.32,.72,0,1),box-shadow .18s,border-color .18s;
+  scroll-margin-top:78px;
+}
+.card::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  opacity:0;transition:opacity .18s;
+  box-shadow:inset 0 0 0 1.5px var(--accent);
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.card:hover::after{opacity:1}
+.card:active{transform:translateY(-1px)}
+.card-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.no{
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  color:var(--accent);
+}
+.pages{
+  font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--text-3);
+  padding:1px 6px;border-radius:5px;background:var(--surface-2);
+}
+.card h3{margin:0 0 6px;font-size:16.5px;font-weight:700;line-height:1.35;letter-spacing:.005em}
+.hint{
+  margin:0 0 12px;font-size:13.5px;line-height:1.6;color:var(--text-2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-foot{display:flex;align-items:center;gap:6px;margin-top:auto}
+.caps{display:flex;flex-wrap:wrap;gap:4px}
+.cap{
+  font-size:10.5px;font-weight:600;letter-spacing:.02em;
+  padding:1.5px 6px;border-radius:5px;
+  color:var(--text-3);border:1px solid var(--line-2);
+}
+.cap.warn{color:var(--u2);border-color:color-mix(in srgb,var(--u2) 40%,transparent)}
+.go{
+  margin-left:auto;display:flex;align-items:center;gap:3px;
+  font-size:12.5px;font-weight:600;color:var(--text-3);
+  transition:color .18s,gap .18s;
+}
+.card:hover .go{color:var(--accent);gap:6px}
+.go svg{width:13px;height:13px}
+
+.empty{display:none;padding:56px 16px;text-align:center;color:var(--text-3);font-size:14px}
+.empty.on{display:block}
+
+.totop{
+  position:fixed;right:16px;bottom:16px;z-index:35;
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);color:var(--text-2);
+  box-shadow:var(--shadow-md);
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:.22s;
+}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{color:var(--text);border-color:var(--line-2)}
+
+/* 定位高亮 */
+@keyframes flash{
+  0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent),var(--shadow-md)}
+  100%{box-shadow:var(--shadow-sm)}
+}
+.card.flash{animation:flash 1.2s ease-out}
+
+/* ============ 响应式 ============ */
+@media (min-width:560px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .hero{padding:34px 4px 34px}
+}
+@media (min-width:760px){
+  .topbar{padding:0 22px}
+  .wrap{padding:8px 22px 72px}
+  .search{width:280px}
+}
+@media (min-width:1024px){
+  .drawer{transform:translateX(0);box-shadow:none}
+  .main{margin-left:var(--drawer-w)}
+  .burger{display:none}
+  .drawer-close{display:none}
+  .scrim{display:none!important}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:44px 4px 40px}
+}
+@media (min-width:1200px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .wrap{padding:8px 32px 80px}
+}
+@media (max-width:1023px){
+  .drawer-close{display:grid}
+}
+@media (max-width:430px){
+  .topbar .brand{display:none}
+  .search{width:auto;flex:1;margin-left:0}
+}
+@media (max-width:559px){
+  .hero h1{font-size:26px}
+  .card{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ================= 抽屉 ================= -->
+<aside class="drawer" id="drawer" aria-label="课时导航">
+  <div class="drawer-head">
+    <div class="logo" aria-hidden="true">科</div>
+    <div class="drawer-title">科学互动课件<small>教科版 · 何学江</small></div>
+    <button class="icon-btn drawer-close" id="drawerClose" aria-label="关闭导航">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <nav class="nav">
+    <details class="nav-group" data-g="1" open>
+      <summary><span class="dot"></span>第一单元 · 空气<span class="cnt">9</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+      </summary>
+      <ul>
+        <li><a href="#c-1-1" data-jump="c-1-1"><span class="n">1.1</span>感受空气</a></li>
+        <li><a href="#c-1-2" data-jump="c-1-2"><span class="n">1.2</span>空气能占据空间吗</a></li>
+        <li><a href="#c-1-3" data-jump="c-1-3"><span class="n">1.3</span>空气占据的空间会改变吗</a></li>
+        <li><a href="#c-1-4" data-jump="c-1-4"><span class="n">1.4</span>空气有质量吗</a></li>
+        <li><a href="#c-1-5" data-jump="c-1-5"><span class="n">1.5</span>空气流动有力量</a></li>
+        <li><a href="#c-1-6" data-jump="c-1-6"><span class="n">1.6</span>我们来做热气球</a></li>
+        <li><a href="#c-1-7" data-jump="c-1-7"><span class="n">1.7</span>风的成因</a></li>
+        <li><a href="#c-1-8" data-jump="c-1-8"><span class="n">1.8</span>自制打气筒</a></li>
+        <li><a href="#c-1-9" data-jump="c-1-9"><span class="n">1.9</span>单元小结</a></li>
+      </ul>
+    </details>
+
+    <details class="nav-group" data-g="2">
+      <summary><span class="dot"></span>第二单元 · 呼吸与消化<span class="cnt">8</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+      </summary>
+      <ul>
+        <li><a href="#c-2-1" data-jump="c-2-1"><span class="n">2.1</span>我们的呼吸与消化</a></li>
+        <li><a href="#c-2-2" data-jump="c-2-2"><span class="n">2.2</span>认识呼吸器官</a></li>
+        <li><a href="#c-2-3" data-jump="c-2-3"><span class="n">2.3</span>呼吸的变化</a></li>
+        <li><a href="#c-2-4" data-jump="c-2-4"><span class="n">2.4</span>测量肺活量</a></li>
+        <li><a href="#c-2-5" data-jump="c-2-5"><span class="n">2.5</span>口腔里的消化</a></li>
+        <li><a href="#c-2-6" data-jump="c-2-6"><span class="n">2.6</span>胃和小肠里的变化</a></li>
+        <li><a href="#c-2-7" data-jump="c-2-7"><span class="n">2.7</span>食物在身体里的旅行</a></li>
+        <li><a href="#c-2-8" data-jump="c-2-8"><span class="n">2.8</span>呵护我们的器官</a></li>
+      </ul>
+    </details>
+
+    <details class="nav-group" data-g="3">
+      <summary><span class="dot"></span>第三单元 · 声音<span class="cnt">8</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+      </summary>
+      <ul>
+        <li><a href="#c-3-1" data-jump="c-3-1"><span class="n">3.1</span>声音是怎样产生的</a></li>
+        <li><a href="#c-3-2" data-jump="c-3-2"><span class="n">3.2</span>声音的强弱</a></li>
+        <li><a href="#c-3-3" data-jump="c-3-3"><span class="n">3.3</span>声音的高低</a></li>
+        <li><a href="#c-3-4" data-jump="c-3-4"><span class="n">3.4</span>乐器的声音变化</a></li>
+        <li><a href="#c-3-5" data-jump="c-3-5"><span class="n">3.5</span>设计我们的乐器</a></li>
+        <li><a href="#c-3-6" data-jump="c-3-6"><span class="n">3.6</span>改进我们的乐器</a></li>
+        <li><a href="#c-3-7" data-jump="c-3-7"><span class="n">3.7</span>声音的传播</a></li>
+        <li><a href="#c-3-8" data-jump="c-3-8"><span class="n">3.8</span>保护听力</a></li>
+      </ul>
+    </details>
+  </nav>
+</aside>
+
+<!-- ================= 主体 ================= -->
+<div class="main">
+  <header class="topbar" id="topbar">
+    <button class="icon-btn burger" id="burger" aria-label="打开导航" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="brand">科学互动课件</div>
+
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">搜索课时</label>
+      <input id="q" type="search" placeholder="搜课时…" autocomplete="off" spellcheck="false">
+      <button class="clear" id="qClear" aria-label="清除搜索">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <button class="icon-btn" id="themeBtn" aria-label="切换深浅色">
+      <svg id="icoSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4"/></svg>
+      <svg id="icoMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>把教材变成<em>能动手</em>的课件</h1>
+    </section>
+
+    <!-- ---------- 第一单元 ---------- -->
+    <section class="unit" id="u1" data-g="1">
+      <div class="unit-head">
+        <span class="unit-badge">第一单元</span>
+        <h2>空气</h2>
+        <span class="unit-meta">9 课时</span>
+      </div>
+      <div class="grid">
+
+        <a class="card" id="c-1-1" href="1-1.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.1</span><span class="pages">8 页</span></div>
+          <h3>感受空气</h3>
+          <p class="hint">空气看不见、摸不着，用塑料袋和水槽把它找出来，再压一压、掂一掂。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-1-2" href="1-2.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.2</span><span class="pages">7 页</span></div>
+          <h3>空气能占据空间吗</h3>
+          <p class="hint">杯底的纸团压进水里会湿吗？做三步实验，看空气怎样占住位置。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-1-3" href="1-3.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.3</span><span class="pages">8 页</span></div>
+          <h3>空气占据的空间会改变吗</h3>
+          <p class="hint">挤压瓶子、拉推注射器，空气占据的空间到底会不会变？</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-1-4" href="1-4.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.4</span><span class="pages">单页</span></div>
+          <h3>空气有质量吗</h3>
+          <p class="hint">打气之后篮球变“重”了吗？用简易天平称一称空气，先猜再验。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-1-5" href="1-5.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.5</span><span class="pages">单页</span></div>
+          <h3>空气流动有力量</h3>
+          <p class="hint">松手以后气球为什么飞出去？做个气球小火箭，感受空气推着物体走。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-1-6" href="1-6.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.6</span><span class="pages">6 页</span></div>
+          <h3>我们来做“热气球”</h3>
+          <p class="hint">先装好装置，再加热袋中空气，看多少度升得起来、几时又落下去。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-1-7" href="1-7.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.7</span><span class="pages">6 页</span></div>
+          <h3>风的成因</h3>
+          <p class="hint">大自然的风是谁“造”的？模拟箱里点一支蜡烛，把风的形成过程排好队。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-1-8" href="1-8.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.8</span><span class="pages">5 页</span></div>
+          <h3>自制打气筒</h3>
+          <p class="hint">瓶子、吸管、气球做一只打气筒，挤一挤松一松，看空气往哪儿跑。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-1-9" href="1-9.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">1.9</span><span class="pages">4 页</span></div>
+          <h3>单元小结 · 空气</h3>
+          <p class="hint">五道判断题闯关，把这一单元收个尾，再给自己评一评。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ---------- 第二单元 ---------- -->
+    <section class="unit" id="u2" data-g="2">
+      <div class="unit-head">
+        <span class="unit-badge">第二单元</span>
+        <h2>呼吸与消化</h2>
+        <span class="unit-meta">8 课时</span>
+      </div>
+      <div class="grid">
+
+        <a class="card" id="c-2-1" href="2-1.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">2.1</span><span class="pages">5 页</span></div>
+          <h3>我们的呼吸与消化</h3>
+          <p class="hint">憋气、深呼吸、饿了又吃饱，先从身体的感受说起，再定研究问题。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-2-2" href="2-2.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">2.2</span><span class="pages">7 页</span></div>
+          <h3>认识呼吸器官</h3>
+          <p class="hint">把手放在胸口和肚子上感受呼吸，把器官画下来，再用模型模拟一次。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">拍照</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-2-3" href="2-3.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">2.3</span><span class="pages">7 页</span></div>
+          <h3>呼吸的变化</h3>
+          <p class="hint">测运动前后每分钟呼吸次数，做成表，用数据讲道理。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-2-4" href="2-4.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">2.4</span><span class="pages">8 页</span></div>
+          <h3>测量肺活量</h3>
+          <p class="hint">同样一口气，气球为什么有大有小？吹进测量袋，把全班数据排一排。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-2-5" href="2-5.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">2.5</span><span class="pages">7 页</span></div>
+          <h3>口腔里的消化</h3>
+          <p class="hint">点按钮看馒头在嘴里怎么变，三类牙齿各干什么，舌和唾液也离不开。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-2-6" href="2-6.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">2.6</span><span class="pages">7 页</span></div>
+          <h3>胃和小肠里的变化</h3>
+          <p class="hint">塑料袋加揉捏模拟胃的工作；把小肠拉直，和身高比一比。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-2-7" href="2-7.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">2.7</span><span class="pages">7 页</span></div>
+          <h3>食物在身体里的旅行</h3>
+          <p class="hint">把食物经过的器官排好队，再分清气管和食管各是哪一根。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-2-8" href="2-8.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">2.8</span><span class="pages">7 页</span></div>
+          <h3>呵护我们的器官</h3>
+          <p class="hint">做一次班级病症小调查，分清哪些习惯护器官、哪些在伤器官。</p>
+          <div class="card-foot"><span class="caps"></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ---------- 第三单元 ---------- -->
+    <section class="unit" id="u3" data-g="3">
+      <div class="unit-head">
+        <span class="unit-badge">第三单元</span>
+        <h2>声音</h2>
+        <span class="unit-meta">8 课时</span>
+      </div>
+      <div class="grid">
+
+        <a class="card" id="c-3-1" href="3-1.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">3.1</span><span class="pages">8 页</span></div>
+          <h3>声音是怎样产生的</h3>
+          <p class="hint">拨橡皮筋、敲鼓放绿豆、音叉吊球，让看不见的振动显形。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">3D</span><span class="cap">音效</span><span class="cap">画板</span><span class="cap warn">需拍照服务</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-3-2" href="3-2.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">3.2</span><span class="pages">7 页</span></div>
+          <h3>声音的强弱</h3>
+          <p class="hint">同一个物体，怎么让它响得轻一点、重一点，振动幅度有什么关系。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">音效</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-3-3" href="3-3.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">3.3</span><span class="pages">8 页</span></div>
+          <h3>声音的高低</h3>
+          <p class="hint">铝片琴、钢尺、金属管，长短粗细与音高，一样一样敲出来。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">音效</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-3-4" href="3-4.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">3.4</span><span class="pages">8 页</span></div>
+          <h3>乐器的声音变化</h3>
+          <p class="hint">吉他三根弦、排箫几支管，乐器怎么变出高低，弹一弹就明白。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">音效</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-3-5" href="3-5.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">3.5</span><span class="pages">8 页</span></div>
+          <h3>设计我们的乐器</h3>
+          <p class="hint">先定评价标准，再在画板上把设计图画出来，照着图把乐器做出来。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">音效</span><span class="cap">画板</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-3-6" href="3-6.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">3.6</span><span class="pages">6 页</span></div>
+          <h3>改进我们的乐器</h3>
+          <p class="hint">先测一测、再改一改，调弦看音准，最后用自制的乐器合奏一曲。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">音效</span><span class="cap">画板</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-3-7" href="3-7.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">3.7</span><span class="pages">7 页</span></div>
+          <h3>声音的传播</h3>
+          <p class="hint">贴着桌子听、把音叉放进水里、给玻璃罩抽气，看声音靠什么传。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">音效</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" id="c-3-8" href="3-8.html" target="_blank" rel="noopener">
+          <div class="card-top"><span class="no">3.8</span><span class="pages">8 页</span></div>
+          <h3>保护听力</h3>
+          <p class="hint">人耳结构、鼓膜模拟与穿孔实验，最后开一台真的分贝仪测一测教室。</p>
+          <div class="card-foot"><span class="caps"><span class="cap">音效</span><span class="cap warn">需麦克风</span></span>
+            <span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <div class="empty" id="empty">没有找到相关课时，换个关键词试试。</div>
+  </div>
+</div>
+
+<button class="totop" id="totop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  var drawer = document.getElementById('drawer');
+  var scrim = document.getElementById('scrim');
+  var burger = document.getElementById('burger');
+  var closeBtn = document.getElementById('drawerClose');
+  var topbar = document.getElementById('topbar');
+  var q = document.getElementById('q');
+  var qBox = document.getElementById('searchBox');
+  var qClear = document.getElementById('qClear');
+  var empty = document.getElementById('empty');
+  var totop = document.getElementById('totop');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var units = Array.prototype.slice.call(document.querySelectorAll('.unit'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-jump]'));
+
+  /* ---- 抽屉开关（移动端） ---- */
+  function openDrawer(){
+    drawer.classList.add('open');
+    scrim.hidden = false;
+    requestAnimationFrame(function(){ scrim.classList.add('on'); });
+    burger.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    scrim.classList.remove('on');
+    setTimeout(function(){ scrim.hidden = true; }, 260);
+    burger.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  function isMobile(){ return window.innerWidth < 1024; }
+  burger.addEventListener('click', function(){ drawer.classList.contains('open') ? closeDrawer() : openDrawer(); });
+  closeBtn.addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && drawer.classList.contains('open') && isMobile()) closeDrawer();
+  });
+
+  /* ---- 抽屉跳转 ---- */
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('data-jump');
+      var el = document.getElementById(id);
+      if(!el) return;
+      e.preventDefault();
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+      navLinks.forEach(function(x){ x.classList.remove('cur'); });
+      a.classList.add('cur');
+      if(isMobile()) closeDrawer();
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  /* ---- 滚动：顶栏描边 + 当前课时高亮 + 回到顶部 ---- */
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY;
+      topbar.classList.toggle('stuck', y > 4);
+      totop.classList.toggle('on', y > 420);
+
+      var best = null, bestD = Infinity;
+      cards.forEach(function(c){
+        if(c.style.display === 'none') return;
+        var r = c.getBoundingClientRect();
+        var d = Math.abs(r.top + r.height/2 - window.innerHeight*0.42);
+        if(d < bestD){ bestD = d; best = c; }
+      });
+      if(best){
+        navLinks.forEach(function(x){
+          x.classList.toggle('cur', x.getAttribute('data-jump') === best.id);
+        });
+        var grp = best.closest('.unit');
+        if(grp){
+          var g = drawer.querySelector('.nav-group[data-g="'+grp.getAttribute('data-g')+'"]');
+          if(g && !g.open) g.open = true;
+        }
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', function(){ if(!isMobile()) closeDrawer(); });
+
+  /* ---- 搜索 ---- */
+  function filter(){
+    var kw = q.value.trim().toLowerCase();
+    qBox.classList.toggle('filled', kw.length > 0);
+    var total = 0;
+    cards.forEach(function(c){
+      var hit = !kw || c.textContent.toLowerCase().indexOf(kw) > -1;
+      c.style.display = hit ? '' : 'none';
+      if(hit) total++;
+    });
+    units.forEach(function(u){
+      var any = u.querySelectorAll('.card:not([style*="display: none"])').length > 0;
+      u.style.display = any ? '' : 'none';
+    });
+    navLinks.forEach(function(a){
+      var el = document.getElementById(a.getAttribute('data-jump'));
+      var li = a.parentNode;
+      li.style.display = (el && el.style.display !== 'none') ? '' : 'none';
+    });
+    empty.classList.toggle('on', total === 0);
+  }
+  q.addEventListener('input', filter);
+  qClear.addEventListener('click', function(){ q.value = ''; filter(); q.focus(); });
+  q.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ q.value=''; filter(); } });
+
+  /* ---- 主题 ---- */
+  var sun = document.getElementById('icoSun');
+  var moon = document.getElementById('icoMoon');
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t){
+    doc.setAttribute('data-theme', t);
+    sun.style.display = t === 'dark' ? 'none' : '';
+    moon.style.display = t === 'dark' ? '' : 'none';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute('content', t === 'dark' ? '#0e141a' : '#f4f7f9');
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem('kx-theme'); }catch(e){}
+  if(!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
+  applyTheme(saved || 'light');
+  themeBtn.addEventListener('click', function(){
+    var t = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t);
+    try{ localStorage.setItem('kx-theme', t); }catch(e){}
+  });
+
+  /* ---- 回到顶部 ---- */
+  totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ---- 直接带 #c-x-y 打开时补高亮 ---- */
+  if(location.hash){
+    var t = document.getElementById(location.hash.slice(1));
+    if(t) setTimeout(function(){ t.classList.add('flash'); }, 200);
+  }
+})();
+</script>
+</body>
+</html>

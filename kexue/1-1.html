@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.1 感受空气 · 四年级科学互动课件</title>
+<style>
+  :root{
+    --snd:#2e7d32;
+    --snd-2:#4caf50;
+    --snd-soft:#e9f5ea;
+    --deep:#1565c0;
+    --deep-soft:#e4effb;
+    --gold:#c9902f;
+    --ink:#20302a;
+    --ink-2:#5b6b64;
+    --line:#dfe8e2;
+    --card:#ffffff;
+    --bg:#f4f9f5;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(30,80,50,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 8% -10%, #eaf6ec 0%, rgba(234,246,236,0) 62%),
+      radial-gradient(900px 480px at 96% 2%, #e6f1fb 0%, rgba(230,241,251,0) 58%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{padding:6px 8px 8px;}
+
+  header.top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#1f5f24,#2e7d32 52%,#5aad5e);
+    color:#fff;border-radius:16px;padding:8px 14px;
+    box-shadow:0 8px 20px rgba(31,95,36,.22);
+  }
+  .unit-no{
+    width:46px;height:46px;flex:none;border-radius:13px;
+    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:35px;font-weight:800;line-height:1;
+  }
+  .top h1{margin:0;font-size:31px;letter-spacing:1px;}
+  .top p{margin:2px 0 0;font-size:19.5px;opacity:.94;letter-spacing:.3px;}
+  .top .spacer{flex:1;}
+  .top .pill{background:rgba(255,255,255,.22);color:#fff;font-weight:700;}
+
+  nav.steps{
+    display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 6px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;
+    box-shadow:var(--shadow);
+  }
+  nav.steps button{
+    flex:1 1 112px;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:22.5px;font-weight:700;
+    padding:8px 6px;border-radius:12px;cursor:pointer;
+    transition:.18s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  nav.steps button .dot{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:#e6efe7;color:#8a9c8d;font-size:21px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  nav.steps button:hover{background:#f2faf3;color:var(--snd);}
+  nav.steps button.active{background:var(--snd);color:#fff;box-shadow:0 6px 14px rgba(46,125,50,.3);}
+  nav.steps button.active .dot{background:rgba(255,255,255,.28);color:#fff;}
+  nav.steps button.done .dot{background:var(--deep);color:#fff;}
+
+  section.page{display:none;}
+  section.page.show{display:block;animation:fade .34s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  /* 内容比屏幕矮的页纵向撑满，底部不留大片空白 */
+  .wrap{min-height:100vh;display:flex;flex-direction:column;}
+  section.page.show{flex:1 0 auto;display:flex;flex-direction:column;}
+  /* 内容少的页（聚焦/研讨/拓展）卡片按内容高、上下留白均分，别让下面空一大块 */
+  section.page.show > .card{margin:auto 0;}
+  /* 研讨页内容最少，让卡片铺满、问题条在卡片内分布，避免中间悬空一小块 */
+  section[data-page="5"] > .card{margin:0;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:10px 12px;box-shadow:var(--shadow);margin-bottom:8px;
+  }
+  .card h2{
+    margin:0 0 6px;font-size:28px;display:flex;align-items:center;gap:10px;
+    color:var(--snd);flex-wrap:wrap;
+  }
+  .card h2 .badge{
+    font-size:21px;font-weight:800;color:#fff;background:var(--snd);
+    border-radius:8px;padding:4px 11px;letter-spacing:.5px;flex:none;
+  }
+  .card h2 .badge.g{background:var(--deep);}
+  .card h2 .badge.k{background:var(--gold);}
+  .card p{margin:0 0 7px;font-size:23px;}
+  .card p.lead{color:var(--ink-2);font-size:23px;margin:0 0 6px;}
+
+  /* 舞台 2/3 + 侧栏 1/3 */
+  .grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(340px,1fr);gap:12px;align-items:start;}
+  .grid2.eq{grid-template-columns:1fr 1fr;}
+  @media(max-width:980px){.grid2,.grid2.eq{grid-template-columns:1fr;}}
+
+  .stage{
+    background:linear-gradient(180deg,#fdfefd,#eff7f0);
+    border:1px solid var(--line);border-radius:14px;padding:4px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage > svg{display:block;width:100%;height:auto;max-height:clamp(260px,calc(100vh - 360px),720px);margin:0 auto;}
+  /* 舞台高度由画布宽高比决定，宽屏能铺满整列；超高由 fitAll 兜底 */
+  .stage.fit{height:auto;aspect-ratio:1020/460;min-height:210px;align-items:stretch;}
+  .stage.fit > svg{width:100%;height:100%;max-height:none;}
+
+  .panel{background:#f7fbf7;border:1px solid var(--line);border-radius:14px;padding:10px 12px;}
+  .panel + .panel{margin-top:8px;}
+  .panel .lbl{font-size:21.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+
+  button.btn{
+    font-family:inherit;font-size:24px;font-weight:700;border:0;border-radius:12px;
+    padding:13px 20px;cursor:pointer;transition:.16s;color:#fff;background:var(--snd);
+    box-shadow:0 4px 12px rgba(46,125,50,.26);
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(46,125,50,.32);}
+  button.btn:active{transform:translateY(0);}
+  button.btn:disabled{background:#ced8d0;box-shadow:none;cursor:not-allowed;transform:none;}
+  button.btn.g{background:var(--deep);box-shadow:0 4px 12px rgba(21,101,192,.24);}
+  button.btn.ghost{background:#fff;color:var(--snd);border:1.5px solid #b6dcb8;box-shadow:none;}
+  button.btn.ghost:hover{background:#f3faf4;}
+  button.btn.on{background:var(--deep);border-color:var(--deep);color:#fff;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  .chiprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;}
+  .chiptip{font-size:21px;color:#8a9c8d;font-weight:700;align-self:center;}
+
+  .hint{
+    border-radius:12px;padding:10px 13px;font-size:22.5px;margin-top:8px;
+    background:var(--snd-soft);border-left:4px solid var(--snd);color:#1f5f24;
+  }
+  .hint.ok{background:#e8f4ef;border-left-color:#2f7d5a;color:#256349;}
+  .hint.warn{background:#fdf1e2;border-left-color:var(--gold);color:#8a5e16;}
+  .hint.deep{background:var(--deep-soft);border-left-color:var(--deep);color:#124a86;}
+
+  .qbig{display:flex;flex-direction:column;justify-content:center;gap:12px;flex:1 0 auto;}
+  .qbig .qitem{margin-bottom:0;}
+  .qbig .qitem .qhead{min-height:clamp(104px,15vh,168px);align-items:center;padding:14px 18px;}
+  .qbig .qitem .qtxt{font-size:27px;line-height:1.55;}
+  .qbig .qitem .qno{width:32px;height:32px;font-size:22px;margin-top:0;}
+
+  .qitem{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;background:#fff;}
+  .qitem .qhead{
+    display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer;
+    background:#f8fbf8;transition:.16s;
+  }
+  .qitem .qhead:hover{background:#f2faf3;}
+  .qitem .qno{
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--snd);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;margin-top:2px;
+  }
+  .qitem .qtxt{flex:1;font-size:25px;font-weight:700;}
+  .qitem .caret{color:#a8bcab;font-size:21px;margin-top:4px;transition:.24s;}
+  .qitem.open .caret{transform:rotate(180deg);}
+  .qitem .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fbfdfb;}
+  .qitem.open .ans{max-height:900px;border-top:1px solid var(--line);}
+  .qitem .ans .inner{padding:12px 16px 14px 50px;font-size:23px;line-height:1.7;color:#42544a;width:100%;}
+  .qitem .ans .inner b{color:var(--snd);}
+
+  .pill{
+    display:inline-block;font-size:21px;font-weight:700;padding:5px 13px;border-radius:999px;
+    background:var(--snd-soft);color:#1f5f24;margin:0 6px 6px 0;
+  }
+  .pill.g{background:var(--deep-soft);color:#124a86;}
+
+  .rec{width:100%;border-collapse:collapse;font-size:22.5px;margin-top:6px;table-layout:fixed;}
+  .rec th,.rec td{border:1px solid #cfe2d2;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}
+  .rec th{background:#e9f5ea;color:#1f5f24;font-weight:700;font-size:21px;text-align:center;}
+  .rec td{font-size:21px;line-height:1.55;color:var(--ink-2);}
+  .rec td.c{text-align:center;}
+  .rec td.blank{color:#b9c9bc;}
+  .recdate{font-size:20px;color:var(--ink-2);font-weight:700;text-align:right;margin:2px 0 4px;}
+
+  /* 记录单里点格子出参考（学生先写，点开对照） */
+  td.ans{cursor:pointer;}
+  td.ans .ph{color:#b9c9bc;}
+  td.ans .av{display:none;color:#1f5f24;font-weight:700;}
+  td.ans.on .ph{display:none;}
+  td.ans.on .av{display:inline;}
+
+  .bubble{
+    position:relative;background:#fff;border:1.5px dashed #b6dcb8;border-radius:14px;
+    padding:9px 13px;font-size:21.5px;color:var(--ink-2);line-height:1.6;margin-top:8px;
+  }
+  .bubble b{color:var(--snd);}
+
+  /* 切换按钮组 */
+  .switcher{display:flex;gap:8px;flex-wrap:wrap;}
+  .swbtn{
+    font-family:inherit;font-size:21px;font-weight:700;padding:8px 15px;border-radius:10px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;transition:.16s;
+  }
+  .swbtn:hover{background:#f2faf3;}
+  .swbtn.on{background:var(--snd);border-color:var(--snd);color:#fff;}
+
+  .obj{cursor:pointer;}
+  .obj:hover rect:first-of-type{stroke:#2e7d32;stroke-width:3.4;}
+
+  .hidden{display:none!important;}
+
+  /* 右下角操作提示，绝对定位不占布局高度 */
+  .stage .tip{
+    position:absolute;left:0;right:0;top:6px;text-align:center;pointer-events:none;line-height:1.22;
+  }
+  .stage .tip b{font-size:22px;font-weight:800;color:#5a7160;}
+  .stage .tip i{display:block;font-style:normal;font-size:18.5px;font-weight:700;color:#8a9c8d;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="unit-no">1</div>
+    <div>
+      <h1>感受空气</h1>
+      <p>教科版四年级上册 · 第一单元 空气</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill">找一找空气在哪</span>
+  </header>
+
+  <nav class="steps" id="nav">
+    <button data-go="0"><span class="dot">1</span>聚焦</button>
+    <button data-go="1"><span class="dot">2</span>探索①</button>
+    <button data-go="2"><span class="dot">3</span>探索②</button>
+    <button data-go="3"><span class="dot">4</span>探索③</button>
+    <button data-go="4"><span class="dot">5</span>比较</button>
+    <button data-go="5"><span class="dot">6</span>研讨</button>
+    <button data-go="6"><span class="dot">7</span>记录单</button>
+    <button data-go="7"><span class="dot">8</span>拓展</button>
+  </nav>
+
+  <section class="page" data-page="0">
+    <div class="card">
+      <h2><span class="badge">聚 焦</span>感受空气</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="a0wall" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f5f9f6"/><stop offset="100%" stop-color="#e4eee7"/>
+                </linearGradient>
+                <linearGradient id="a0sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c3e3f7"/><stop offset="100%" stop-color="#e8f5fc"/>
+                </linearGradient>
+                <linearGradient id="a0cur" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#f7fbf8"/>
+                  <stop offset="100%" stop-color="#ddeae1"/>
+                </linearGradient>
+                <linearGradient id="a0floor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#cdae8e"/><stop offset="100%" stop-color="#ab8863"/>
+                </linearGradient>
+              </defs>
+
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="url(#a0wall)"/>
+              <rect x="0" y="372" width="1020" height="88" fill="url(#a0floor)"/>
+              <g stroke="#96714c" stroke-width="1.2" opacity=".3">
+                <line x1="0" y1="404" x2="1020" y2="404"/>
+                <line x1="0" y1="436" x2="1020" y2="436"/>
+              </g>
+              <ellipse cx="720" cy="410" rx="250" ry="28" fill="#c2b09a" opacity=".5"/>
+              <ellipse cx="720" cy="410" rx="205" ry="20" fill="#b09b81" opacity=".4"/>
+
+              <!-- 窗 -->
+              <g>
+                <rect x="82" y="38" width="298" height="292" rx="6" fill="url(#a0sky)" stroke="#8fa899" stroke-width="8"/>
+                <line x1="231" y1="38" x2="231" y2="330" stroke="#8fa899" stroke-width="7"/>
+                <line x1="82" y1="184" x2="380" y2="184" stroke="#8fa899" stroke-width="7"/>
+                <ellipse cx="150" cy="80" rx="36" ry="14" fill="#fff" opacity=".9"/>
+                <ellipse cx="180" cy="72" rx="24" ry="11" fill="#fff" opacity=".9"/>
+                <path d="M92 292 q30 -46 60 0 z" fill="#9cc7a4" opacity=".72"/>
+                <path d="M126 300 q34 -58 68 0 z" fill="#87ba92" opacity=".72"/>
+                <rect x="74" y="330" width="314" height="14" rx="6" fill="#cfdcd2"/>
+              </g>
+
+              <!-- 窗帘：左右两片，吹风时向外摆 -->
+              <g id="a0curL" style="transform-origin:110px 26px;transition:transform .5s ease">
+                <path d="M74 26 h78 q10 58 -2 116 q-6 44 2 78 q10 22 -4 40 q-14 12 -30 0 q-16 12 -30 0 q-14 -18 -6 -40 q10 -34 4 -78 q-8 -58 -12 -116 z"
+                      fill="url(#a0cur)" stroke="#c8d8cd" stroke-width="2.2"/>
+                <path d="M98 32 q10 112 2 242" stroke="#dae7dd" stroke-width="2.4" fill="none"/>
+                <path d="M122 30 q8 116 0 244" stroke="#dae7dd" stroke-width="2" fill="none"/>
+              </g>
+              <g id="a0curR" style="transform-origin:358px 26px;transition:transform .5s ease">
+                <path d="M386 26 h-78 q-10 58 2 116 q6 44 -2 78 q-10 22 4 40 q14 12 30 0 q16 12 30 0 q14 -18 6 -40 q-10 -34 -4 -78 q8 -58 12 -116 z"
+                      fill="url(#a0cur)" stroke="#c8d8cd" stroke-width="2.2"/>
+                <path d="M362 32 q-10 112 -2 242" stroke="#dae7dd" stroke-width="2.4" fill="none"/>
+                <path d="M338 30 q-8 116 0 244" stroke="#dae7dd" stroke-width="2" fill="none"/>
+              </g>
+
+              <!-- 风线 -->
+              <g id="a0wind" stroke="#8fbfcd" stroke-width="3.4" fill="none" opacity="0">
+                <path d="M400 110 q86 28 158 4"/>
+                <path d="M396 178 q104 34 188 2"/>
+                <path d="M400 246 q88 28 164 0"/>
+                <path d="M404 306 q76 22 140 -2"/>
+              </g>
+
+              <!-- 烛台 -->
+              <g>
+                <line x1="700" y1="400" x2="700" y2="330" stroke="#a8845f" stroke-width="7"/>
+                <ellipse cx="700" cy="402" rx="34" ry="9" fill="#96714c"/>
+                <ellipse cx="700" cy="330" rx="46" ry="9" fill="#e6d9c6"/>
+                <g fill="#f7ecd8" stroke="#d8c3a3" stroke-width="1.6">
+                  <rect x="672" y="296" width="10" height="34" rx="2"/>
+                  <rect x="694" y="288" width="10" height="42" rx="2"/>
+                  <rect x="716" y="298" width="10" height="32" rx="2"/>
+                </g>
+                <g fill="#f2b23c" opacity=".95">
+                  <ellipse cx="677" cy="290" rx="3.6" ry="7"/>
+                  <ellipse cx="699" cy="281" rx="3.6" ry="7.6"/>
+                  <ellipse cx="721" cy="292" rx="3.6" ry="7"/>
+                </g>
+              </g>
+
+              <!-- 门（开着） -->
+              <g>
+                <rect x="836" y="76" width="130" height="296" rx="5" fill="#e6dbcc" stroke="#bda88f" stroke-width="5"/>
+                <rect x="856" y="98" width="92" height="112" rx="4" fill="#f2eade" stroke="#cbb69b" stroke-width="2"/>
+                <circle cx="922" cy="248" r="6.5" fill="#a8845f"/>
+                <path d="M836 76 l-26 22 l0 296 l26 -22 z" fill="#d6c7b3" stroke="#bda88f" stroke-width="4"/>
+              </g>
+
+              <text x="470" y="66" font-size="21" font-weight="700" fill="#7d9184">开窗通风时，窗帘会被吹起</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="a0open">把门窗打开</button>
+            <button class="btn ghost" id="a0close">关上</button>
+            <span class="chiptip">看看窗帘有什么变化</span>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>聚焦</span></div>
+            <div style="font-size:23px;line-height:1.72;color:#3d5145">
+              空气无色无味，我们如何找到空气存在的证据呢？
+            </div>
+          </div>
+          <div class="hint">先别急着回答，这一课我们要用几样东西把空气“找”出来。</div>
+          <div class="bubble">推开门窗时，能感觉到空气流进了室内。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="1">
+    <div class="card">
+      <h2><span class="badge">探索 ①</span>装一袋空气，用手按一按</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="a1bag" x1="0" y1="0" x2="0.3" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#f3f8fc"/>
+                  <stop offset="100%" stop-color="#dbe9f1"/>
+                </linearGradient>
+                <radialGradient id="a1hi" cx="34%" cy="24%" r="52%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity=".98"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+              <rect x="0" y="392" width="1020" height="68" fill="#eef5ef"/>
+              <line x1="0" y1="392" x2="1020" y2="392" stroke="#dbe6dd" stroke-width="3"/>
+
+              <!-- 袋子：装了一袋空气，鼓成枕头形 -->
+              <g id="a1bagG">
+                <path id="a1body"
+                      d="M404 172 q0 -46 106 -46 q106 0 106 46 l0 138 q0 48 -106 48 q-106 0 -106 -48 z"
+                      fill="url(#a1bag)" stroke="#a9c3d1" stroke-width="3.6"/>
+                <ellipse cx="452" cy="250" rx="27" ry="74" fill="url(#a1hi)" opacity=".92"/>
+                <!-- 扎口 -->
+                <path d="M462 126 q48 -13 96 0 l5 24 q-53 13 -106 0 z" fill="#dde9f1" stroke="#a9c3d1" stroke-width="2.6"/>
+                <!-- 折向内的两只袋角 -->
+                <path d="M462 128 q-26 -1 -38 -13 q17 -7 36 4" fill="#eef4f8" stroke="#a9c3d1" stroke-width="2.2"/>
+                <path d="M558 128 q26 -1 38 -13 q-17 -7 -36 4" fill="#eef4f8" stroke="#a9c3d1" stroke-width="2.2"/>
+                <!-- 褶皱 -->
+                <g id="a1fold" style="transition:opacity .2s">
+                  <path d="M428 334 q26 17 56 17 q30 0 56 -17" fill="none" stroke="#cfdee6" stroke-width="2.4"/>
+                  <path d="M418 296 q18 11 38 5" fill="none" stroke="#dde9f0" stroke-width="2.2"/>
+                  <path d="M602 296 q-18 11 -38 5" fill="none" stroke="#dde9f0" stroke-width="2.2"/>
+                </g>
+              </g>
+
+              <!-- 手：指尖朝下压住袋顶，从画面上方伸入 -->
+              <g id="a1hand" opacity="0" style="transition:transform .22s ease,opacity .18s">
+                <!-- 手腕（伸到画面外） -->
+                <rect x="452" y="-56" width="96" height="72" rx="10" fill="#f7dbbd" stroke="#d8b087" stroke-width="2.6"/>
+                <!-- 掌 -->
+                <path d="M442 12 q58 -22 116 0 l6 28 l-128 0 z" fill="#f7dbbd" stroke="#d8b087" stroke-width="2.6"/>
+                <!-- 四指 -->
+                <g fill="#f7dbbd" stroke="#d8b087" stroke-width="2.4">
+                  <rect x="446" y="36" width="24" height="62" rx="11"/>
+                  <rect x="474" y="32" width="24" height="68" rx="11"/>
+                  <rect x="502" y="34" width="24" height="64" rx="11"/>
+                  <rect x="530" y="40" width="22" height="54" rx="10"/>
+                </g>
+                <g stroke="#e0bd96" stroke-width="1.6" opacity=".75">
+                  <line x1="472" y1="40" x2="472" y2="96"/>
+                  <line x1="500" y1="38" x2="500" y2="98"/>
+                  <line x1="528" y1="42" x2="528" y2="92"/>
+                </g>
+              </g>
+
+              <!-- 标注：压下去了 -->
+              <g id="a1dent" opacity="0" style="transition:opacity .2s">
+                <path d="M656 214 q44 -10 54 -34" fill="none" stroke="#7fa5b8" stroke-width="2.8" stroke-dasharray="6 5"/>
+                <text x="682" y="252" font-size="22" font-weight="800" fill="#5d8b9f">压下去了</text>
+              </g>
+
+              <!-- 标注：松手回弹 -->
+              <g id="a1arrow" opacity="0" style="transition:opacity .25s">
+                <path d="M652 322 q40 -6 40 -30" fill="none" stroke="#4caf50" stroke-width="3.2"/>
+                <path d="M686 290 l7 7 l-10 3 z" fill="#4caf50"/>
+                <text x="666" y="362" font-size="22" font-weight="800" fill="#3f9042">松手又鼓起来</text>
+              </g>
+
+              <text x="126" y="150" font-size="26" font-weight="800" fill="#5f7a66">一袋空气</text>
+              <text x="126" y="188" font-size="20.5" font-weight="700" fill="#8ca18f">鼓鼓的，摸不着</text>
+              <text x="126" y="218" font-size="20.5" font-weight="700" fill="#8ca18f">里面有什么东西</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="a1press">按一按</button>
+            <button class="btn ghost" id="a1reset">松手</button>
+            <span class="chiptip">按下去再松开，看袋子怎么变</span>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>探索 1</span></div>
+            <div style="font-size:22.5px;line-height:1.72;color:#3d5145">
+              寻找空气存在的证据：用塑料袋装一袋空气，用手按一按，我们有什么发现？
+            </div>
+          </div>
+          <div class="panel">
+            <div class="lbl"><span>记一记</span></div>
+            <div style="font-size:22px;line-height:1.9;color:#4a5c50">
+              按下时：袋子<span id="a1r1" style="color:#94a89a">＿＿＿＿</span><br>
+              松开时：袋子<span id="a1r2" style="color:#94a89a">＿＿＿＿</span>
+            </div>
+          </div>
+          <div class="bubble">我们已经知道空气无色无味，它还有什么性质呢？</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="2">
+    <div class="card">
+      <h2><span class="badge">探索 ②</span>放入水中，看看有没有气泡</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="a2water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bfe3f5"/><stop offset="100%" stop-color="#86c3e2"/>
+                </linearGradient>
+                <linearGradient id="a2glass" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity=".8"/>
+                  <stop offset="50%" stop-color="#eaf6fc" stop-opacity=".3"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity=".75"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+              <rect x="0" y="402" width="1020" height="58" fill="#eef5ef"/>
+
+              <!-- 水槽 -->
+              <g>
+                <clipPath id="a2clip">
+                  <path d="M222 158 l0 226 q0 24 24 24 l448 0 q24 0 24 -24 l0 -226 z"/>
+                </clipPath>
+                <g clip-path="url(#a2clip)">
+                  <rect x="220" y="150" width="520" height="270" fill="url(#a2water)"/>
+                  <path d="M220 150 q130 12 260 0 q130 -12 260 0" fill="none" stroke="#a5d8ef" stroke-width="3.4"/>
+                </g>
+                <path d="M220 104 l0 280 q0 24 24 24 l448 0 q24 0 24 -24 l0 -280"
+                      fill="url(#a2glass)" stroke="#a9c3d1" stroke-width="5"/>
+                <ellipse cx="480" cy="104" rx="260" ry="13" fill="none" stroke="#b8ccd8" stroke-width="4.5"/>
+              </g>
+
+              <!-- 气泡容器 -->
+              <g id="a2bub" fill="#ffffff" opacity=".92"></g>
+
+              <!-- 空瓶子（可倾斜入水） -->
+              <g id="a2bottle" style="cursor:pointer">
+                <g id="a2bottleIn" style="transition:transform .55s ease">
+                  <rect x="778" y="126" width="82" height="164" rx="18" fill="#eaf4fb" stroke="#8fb0c2" stroke-width="3.6" opacity=".96"/>
+                  <rect x="800" y="92" width="38" height="38" rx="9" fill="#dcecf6" stroke="#8fb0c2" stroke-width="3"/>
+                  <rect x="794" y="80" width="50" height="16" rx="6" fill="#3f7fa8"/>
+                  <path d="M790 170 q32 -12 60 0" fill="none" stroke="#ffffff" stroke-width="5" opacity=".55"/>
+                  <path d="M790 210 q32 -12 60 0" fill="none" stroke="#ffffff" stroke-width="4" opacity=".4"/>
+                </g>
+              </g>
+
+              <!-- 三个物体（左侧竖排） -->
+              <g id="a2objs">
+                <g class="obj" data-obj="chalk">
+                  <rect x="18" y="52" width="162" height="100" rx="13" fill="#fff" stroke="#cfdcd3" stroke-width="2.4"/>
+                  <rect x="44" y="74" width="110" height="28" rx="6" fill="#f6f2e6" stroke="#d9d3c2" stroke-width="2.2"/>
+                  <text x="99" y="136" font-size="20.5" font-weight="800" fill="#5b6b64" text-anchor="middle">粉笔</text>
+                </g>
+                <g class="obj" data-obj="rubber">
+                  <rect x="18" y="176" width="162" height="100" rx="13" fill="#fff" stroke="#cfdcd3" stroke-width="2.4"/>
+                  <rect x="44" y="198" width="110" height="28" rx="5" fill="#f6cccc" stroke="#d9a3a3" stroke-width="2.2"/>
+                  <text x="99" y="260" font-size="20.5" font-weight="800" fill="#5b6b64" text-anchor="middle">橡皮</text>
+                </g>
+                <g class="obj" data-obj="brick">
+                  <rect x="18" y="300" width="162" height="100" rx="13" fill="#fff" stroke="#cfdcd3" stroke-width="2.4"/>
+                  <rect x="44" y="322" width="110" height="28" rx="4" fill="#d8a882" stroke="#b98a63" stroke-width="2.2"/>
+                  <g stroke="#b98a63" stroke-width="1.4" opacity=".6">
+                    <line x1="66" y1="322" x2="66" y2="350"/><line x1="96" y1="322" x2="96" y2="350"/>
+                    <line x1="126" y1="322" x2="126" y2="350"/>
+                  </g>
+                  <text x="99" y="384" font-size="20.5" font-weight="800" fill="#5b6b64" text-anchor="middle">砖块</text>
+                </g>
+              </g>
+
+              <text x="18" y="32" font-size="20" font-weight="700" fill="#8ca18f">点右侧物体，放进水里</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="a2tilt">把空瓶子倾斜放入水中</button>
+            <button class="btn ghost" id="a2reset">全部取出</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>探索 1（续）</span></div>
+            <div style="font-size:22.5px;line-height:1.72;color:#3d5145">
+              空瓶子里有空气吗？将其倾斜放入水中，观察有什么现象发生。
+            </div>
+          </div>
+          <div class="panel">
+            <div class="lbl"><span>观察记录</span></div>
+            <table class="rec">
+              <tr><th style="width:34%">物体</th><th>水中的现象</th></tr>
+              <tr><td class="c">空瓶子</td><td id="a2r0" class="blank">还没放入</td></tr>
+              <tr><td class="c">粉笔</td><td id="a2r1" class="blank">还没放入</td></tr>
+              <tr><td class="c">橡皮</td><td id="a2r2" class="blank">还没放入</td></tr>
+              <tr><td class="c">砖块</td><td id="a2r3" class="blank">还没放入</td></tr>
+            </table>
+          </div>
+          <div class="hint">将更多的物体放入水中，看一看哪些物体中有空气。说一说我们的理由。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="3">
+    <div class="card">
+      <h2><span class="badge">探索 ③</span>风就是快速流动的空气</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="a3sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#cbe7f9"/><stop offset="100%" stop-color="#f0f9fd"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="url(#a3sky)"/>
+              <path d="M0 366 q255 -44 510 0 q255 44 510 0 l0 94 l-1020 0 z" fill="#dae8db"/>
+              <ellipse cx="150" cy="92" rx="48" ry="17" fill="#fff" opacity=".92"/>
+              <ellipse cx="190" cy="82" rx="30" ry="13" fill="#fff" opacity=".92"/>
+
+              <!-- 旗子 -->
+              <g>
+                <line x1="286" y1="376" x2="286" y2="112" stroke="#a8845f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="286" cy="106" r="9" fill="#c9902f"/>
+                <g id="a3cloth">
+                  <path d="M290 124 q62 -8 108 8 q-10 26 -8 46 q-58 -14 -100 -8 z" fill="#d9453a" stroke="#b83228" stroke-width="2.6"/>
+                  <path d="M296 140 q52 -4 92 8" fill="none" stroke="#ef6a5f" stroke-width="2.4" opacity=".8"/>
+                </g>
+              </g>
+
+              <!-- 风车 -->
+              <g id="a3mill" transform="translate(660,0)">
+                <line x1="0" y1="376" x2="0" y2="196" stroke="#a8845f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="0" cy="196" r="11" fill="#e8b53f" stroke="#c9902f" stroke-width="2.6"/>
+                <g id="a3blade" style="transform-origin:0px 196px">
+                  <g fill="#7fb6d9" stroke="#5f9cc2" stroke-width="2.2" stroke-linejoin="round">
+                    <path d="M-6 192 L-24 110 L16 98 L14 190 Z"/>
+                    <path d="M8 198 L88 180 L100 216 L10 208 Z" fill="#9ecbe4"/>
+                    <path d="M6 202 L24 284 L-16 296 L-14 204 Z" fill="#d3e6f1"/>
+                    <path d="M-8 194 L-88 212 L-100 176 L-10 182 Z" fill="#bddcee"/>
+                  </g>
+                  <circle cx="0" cy="196" r="9" fill="#e8b53f" stroke="#c9902f" stroke-width="2.4"/>
+                </g>
+              </g>
+
+              <!-- 风线 -->
+              <g id="a3wind" stroke="#7fb6d9" stroke-width="3.6" fill="none" opacity="0">
+                <path d="M40 130 q110 26 200 4"/>
+                <path d="M40 208 q130 34 224 2"/>
+                <path d="M40 286 q110 22 186 -2"/>
+              </g>
+
+              <text x="392" y="66" font-size="21" font-weight="700" fill="#6f8577">被风吹动的物体，也是空气的证据</text>
+              <text x="392" y="98" font-size="19" font-weight="700" fill="#95a89a">空气流动起来，就是风</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="a3blow">吹一阵风</button>
+            <button class="btn ghost" id="a3stop">风停</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>探索 1（续）</span></div>
+            <div style="font-size:22.5px;line-height:1.72;color:#3d5145">
+              风就是快速流动的空气。通过被风吹动的物体寻找空气存在的证据。
+            </div>
+          </div>
+          <div class="panel">
+            <div class="lbl"><span>想一想</span></div>
+            <div style="font-size:22px;line-height:1.8;color:#4a5c50">
+              除了窗帘、旗子、风车，还有哪些现象能说明空气在流动？
+            </div>
+          </div>
+          <div class="hint deep">风吹动的是物体，我们“看见”的是物体在动——空气本身依然看不见。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="4">
+    <div class="card">
+      <h2><span class="badge">探索 ④</span>比较空气和水</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="a4air" x1="0" y1="0" x2="0.2" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e6eff6"/>
+                </linearGradient>
+                <linearGradient id="a4wat" x1="0" y1="0" x2="0.2" y2="1">
+                  <stop offset="0%" stop-color="#d7eefb"/><stop offset="100%" stop-color="#93cbe8"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+              <rect x="0" y="392" width="1020" height="68" fill="#eef5ef"/>
+              <line x1="0" y1="392" x2="1020" y2="392" stroke="#dbe6dd" stroke-width="3"/>
+
+              <!-- 左：装空气 -->
+              <g id="a4airG">
+                <path id="a4airB" d="M196 138 q46 -32 100 -32 q56 0 102 32 q30 22 26 60 l-9 118 q-5 60 -119 60 q-114 0 -119 -60 l-9 -118 q-4 -38 26 -60 z"
+                      fill="url(#a4air)" stroke="#a9c3d1" stroke-width="3.6"/>
+                <path d="M280 106 q34 -12 70 0 l3 20 q-38 10 -76 0 z" fill="#dde9f1" stroke="#a9c3d1" stroke-width="2.4"/>
+                <text x="297" y="430" font-size="24" font-weight="800" fill="#4a5c50" text-anchor="middle">空气</text>
+              </g>
+
+              <!-- 右：装水 -->
+              <g id="a4watG">
+                <path id="a4watB" d="M620 138 q46 -32 100 -32 q56 0 102 32 q30 22 26 60 l-9 118 q-5 60 -119 60 q-114 0 -119 -60 l-9 -118 q-4 -38 26 -60 z"
+                      fill="url(#a4wat)" stroke="#6fa9c6" stroke-width="3.6"/>
+                <path d="M704 106 q34 -12 70 0 l3 20 q-38 10 -76 0 z" fill="#c9e3f2" stroke="#6fa9c6" stroke-width="2.4"/>
+                <path d="M636 200 q62 -14 122 0" fill="none" stroke="#ffffff" stroke-width="4" opacity=".55"/>
+                <text x="721" y="430" font-size="24" font-weight="800" fill="#2c5f7e" text-anchor="middle">水</text>
+              </g>
+
+              <text x="510" y="196" font-size="21" font-weight="700" fill="#9aab9d" text-anchor="middle">同样一袋</text>
+              <text x="510" y="228" font-size="19" font-weight="700" fill="#b3c2b6" text-anchor="middle">压一压 · 掂一掂</text>
+
+              <!-- 压一压：手掌 -->
+              <g id="a4pressG" opacity="0" transform="translate(0,30)" style="transition:opacity .2s">
+                <g fill="#f7dbbd" stroke="#d8b087" stroke-width="2.6">
+                  <path d="M188 46 q46 -26 108 -26 q62 0 108 26 q20 14 16 34 l-248 0 q-4 -20 16 -34 z"/>
+                </g>
+                <path d="M206 84 q96 -16 192 0" fill="none" stroke="#e2bf98" stroke-width="2.4"/>
+                <text x="242" y="26" font-size="20" font-weight="800" fill="#7d9184" text-anchor="middle">用力压</text>
+              </g>
+
+              <!-- 掂一掂：上下浮动与标签 -->
+              <g id="a4weighG" opacity="0" style="transition:opacity .2s">
+                <text id="a4tagAir" x="297" y="76" font-size="21" font-weight="800" fill="#6f8577" text-anchor="middle">很轻</text>
+                <text id="a4tagWat" x="721" y="76" font-size="21" font-weight="800" fill="#2c5f7e" text-anchor="middle">沉甸甸</text>
+                <g stroke="#c9902f" stroke-width="3" fill="none" opacity=".8">
+                  <line x1="900" y1="230" x2="980" y2="230"/>
+                  <path d="M900 230 l-6 20 M980 230 l6 20"/>
+                </g>
+                <text x="940" y="214" font-size="18" font-weight="700" fill="#8a6a2f" text-anchor="middle">掂</text>
+              </g>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="a4press">压一压</button>
+            <button class="btn g" id="a4weigh">掂一掂</button>
+            <button class="btn ghost" id="a4reset">重来</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>探索 2</span></div>
+            <div style="font-size:22.5px;line-height:1.72;color:#3d5145">
+              拿两个塑料袋，一个装空气，一个装水，然后用压一压、掂一掂的方法比较空气和水有什么相同和不同，空气有哪些性质。
+            </div>
+          </div>
+          <table class="rec">
+            <tr><th style="width:26%">方法</th><th>空气袋</th><th>水袋</th></tr>
+            <tr><td class="c">压一压</td><td id="a4c1" class="blank">—</td><td id="a4c2" class="blank">—</td></tr>
+            <tr><td class="c">掂一掂</td><td id="a4c3" class="blank">—</td><td id="a4c4" class="blank">—</td></tr>
+          </table>
+          <div class="hint warn">先预测，再动手。观察到的和想的不一样，才是要记下来的地方。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="5">
+    <div class="card">
+      <h2><span class="badge k">研 讨</span>我们看到了什么</h2>
+      <div class="qbig">
+        <div class="qitem">
+          <div class="qhead"><span class="qno">1</span>
+            <span class="qtxt">我们看不到空气，用哪些方法可以证明空气的存在？这些方法中哪些更有说服力？为什么？</span>
+            <span class="caret">▾</span></div>
+          <div class="ans"><div class="inner">
+            装一袋空气按一按、把空瓶子倾斜放入水中看气泡、把粉笔和砖块放入水中看气泡、看被风吹动的旗子和窗帘——都能说明空气在那里。<br>
+            <b>更有说服力的</b>是水里的气泡：气泡从物体里冒出来，说明物体里原来装着气体；风只说明空气在流动，看不见它占的地方。
+          </div></div>
+        </div>
+        <div class="qitem">
+          <div class="qhead"><span class="qno">2</span>
+            <span class="qtxt">空气和水有什么不同？</span>
+            <span class="caret">▾</span></div>
+          <div class="ans"><div class="inner">
+            空气看不见、摸不着、没有气味，装进袋子很轻，压一压能压扁，松手又鼓回来；<br>
+            水看得见，装在袋子里沉甸甸的，压一压几乎不变形，倒出来会流走。
+          </div></div>
+        </div>
+      </div>
+      <div class="hint">先说自己的理由，再点开对照。答案不是唯一的，说清楚“凭什么”才算数。</div>
+    </div>
+  </section>
+
+  <section class="page" data-page="6">
+    <div class="card">
+      <h2><span class="badge g">记录单</span>空气存在的证据</h2>
+      <div class="recdate">日期：______________</div>
+      <table class="rec">
+        <tr><th style="width:9%">序号</th><th>我们找到的证据</th></tr>
+        <tr><td class="c">1</td><td>可在任何地方收集到空气。</td></tr>
+        <tr><td class="c">2</td><td>空瓶子放入水中，产生了气泡。</td></tr>
+        <tr><td class="c">3</td><td class="ans"><span class="ph">点这里看参考</span><span class="av">粉笔、砖块放入水中，表面冒出气泡。</span></td></tr>
+        <tr><td class="c">4</td><td class="ans"><span class="ph">点这里看参考</span><span class="av">塑料袋装空气，按一按能压扁，松手鼓回来。</span></td></tr>
+        <tr><td class="c">5</td><td class="ans"><span class="ph">点这里看参考</span><span class="av">风吹动旗子、风车、窗帘，空气在流动。</span></td></tr>
+        <tr><td class="c">6</td><td class="blank" style="height:64px">　</td></tr>
+        <tr><td class="c">7</td><td class="blank" style="height:64px">　</td></tr>
+      </table>
+      <div class="hint deep">先自己写，写完再点开对照。第 1、2 条是教材上已经给出的例子。</div>
+    </div>
+  </section>
+
+  <section class="page" data-page="7">
+    <div class="card">
+      <h2><span class="badge">拓 展</span>土壤中有空气吗</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="a7water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c3e5f6"/><stop offset="100%" stop-color="#8bc7e5"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+              <rect x="0" y="412" width="1020" height="48" fill="#eef5ef"/>
+
+              <clipPath id="a7clip"><path d="M342 186 l0 206 q0 20 20 20 l296 0 q20 0 20 -20 l0 -206 z"/></clipPath>
+              <g clip-path="url(#a7clip)">
+                <rect x="340" y="176" width="340" height="240" fill="url(#a7water)"/>
+                <path d="M340 176 q85 10 170 0 q85 -10 170 0" fill="none" stroke="#a5d8ef" stroke-width="3.2"/>
+                <!-- 土块（初始在水面上方，点后沉入水中） -->
+                <g id="a7soil" style="transition:transform .6s ease">
+                  <path d="M430 128 q10 -22 40 -24 q34 -4 52 10 q26 -2 30 16 q8 20 -22 22 l-84 0 q-26 -2 -16 -24 z"
+                        fill="#9c7550" stroke="#7d5b3b" stroke-width="2.8"/>
+                  <g fill="#7d5b3b" opacity=".65">
+                    <circle cx="460" cy="136" r="3.2"/><circle cx="488" cy="128" r="2.8"/>
+                    <circle cx="512" cy="138" r="3.4"/><circle cx="534" cy="130" r="2.6"/>
+                  </g>
+                </g>
+              </g>
+              <path d="M340 130 l0 262 q0 20 20 20 l296 0 q20 0 20 -20 l0 -262"
+                    fill="none" stroke="#a9c3d1" stroke-width="5"/>
+              <ellipse cx="510" cy="130" rx="170" ry="11" fill="none" stroke="#b8ccd8" stroke-width="4.5"/>
+              <g id="a7bub" fill="#fff" opacity=".92"></g>
+
+              <text x="30" y="60" font-size="21" font-weight="700" fill="#6f8577">把土块轻轻放入水中</text>
+              <text x="30" y="92" font-size="19" font-weight="700" fill="#9aab9d">看看会冒出什么</text>
+              <text x="740" y="180" font-size="21" font-weight="800" fill="#6f8577">先猜一猜</text>
+              <text x="740" y="214" font-size="19.5" font-weight="700" fill="#95a89a">土壤里有空气吗？</text>
+              <text x="740" y="246" font-size="19.5" font-weight="700" fill="#95a89a">想个办法验证</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="a7drop">把土块放入水中</button>
+            <button class="btn ghost" id="a7reset">取出</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>拓展</span></div>
+            <div style="font-size:22.5px;line-height:1.72;color:#3d5145">
+              土壤中有空气吗？想办法做实验检验我们的猜测。
+            </div>
+          </div>
+          <div class="panel">
+            <div class="lbl"><span>我的猜测与理由</span></div>
+            <div style="font-size:22px;line-height:1.9;color:#4a5c50">
+              猜测：<span style="color:#94a89a">＿＿＿＿＿＿</span><br>
+              理由：<span style="color:#94a89a">＿＿＿＿＿＿</span><br>
+              做法：<span style="color:#94a89a">＿＿＿＿＿＿</span>
+            </div>
+          </div>
+          <div class="bubble">可以带一块土到教室来，用水试一试。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+
+<script>
+
+(function(){
+  var nav = document.getElementById('nav');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('section.page'));
+  function $(id){ return document.getElementById(id); }
+  function fitAll(retry){
+    var wrap = document.querySelector('.wrap');
+    if(!wrap) return;
+    wrap.style.width = '';
+    wrap.style.transform = 'none';
+    wrap.style.transformOrigin = 'top left';
+    var ih = window.innerHeight - 8;
+    /* .wrap 有 min-height:100vh，短页面也会被顶成满屏高度、误判"超高"再缩掉 5%，
+       字跟着一起变小。量高度时先摘掉它。 */
+    wrap.style.minHeight = '0';
+    if(wrap.scrollHeight > ih + 1){
+      /* 等比缩放到刚好填满视口高度；同时按 1/s 反向补偿布局宽度。
+         反补偿封顶 108%：aspect-ratio 舞台的高度会跟着宽度一起涨，
+         不封顶就成了"越缩越放不下"，一路缩到 0.45。 */
+      var probe = function(s){
+        wrap.style.width = Math.min(100 / s, 108) + '%';
+        return wrap.scrollHeight;
+      };
+      var lo = 0.45, hi = 1;
+      for(var k = 0; k < 12; k++){
+        var mid = (lo + hi) / 2;
+        if(probe(mid) * mid > ih) hi = mid; else lo = mid;
+      }
+      var s = Math.min(1, lo);
+      wrap.style.width = Math.min(100 / s, 108) + '%';
+      wrap.style.transform = 'scale(' + s + ')';
+      document.body.style.overflow = 'hidden';
+    } else {
+      wrap.style.width = '';
+      wrap.style.transform = 'none';
+      document.body.style.overflow = '';
+    }
+    wrap.style.minHeight = '';
+    if(!retry){
+      clearTimeout(window.__fitT);
+      window.__fitT = setTimeout(function(){ fitAll(true); }, 200);
+    }
+  }
+  window.fitAll = fitAll;
+  function go(i){
+    pages.forEach(function(p, k){ p.classList.toggle('show', k === i); });
+    Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b, k){
+      b.classList.toggle('active', k === i);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+    requestAnimationFrame(fitAll);
+    document.dispatchEvent(new CustomEvent('pagechange', {detail:i}));
+  }
+  window.go = go;
+  window.addEventListener('resize', fitAll);
+  window.addEventListener('load', fitAll);
+  Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b){
+    b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-go'), 10)); });
+  });
+  /* 研讨问题折叠 */
+  Array.prototype.slice.call(document.querySelectorAll('.qitem .qhead')).forEach(function(h){
+    h.addEventListener('click', function(){ h.parentNode.classList.toggle('open'); });
+  });
+  /* 记录单点格子出参考 */
+  Array.prototype.slice.call(document.querySelectorAll('td.ans')).forEach(function(td){
+    td.addEventListener('click', function(){ td.classList.toggle('on'); });
+  });
+})();
+
+(function(){
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- 0 聚焦：开窗，窗帘被吹起 ---------- */
+  var curL = $('a0curL'), curR = $('a0curR'), wind = $('a0wind');
+  var swing = null, t0 = 0;
+  function openWin(){
+    if(swing) return;
+    wind.style.transition = 'opacity .4s';
+    wind.style.opacity = '1';
+    t0 = 0;
+    swing = setInterval(function(){
+      t0 += 0.14;
+      var a = Math.sin(t0) * 7;
+      curL.style.transform = 'rotate(' + (-a).toFixed(2) + 'deg) skewX(' + (-a * 0.5).toFixed(2) + 'deg)';
+      curR.style.transform = 'rotate(' + a.toFixed(2) + 'deg) skewX(' + (a * 0.5).toFixed(2) + 'deg)';
+    }, 40);
+  }
+  function closeWin(){
+    if(swing){ clearInterval(swing); swing = null; }
+    wind.style.opacity = '0';
+    curL.style.transform = '';
+    curR.style.transform = '';
+  }
+  $('a0open').addEventListener('click', openWin);
+  $('a0close').addEventListener('click', closeWin);
+
+  /* ---------- 1 探索①：按一按，袋子凹陷再回弹 ---------- */
+  var bagBody = $('a1body'), hand = $('a1hand');
+  var FULL = bagBody.getAttribute('d');
+  /* 压扁：整体压低、袋腰收紧 */
+  var FLAT = 'M404 172 q0 -46 106 -46 q106 0 106 46 l0 66 q0 44 -106 44 q-106 0 -106 -44 z';
+  $('a1press').addEventListener('click', function(){
+    hand.style.opacity = '1';
+    hand.style.transform = 'translate(4px,96px)';
+    bagBody.setAttribute('d', FLAT);
+    $('a1dent').style.opacity = '1';
+    $('a1fold').style.opacity = '0';
+    $('a1arrow').style.opacity = '0';
+    $('a1r1').textContent = '压下去了';
+    $('a1r1').style.color = '#2e7d32';
+  });
+  $('a1reset').addEventListener('click', function(){
+    hand.style.opacity = '0';
+    hand.style.transform = 'translate(0,0)';
+    bagBody.setAttribute('d', FULL);
+    $('a1dent').style.opacity = '0';
+    $('a1fold').style.opacity = '1';
+    $('a1arrow').style.opacity = '1';
+    $('a1r2').textContent = '又鼓起来了';
+    $('a1r2').style.color = '#2e7d32';
+  });
+
+  /* ---------- 2 探索②：瓶子倾斜入水 + 三种物体入水 ---------- */
+  var bub = $('a2bub');
+  function bubble(x, y, n, big){
+    for(var i = 0; i < n; i++){
+      (function(i){
+        setTimeout(function(){
+          var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          var r = (big ? 4.6 : 3.2) + Math.random() * 3;
+          c.setAttribute('cx', (x + Math.random() * 56 - 28).toFixed(1));
+          c.setAttribute('cy', y);
+          c.setAttribute('r', r.toFixed(1));
+          c.setAttribute('opacity', '.92');
+          bub.appendChild(c);
+          var t = 0;
+          var up = setInterval(function(){
+            t += 1;
+            c.setAttribute('cy', (y - t * 4.6).toFixed(1));
+            c.setAttribute('opacity', Math.max(0, .92 - t / 24).toFixed(2));
+            if(t > 24){ clearInterval(up); c.remove(); }
+          }, 40);
+        }, i * 85);
+      })(i);
+    }
+  }
+  var tilted = false;
+  $('a2tilt').addEventListener('click', function(){
+    if(tilted) return;
+    tilted = true;
+    /* 从右上待命位斜插进水槽中部 */
+    $('a2bottleIn').setAttribute('transform', 'translate(-370,110) rotate(34 819 210)');
+    setTimeout(function(){
+      bubble(520, 300, 13, true);
+      $('a2r0').textContent = '产生了气泡';
+      $('a2r0').className = '';
+    }, 430);
+  });
+  var OBJ = {
+    chalk: {x: 480, y: 310, n: 13, txt: '产生了气泡'},
+    rubber: {x: 480, y: 310, n: 3, txt: '表面有少量气泡'},
+    brick: {x: 480, y: 310, n: 15, txt: '产生了气泡'}
+  };
+  Array.prototype.slice.call(document.querySelectorAll('#a2objs .obj')).forEach(function(g){
+    g.addEventListener('click', function(){
+      var k = g.getAttribute('data-obj'), o = OBJ[k];
+      bubble(o.x, o.y, o.n, k === 'brick');
+      var idx = k === 'chalk' ? 1 : (k === 'rubber' ? 2 : 3);
+      var cell = $('a2r' + idx);
+      cell.textContent = o.txt;
+      cell.className = '';
+    });
+  });
+  $('a2reset').addEventListener('click', function(){
+    tilted = false;
+    $('a2bottleIn').removeAttribute('transform');
+    bub.innerHTML = '';
+    $('a2r0').textContent = '还没放入'; $('a2r0').className = 'blank';
+    [1, 2, 3].forEach(function(i){
+      $('a2r' + i).textContent = '还没放入'; $('a2r' + i).className = 'blank';
+    });
+  });
+
+  /* ---------- 3 探索③：吹风 ---------- */
+  var blade = $('a3blade'), cloth = $('a3cloth'), w3 = $('a3wind');
+  var spin = null;
+  $('a3blow').addEventListener('click', function(){
+    if(spin) return;
+    w3.style.transition = 'opacity .4s';
+    w3.style.opacity = '1';
+    var a = 0, t = 0;
+    spin = setInterval(function(){
+      a += 13; t += 0.2;
+      blade.style.transform = 'rotate(' + a + 'deg)';
+      var off = Math.sin(t) * 5;
+      cloth.setAttribute('transform', 'translate(' + off.toFixed(1) + ',' + (off * .28).toFixed(1) + ')');
+    }, 40);
+  });
+  $('a3stop').addEventListener('click', function(){
+    if(spin){ clearInterval(spin); spin = null; }
+    w3.style.opacity = '0';
+    cloth.removeAttribute('transform');
+  });
+
+  /* ---------- 4 比较空气和水 ---------- */
+  var a4airB = $('a4airB'), a4watB = $('a4watB');
+  var A4AIR_FULL = a4airB.getAttribute('d');
+  var A4AIR_FLAT = 'M196 138 q46 -32 100 -32 q56 0 102 32 q30 22 26 60 l-5 56 q-3 40 -116 40 q-113 0 -116 -40 l-5 -56 q-4 -38 26 -60 z';
+  $('a4press').addEventListener('click', function(){
+    $('a4pressG').style.opacity = '1';
+    a4airB.setAttribute('d', A4AIR_FLAT);
+    /* 水几乎不变形，只轻微下沉 */
+    a4watB.setAttribute('transform', 'translate(0,5)');
+    setTimeout(function(){
+      $('a4c1').textContent = '能压扁，松手鼓回'; $('a4c1').className = '';
+      $('a4c2').textContent = '几乎压不动'; $('a4c2').className = '';
+    }, 240);
+  });
+  $('a4weigh').addEventListener('click', function(){
+    $('a4weighG').style.opacity = '1';
+    a4airB.style.transition = 'transform .4s';
+    a4airB.setAttribute('transform', 'translate(0,-10)');
+    a4watB.style.transition = 'transform .4s';
+    a4watB.setAttribute('transform', 'translate(0,10)');
+    setTimeout(function(){
+      $('a4c3').textContent = '很轻，像没装东西'; $('a4c3').className = '';
+      $('a4c4').textContent = '沉甸甸的'; $('a4c4').className = '';
+    }, 240);
+  });
+  $('a4reset').addEventListener('click', function(){
+    a4airB.setAttribute('d', A4AIR_FULL);
+    a4airB.removeAttribute('transform');
+    a4watB.removeAttribute('transform');
+    $('a4pressG').style.opacity = '0';
+    $('a4weighG').style.opacity = '0';
+    [1, 2, 3, 4].forEach(function(i){
+      var c = $('a4c' + i); c.textContent = '—'; c.className = 'blank';
+    });
+  });
+
+  /* ---------- 7 拓展：土块入水 ---------- */
+  var soil = $('a7soil'), bub7 = $('a7bub');
+  $('a7drop').addEventListener('click', function(){
+    soil.setAttribute('transform', 'translate(0,196)');
+    setTimeout(function(){
+      for(var i = 0; i < 16; i++){
+        (function(i){
+          setTimeout(function(){
+            var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', (452 + Math.random() * 116).toFixed(1));
+            c.setAttribute('cy', 318);
+            c.setAttribute('r', (3.6 + Math.random() * 3).toFixed(1));
+            c.setAttribute('opacity', '.92');
+            bub7.appendChild(c);
+            var t = 0;
+            var up = setInterval(function(){
+              t += 1;
+              c.setAttribute('cy', (318 - t * 5).toFixed(1));
+              c.setAttribute('opacity', Math.max(0, .92 - t / 22).toFixed(2));
+              if(t > 22){ clearInterval(up); c.remove(); }
+            }, 40);
+          }, i * 80);
+        })(i);
+      }
+    }, 520);
+  });
+  $('a7reset').addEventListener('click', function(){
+    soil.removeAttribute('transform');
+    bub7.innerHTML = '';
+  });
+})();
+
+</script>
+<script>/* 首屏兜底：早期版本漏了初始 go(0)，打开是空白页 */
+(function(){var ps=document.querySelectorAll('section.page');if(!ps.length)return;
+for(var i=0;i<ps.length;i++){if(ps[i].classList.contains('show'))return;}
+if(window.go){window.go(0);}else{ps[0].classList.add('show');}})();
+</script>
+</body>
+</html>

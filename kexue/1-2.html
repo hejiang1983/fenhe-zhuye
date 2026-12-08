@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.2 空气能占据空间吗 · 四年级科学互动课件</title>
+<style>
+  :root{
+    --snd:#2e7d32;
+    --snd-2:#4caf50;
+    --snd-soft:#e9f5ea;
+    --deep:#1565c0;
+    --deep-soft:#e4effb;
+    --gold:#c9902f;
+    --ink:#20302a;
+    --ink-2:#5b6b64;
+    --line:#dfe8e2;
+    --card:#ffffff;
+    --bg:#f4f9f5;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(30,80,50,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 8% -10%, #eaf6ec 0%, rgba(234,246,236,0) 62%),
+      radial-gradient(900px 480px at 96% 2%, #e6f1fb 0%, rgba(230,241,251,0) 58%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{padding:6px 8px 8px;}
+
+  header.top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#1f5f24,#2e7d32 52%,#5aad5e);
+    color:#fff;border-radius:16px;padding:8px 14px;
+    box-shadow:0 8px 20px rgba(31,95,36,.22);
+  }
+  .unit-no{
+    width:46px;height:46px;flex:none;border-radius:13px;
+    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:35px;font-weight:800;line-height:1;
+  }
+  .top h1{margin:0;font-size:31px;letter-spacing:1px;}
+  .top p{margin:2px 0 0;font-size:19.5px;opacity:.94;letter-spacing:.3px;}
+  .top .spacer{flex:1;}
+  .top .pill{background:rgba(255,255,255,.22);color:#fff;font-weight:700;}
+
+  nav.steps{
+    display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 6px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;
+    box-shadow:var(--shadow);
+  }
+  nav.steps button{
+    flex:1 1 112px;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:22.5px;font-weight:700;
+    padding:8px 6px;border-radius:12px;cursor:pointer;
+    transition:.18s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  nav.steps button .dot{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:#e6efe7;color:#8a9c8d;font-size:21px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  nav.steps button:hover{background:#f2faf3;color:var(--snd);}
+  nav.steps button.active{background:var(--snd);color:#fff;box-shadow:0 6px 14px rgba(46,125,50,.3);}
+  nav.steps button.active .dot{background:rgba(255,255,255,.28);color:#fff;}
+  nav.steps button.done .dot{background:var(--deep);color:#fff;}
+
+  section.page{display:none;}
+  section.page.show{display:block;animation:fade .34s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  /* 内容比屏幕矮的页纵向撑满，底部不留大片空白 */
+  .wrap{min-height:100vh;display:flex;flex-direction:column;}
+  section.page.show{flex:1 0 auto;display:flex;flex-direction:column;}
+  /* 内容少的页（聚焦/研讨/拓展）卡片按内容高、上下留白均分，别让下面空一大块 */
+  section.page.show > .card{margin:auto 0;}
+  /* 研讨页内容最少，让卡片铺满、问题条在卡片内分布，避免中间悬空一小块 */
+  section[data-page="5"] > .card{margin:0;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:10px 12px;box-shadow:var(--shadow);margin-bottom:8px;
+  }
+  .card h2{
+    margin:0 0 6px;font-size:28px;display:flex;align-items:center;gap:10px;
+    color:var(--snd);flex-wrap:wrap;
+  }
+  .card h2 .badge{
+    font-size:21px;font-weight:800;color:#fff;background:var(--snd);
+    border-radius:8px;padding:4px 11px;letter-spacing:.5px;flex:none;
+  }
+  .card h2 .badge.g{background:var(--deep);}
+  .card h2 .badge.k{background:var(--gold);}
+  .card p{margin:0 0 7px;font-size:23px;}
+  .card p.lead{color:var(--ink-2);font-size:23px;margin:0 0 6px;}
+
+  /* 舞台 2/3 + 侧栏 1/3 */
+  .grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(340px,1fr);gap:12px;align-items:start;}
+  .grid2.eq{grid-template-columns:1fr 1fr;}
+  @media(max-width:980px){.grid2,.grid2.eq{grid-template-columns:1fr;}}
+
+  .stage{
+    background:linear-gradient(180deg,#fdfefd,#eff7f0);
+    border:1px solid var(--line);border-radius:14px;padding:4px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage > svg{display:block;width:100%;height:auto;max-height:clamp(260px,calc(100vh - 360px),720px);margin:0 auto;}
+  /* 舞台高度由画布宽高比决定，宽屏能铺满整列；超高由 fitAll 兜底 */
+  .stage.fit{height:auto;aspect-ratio:1020/460;min-height:210px;align-items:stretch;}
+  .stage.fit > svg{width:100%;height:100%;max-height:none;}
+
+  .panel{background:#f7fbf7;border:1px solid var(--line);border-radius:14px;padding:10px 12px;}
+  .panel + .panel{margin-top:8px;}
+  .panel .lbl{font-size:21.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+
+  button.btn{
+    font-family:inherit;font-size:24px;font-weight:700;border:0;border-radius:12px;
+    padding:13px 20px;cursor:pointer;transition:.16s;color:#fff;background:var(--snd);
+    box-shadow:0 4px 12px rgba(46,125,50,.26);
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(46,125,50,.32);}
+  button.btn:active{transform:translateY(0);}
+  button.btn:disabled{background:#ced8d0;box-shadow:none;cursor:not-allowed;transform:none;}
+  button.btn.g{background:var(--deep);box-shadow:0 4px 12px rgba(21,101,192,.24);}
+  button.btn.ghost{background:#fff;color:var(--snd);border:1.5px solid #b6dcb8;box-shadow:none;}
+  button.btn.ghost:hover{background:#f3faf4;}
+  button.btn.on{background:var(--deep);border-color:var(--deep);color:#fff;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  .chiprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;}
+  .chiptip{font-size:21px;color:#8a9c8d;font-weight:700;align-self:center;}
+
+  .hint{
+    border-radius:12px;padding:10px 13px;font-size:22.5px;margin-top:8px;
+    background:var(--snd-soft);border-left:4px solid var(--snd);color:#1f5f24;
+  }
+  .hint.ok{background:#e8f4ef;border-left-color:#2f7d5a;color:#256349;}
+  .hint.warn{background:#fdf1e2;border-left-color:var(--gold);color:#8a5e16;}
+  .hint.deep{background:var(--deep-soft);border-left-color:var(--deep);color:#124a86;}
+
+  .qbig{display:flex;flex-direction:column;justify-content:center;gap:12px;flex:1 0 auto;}
+  .qbig .qitem{margin-bottom:0;}
+  .qbig .qitem .qhead{min-height:clamp(104px,15vh,168px);align-items:center;padding:14px 18px;}
+  .qbig .qitem .qtxt{font-size:27px;line-height:1.55;}
+  .qbig .qitem .qno{width:32px;height:32px;font-size:22px;margin-top:0;}
+
+  .qitem{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;background:#fff;}
+  .qitem .qhead{
+    display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer;
+    background:#f8fbf8;transition:.16s;
+  }
+  .qitem .qhead:hover{background:#f2faf3;}
+  .qitem .qno{
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--snd);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;margin-top:2px;
+  }
+  .qitem .qtxt{flex:1;font-size:25px;font-weight:700;}
+  .qitem .caret{color:#a8bcab;font-size:21px;margin-top:4px;transition:.24s;}
+  .qitem.open .caret{transform:rotate(180deg);}
+  .qitem .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fbfdfb;}
+  .qitem.open .ans{max-height:900px;border-top:1px solid var(--line);}
+  .qitem .ans .inner{padding:12px 16px 14px 50px;font-size:23px;line-height:1.7;color:#42544a;width:100%;}
+  .qitem .ans .inner b{color:var(--snd);}
+
+  .pill{
+    display:inline-block;font-size:21px;font-weight:700;padding:5px 13px;border-radius:999px;
+    background:var(--snd-soft);color:#1f5f24;margin:0 6px 6px 0;
+  }
+  .pill.g{background:var(--deep-soft);color:#124a86;}
+
+  .rec{width:100%;border-collapse:collapse;font-size:22.5px;margin-top:6px;table-layout:fixed;}
+  .rec th,.rec td{border:1px solid #cfe2d2;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}
+  .rec th{background:#e9f5ea;color:#1f5f24;font-weight:700;font-size:21px;text-align:center;}
+  .rec td{font-size:21px;line-height:1.55;color:var(--ink-2);}
+  .rec td.c{text-align:center;}
+  .rec td.blank{color:#b9c9bc;}
+  .recdate{font-size:20px;color:var(--ink-2);font-weight:700;text-align:right;margin:2px 0 4px;}
+
+  /* 记录单里点格子出参考（学生先写，点开对照） */
+  td.ans{cursor:pointer;}
+  td.ans .ph{color:#b9c9bc;}
+  td.ans .av{display:none;color:#1f5f24;font-weight:700;}
+  td.ans.on .ph{display:none;}
+  td.ans.on .av{display:inline;}
+
+  .bubble{
+    position:relative;background:#fff;border:1.5px dashed #b6dcb8;border-radius:14px;
+    padding:9px 13px;font-size:21.5px;color:var(--ink-2);line-height:1.6;margin-top:8px;
+  }
+  .bubble b{color:var(--snd);}
+
+  /* 切换按钮组 */
+  .switcher{display:flex;gap:8px;flex-wrap:wrap;}
+  .swbtn{
+    font-family:inherit;font-size:21px;font-weight:700;padding:8px 15px;border-radius:10px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;transition:.16s;
+  }
+  .swbtn:hover{background:#f2faf3;}
+  .swbtn.on{background:var(--snd);border-color:var(--snd);color:#fff;}
+
+  .obj{cursor:pointer;}
+  .obj:hover rect:first-of-type{stroke:#2e7d32;stroke-width:3.4;}
+
+  .hidden{display:none!important;}
+
+  /* 右下角操作提示，绝对定位不占布局高度 */
+  .stage .tip{
+    position:absolute;left:0;right:0;top:6px;text-align:center;pointer-events:none;line-height:1.22;
+  }
+  .stage .tip b{font-size:22px;font-weight:800;color:#5a7160;}
+  .stage .tip i{display:block;font-style:normal;font-size:18.5px;font-weight:700;color:#8a9c8d;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="unit-no">2</div>
+    <div>
+      <h1>空气能占据空间吗</h1>
+      <p>教科版四年级上册 · 第一单元 空气</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill">瓶口朝下，水进得去吗</span>
+  </header>
+
+  <nav class="steps" id="nav">
+    <button data-go="0"><span class="dot">1</span>聚焦</button>
+    <button data-go="1"><span class="dot">2</span>探索</button>
+    <button data-go="2"><span class="dot">3</span>三步实验</button>
+    <button data-go="3"><span class="dot">4</span>资料</button>
+    <button data-go="4"><span class="dot">5</span>记录单</button>
+    <button data-go="5"><span class="dot">6</span>研讨</button>
+    <button data-go="6"><span class="dot">7</span>拓展</button>
+  </nav>
+
+  <section class="page" data-page="0">
+    <div class="card">
+      <h2><span class="badge">聚 焦</span>空气能占据空间吗</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b0water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bfe3f5"/><stop offset="100%" stop-color="#86c3e2"/>
+                </linearGradient>
+                <linearGradient id="b0glass" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+                  <stop offset="16%" stop-color="#ffffff" stop-opacity=".08"/>
+                  <stop offset="84%" stop-color="#ffffff" stop-opacity=".08"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity=".42"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+              <rect x="0" y="404" width="1020" height="56" fill="#eef5ef"/>
+
+              <!-- 水槽 -->
+              <clipPath id="b0clip">
+                <path d="M232 190 l0 194 q0 22 22 22 l452 0 q22 0 22 -22 l0 -194 z"/>
+              </clipPath>
+              <g clip-path="url(#b0clip)">
+                <rect x="230" y="182" width="500" height="230" fill="url(#b0water)"/>
+                <path d="M230 182 q125 11 250 0 q125 -11 250 0" fill="none" stroke="#a5d8ef" stroke-width="3.4"/>
+              </g>
+              <path d="M230 136 l0 248 q0 22 22 22 l452 0 q22 0 22 -22 l0 -248"
+                    fill="url(#b0glass)" stroke="#a9c3d1" stroke-width="5"/>
+              <ellipse cx="480" cy="136" rx="250" ry="12" fill="none" stroke="#b8ccd8" stroke-width="4.5"/>
+
+              <!-- 瓶口朝下、倾斜压入的塑料瓶 -->
+              <g id="b0bottle" style="cursor:pointer">
+                <g transform="rotate(152 530 250)">
+                  <rect x="490" y="168" width="80" height="164" rx="18" fill="#eaf4fb" stroke="#8fb0c2" stroke-width="3.6"/>
+                  <rect x="512" y="134" width="36" height="38" rx="9" fill="#dcecf6" stroke="#8fb0c2" stroke-width="3"/>
+                  <rect x="506" y="120" width="48" height="18" rx="6" fill="#3f7fa8"/>
+                  <path d="M502 212 q30 -11 58 0" fill="none" stroke="#ffffff" stroke-width="5" opacity=".55"/>
+                  <path d="M502 252 q30 -11 58 0" fill="none" stroke="#ffffff" stroke-width="4" opacity=".4"/>
+                </g>
+              </g>
+              <g id="b0bub" fill="#fff" opacity=".92"></g>
+
+              <text x="30" y="60" font-size="21" font-weight="700" fill="#6f8577">把空的塑料瓶倾斜压入水中</text>
+              <text x="30" y="92" font-size="19.5" font-weight="700" fill="#9aab9d">瓶口有气泡冒出，水会进入瓶内</text>
+              <text x="740" y="196" font-size="21" font-weight="800" fill="#6f8577">那竖直压入呢？</text>
+              <text x="740" y="230" font-size="19.5" font-weight="700" fill="#95a89a">瓶口朝下，</text>
+              <text x="740" y="260" font-size="19.5" font-weight="700" fill="#95a89a">水还进得去吗？</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="b0play">压入水中</button>
+            <button class="btn ghost" id="b0reset">取出</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>聚焦</span></div>
+            <div style="font-size:23px;line-height:1.72;color:#3d5145">
+              瓶口竖直向下压入水中时，水能够进入瓶内吗？
+            </div>
+          </div>
+          <div class="hint">先猜一猜，再往下看实验。猜错不要紧，能说出理由就好。</div>
+          <div class="bubble">瓶子里装满的是什么？它肯让位给水吗？</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="1">
+    <div class="card">
+      <h2><span class="badge">探 索</span>剪掉下半部分，放一个小球</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b1pet" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#eef7fd"/><stop offset="45%" stop-color="#dceaf4"/>
+                  <stop offset="100%" stop-color="#eaf4fb"/>
+                </linearGradient>
+                <radialGradient id="b1ballG" cx="34%" cy="30%" r="66%">
+                  <stop offset="0%" stop-color="#f4736a"/><stop offset="100%" stop-color="#cf3b30"/>
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+              <rect x="0" y="404" width="1020" height="56" fill="#eef5ef"/>
+
+              <!-- 完整瓶子 + 剪切线 -->
+              <g id="b1whole" style="transition:opacity .3s">
+                <rect x="146" y="140" width="96" height="206" rx="20" fill="url(#b1pet)" stroke="#8fb0c2" stroke-width="3.6"/>
+                <rect x="170" y="104" width="48" height="40" rx="10" fill="#dcecf6" stroke="#8fb0c2" stroke-width="3"/>
+                <rect x="162" y="90" width="64" height="18" rx="7" fill="#3f7fa8"/>
+                <path d="M156 190 q34 -12 76 0" fill="none" stroke="#ffffff" stroke-width="5" opacity=".6"/>
+                <line x1="128" y1="266" x2="262" y2="266" stroke="#d9453a" stroke-width="3.4" stroke-dasharray="9 7"/>
+                <text x="128" y="298" font-size="18.5" font-weight="800" fill="#b83228">沿这里剪开</text>
+                <text x="194" y="404" font-size="20" font-weight="800" fill="#6f8577" text-anchor="middle">完整的瓶子</text>
+              </g>
+
+              <!-- 箭头 -->
+              <g stroke="#9aab9d" stroke-width="3.4" fill="none">
+                <line x1="330" y1="240" x2="406" y2="240"/>
+                <path d="M396 232 l12 8 l-12 8" fill="#9aab9d" stroke="none"/>
+              </g>
+              <text x="368" y="220" font-size="18.5" font-weight="800" fill="#9aab9d" text-anchor="middle">剪</text>
+
+              <!-- 剪下的上半部分（倒扣）+ 小球 -->
+              <g>
+                <path d="M470 340 L470 216 q0 -22 24 -26 q18 -4 18 -16 l0 -8 l28 0 l0 8 q0 12 18 16 q24 4 24 26 L582 340 Z"
+                      fill="url(#b1pet)" stroke="#8fb0c2" stroke-width="3.6"/>
+                <ellipse cx="526" cy="340" rx="56" ry="8" fill="#dceaf4" stroke="#8fb0c2" stroke-width="3"/>
+                <path d="M482 254 q44 -14 88 0" fill="none" stroke="#ffffff" stroke-width="5" opacity=".55"/>
+                <circle id="b1ball" cx="526" cy="318" r="17" fill="url(#b1ballG)" stroke="#b83228" stroke-width="2.4"/>
+                <text x="526" y="404" font-size="20" font-weight="800" fill="#6f8577" text-anchor="middle">上半部分，倒扣</text>
+              </g>
+
+              <text x="632" y="264" font-size="21" font-weight="800" fill="#6f8577">瓶内放一个小球</text>
+              <text x="632" y="296" font-size="19" font-weight="700" fill="#95a89a">它浮在水面上</text>
+              <text x="632" y="326" font-size="19" font-weight="700" fill="#95a89a">看它的位置，</text>
+              <text x="632" y="356" font-size="19" font-weight="700" fill="#95a89a">就知道瓶内水位</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="b1cut">剪开看看</button>
+            <button class="btn ghost" id="b1back">还原</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>探索</span></div>
+            <div style="font-size:22.5px;line-height:1.72;color:#3d5145">
+              剪掉空塑料瓶的下半部分，将上半部分竖直压入水中，水会进入瓶子里吗？用这个实验来检验我们的推测。
+            </div>
+          </div>
+          <div class="panel">
+            <div class="lbl"><span>提示</span></div>
+            <div style="font-size:22px;line-height:1.75;color:#4a5c50">
+              为了方便观察瓶内水面的变化，可以在瓶内放一个小球漂浮在水面上。
+            </div>
+          </div>
+          <div class="bubble">小球像一支“浮标”，瓶内水位升，它就升。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="2">
+    <div class="card">
+      <h2><span class="badge">三步实验</span>拧紧 · 拧开 · 注入空气</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b2water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#b9dff3"/><stop offset="100%" stop-color="#7fbede"/>
+                </linearGradient>
+                <linearGradient id="b2glass" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+                  <stop offset="16%" stop-color="#ffffff" stop-opacity=".06"/>
+                  <stop offset="84%" stop-color="#ffffff" stop-opacity=".06"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity=".42"/>
+                </linearGradient>
+                <radialGradient id="b2ballG" cx="34%" cy="30%" r="66%">
+                  <stop offset="0%" stop-color="#f4736a"/><stop offset="100%" stop-color="#cf3b30"/>
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+              <rect x="0" y="404" width="1020" height="56" fill="#eef5ef"/>
+
+              <!-- 水槽里的水 -->
+              <clipPath id="b2clip">
+                <path d="M212 168 l0 214 q0 22 22 22 l432 0 q22 0 22 -22 l0 -214 z"/>
+              </clipPath>
+              <g clip-path="url(#b2clip)">
+                <rect x="210" y="160" width="480" height="250" fill="url(#b2water)"/>
+                <path d="M210 160 q120 11 240 0 q120 -11 240 0" fill="none" stroke="#a5d8ef" stroke-width="3.4"/>
+              </g>
+
+              <!-- 瓶子（剪掉下半部分、倒扣）：整体可上下移动 -->
+              <g id="b2body" style="transition:transform .55s ease">
+                <clipPath id="b2bottleClip">
+                  <path d="M436 366 L436 176 q0 -22 22 -26 q16 -4 16 -14 l0 -8 l30 0 l0 8 q0 10 16 14 q22 4 22 26 L550 366 Z"/>
+                </clipPath>
+                <g clip-path="url(#b2bottleClip)">
+                  <rect id="b2inwater" x="424" y="258" width="150" height="112" fill="#4f9dc4"/>
+                  <rect id="b2inwater2" x="424" y="258" width="150" height="5" fill="#9ad6ee"/>
+                </g>
+                <path d="M436 366 L436 176 q0 -22 22 -26 q16 -4 16 -14 l0 -8 l30 0 l0 8 q0 10 16 14 q22 4 22 26 L550 366 Z"
+                      fill="url(#b2glass)" stroke="#7fa4ba" stroke-width="3.6"/>
+                <ellipse cx="493" cy="366" rx="57" ry="7" fill="#dceaf4" stroke="#7fa4ba" stroke-width="2.6"/>
+                <g id="b2cap" opacity="1">
+                  <rect x="466" y="358" width="54" height="20" rx="5" fill="#3f7fa8" stroke="#2c6288" stroke-width="2.4"/>
+                </g>
+                <circle id="b2ball" cx="493" cy="252" r="16" fill="url(#b2ballG)" stroke="#b83228" stroke-width="2.4"/>
+              </g>
+
+              <!-- 水槽外壁 -->
+              <path d="M210 114 l0 268 q0 22 22 22 l432 0 q22 0 22 -22 l0 -268"
+                    fill="none" stroke="#a9c3d1" stroke-width="5"/>
+              <ellipse cx="448" cy="114" rx="238" ry="11" fill="none" stroke="#b8ccd8" stroke-width="4.5"/>
+
+              <g id="b2bub" fill="#fff" opacity=".92"></g>
+
+              <!-- 外部水面虚线 -->
+              <g stroke="#5f9cc2" stroke-width="2.4" stroke-dasharray="7 5" fill="none" opacity=".9">
+                <line x1="150" y1="160" x2="716" y2="160"/>
+              </g>
+              <text x="120" y="152" font-size="18.5" font-weight="800" fill="#3d7fa3" text-anchor="end">水面</text>
+
+              <!-- 水位差标注 -->
+              <g id="b2mark" opacity="0">
+                <line x1="580" y1="160" x2="580" y2="262" stroke="#c9902f" stroke-width="2.6"/>
+                <path d="M573 170 l7 -10 l7 10 M573 252 l7 10 l7 -10" fill="none" stroke="#c9902f" stroke-width="2.6"/>
+                <text x="596" y="212" font-size="18" font-weight="800" fill="#8a6a2f">水位差</text>
+              </g>
+
+              <text x="740" y="200" font-size="20.5" font-weight="800" fill="#6f8577">看小球停在哪</text>
+              <text x="740" y="232" font-size="19" font-weight="700" fill="#95a89a">球低 = 瓶内水位低</text>
+              <text x="740" y="262" font-size="19" font-weight="700" fill="#95a89a">球高 = 瓶内水位高</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="b2s1">① 拧紧瓶盖压入</button>
+            <button class="btn g" id="b2s2">② 拧开瓶盖</button>
+            <button class="btn" id="b2s3" style="background:#c9902f;box-shadow:0 4px 12px rgba(201,144,47,.26)">③ 注入空气</button>
+            <button class="btn ghost" id="b2reset">重做</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>观察小球，记下位置</span></div>
+            <table class="rec">
+              <tr><th style="width:38%">做法</th><th>小球的位置</th></tr>
+              <tr><td class="c">① 拧紧瓶盖</td><td id="b2r1" class="blank">还没做</td></tr>
+              <tr><td class="c">② 拧开瓶盖</td><td id="b2r2" class="blank">还没做</td></tr>
+              <tr><td class="c">③ 注入空气</td><td id="b2r3" class="blank">还没做</td></tr>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="lbl"><span>我的发现</span></div>
+            <div id="b2find" style="font-size:22px;line-height:1.75;color:#94a89a">按顺序做三步，再写下来。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="3">
+    <div class="card">
+      <h2><span class="badge k">资 料</span>什么是“水位”</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b3water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bfe3f5"/><stop offset="100%" stop-color="#8bc7e5"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+
+              <!-- 水平参考线（贯穿全图） -->
+              <line id="b3level" x1="0" y1="230" x2="1020" y2="230" stroke="#c9902f" stroke-width="2.6" stroke-dasharray="10 8"/>
+              <text x="1000" y="220" font-size="18.5" font-weight="800" fill="#8a6a2f" text-anchor="end">水平线</text>
+
+              <!-- 杯（可拖动倾斜） -->
+              <g id="b3cup" style="transform-origin:520px 400px;transition:transform .12s linear">
+                <clipPath id="b3clip">
+                  <path d="M362 232 l0 146 q0 20 20 20 l276 0 q20 0 20 -20 l0 -146 z"/>
+                </clipPath>
+                <g clip-path="url(#b3clip)">
+                  <rect x="360" y="230" width="320" height="172" fill="url(#b3water)"/>
+                </g>
+                <path d="M360 198 l0 180 q0 20 20 20 l276 0 q20 0 20 -20 l0 -180"
+                      fill="none" stroke="#8fb0c2" stroke-width="6"/>
+                <ellipse cx="520" cy="198" rx="162" ry="13" fill="none" stroke="#a9c3d1" stroke-width="5"/>
+              </g>
+
+              <!-- 水位标注（水面到杯底） -->
+              <g stroke="#2c6288" stroke-width="2.8" fill="none">
+                <line x1="520" y1="230" x2="520" y2="392"/>
+                <path d="M513 240 l7 -11 l7 11 M513 382 l7 11 l7 -11"/>
+              </g>
+              <text x="548" y="300" font-size="22" font-weight="800" fill="#2c6288">水位</text>
+              <text x="548" y="330" font-size="19" font-weight="700" fill="#4a86ac">水面到杯底的高度</text>
+
+              <text x="60" y="86" font-size="21" font-weight="800" fill="#6f8577">拖动滑块，把杯子歪过来</text>
+              <text x="60" y="118" font-size="19.5" font-weight="700" fill="#95a89a">水静止时，水面总是平直的</text>
+              <text x="760" y="330" font-size="20" font-weight="800" fill="#8a6a2f">这条平直线</text>
+              <text x="760" y="358" font-size="20" font-weight="800" fill="#8a6a2f">叫水平线</text>
+              <g id="b3bub" fill="#fff" opacity=".9"></g>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <span class="chiptip">倾斜角度</span>
+            <input id="b3tilt" type="range" min="-22" max="22" value="0" step="1"
+                   style="flex:1;min-width:200px;max-width:420px;accent-color:#2e7d32">
+            <button class="btn ghost" id="b3zero">放平</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>资料</span></div>
+            <div style="font-size:22px;line-height:1.8;color:#3d5145">
+              这里的“水位”指的是容器中水面距离容器底部的高度。<br>
+              无论装水的容器怎样倾斜，我们看到的水面在水静止不动时总是平直的。<br>
+              我们把这条平直线叫作“<b style="color:#8a6a2f">水平线</b>”。
+            </div>
+          </div>
+          <div class="hint deep">所以看瓶内水位高不高，就是看瓶内水面离瓶口有多远。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="4">
+    <div class="card">
+      <h2><span class="badge g">记录单</span>空气占据空间实验</h2>
+      <div class="recdate">日期：______________</div>
+      <table class="rec">
+        <tr><th style="width:26%">做法</th><th>画一画：瓶内水面和小球的位置</th><th style="width:34%">我的发现</th></tr>
+        <tr>
+          <td class="c">拧紧瓶盖</td>
+          <td class="c" style="padding:8px">
+            <svg viewBox="0 0 120 110" width="100%" height="96">
+              <rect x="34" y="14" width="52" height="18" rx="6" fill="#eaf4fb" stroke="#8fb0c2" stroke-width="2.5"/>
+              <rect x="30" y="30" width="60" height="66" rx="10" fill="#f2f9fd" stroke="#8fb0c2" stroke-width="2.5"/>
+              <rect x="32" y="72" width="56" height="22" fill="#a9d5ec"/>
+              <circle cx="60" cy="64" r="7" fill="#e0574c"/>
+            </svg>
+          </td>
+          <td class="ans"><span class="ph">点这里看参考</span><span class="av">水进不去多少，瓶内水位低，小球位置低。</span></td>
+        </tr>
+        <tr>
+          <td class="c">拧开瓶盖</td>
+          <td class="c" style="padding:8px">
+            <svg viewBox="0 0 120 110" width="100%" height="96">
+              <rect x="30" y="30" width="60" height="66" rx="10" fill="#f2f9fd" stroke="#8fb0c2" stroke-width="2.5"/>
+              <rect x="32" y="40" width="56" height="54" fill="#a9d5ec"/>
+              <circle cx="60" cy="32" r="7" fill="#e0574c"/>
+            </svg>
+          </td>
+          <td class="ans"><span class="ph">点这里看参考</span><span class="av">空气跑出去了，水涌进瓶子，瓶内水位升高，小球升高。</span></td>
+        </tr>
+        <tr>
+          <td class="c">注入空气</td>
+          <td class="c" style="padding:8px">
+            <svg viewBox="0 0 120 110" width="100%" height="96">
+              <rect x="30" y="30" width="60" height="66" rx="10" fill="#f2f9fd" stroke="#8fb0c2" stroke-width="2.5"/>
+              <rect x="32" y="80" width="56" height="14" fill="#a9d5ec"/>
+              <circle cx="60" cy="72" r="7" fill="#e0574c"/>
+              <path d="M60 8 l0 16 M53 16 l7 8 l7 -8" stroke="#c9902f" stroke-width="2.6" fill="none"/>
+            </svg>
+          </td>
+          <td class="ans"><span class="ph">点这里看参考</span><span class="av">空气把水挤出去了，瓶内水位下降，小球降下来。</span></td>
+        </tr>
+      </table>
+      <div class="panel" style="margin-top:8px">
+        <div class="lbl"><span>我的发现</span></div>
+        <div style="font-size:22px;line-height:1.9;color:#94a89a">
+          ＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿<br>
+          ＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+        </div>
+      </div>
+      <div class="hint deep">先自己画、自己写，写完再点开对照。</div>
+    </div>
+  </section>
+
+  <section class="page" data-page="5">
+    <div class="card">
+      <h2><span class="badge k">研 讨</span>水位为什么会变</h2>
+      <div class="qbig">
+        <div class="qitem">
+          <div class="qhead"><span class="qno">1</span>
+            <span class="qtxt">瓶中水位的变化是怎样产生的？</span>
+            <span class="caret">▾</span></div>
+          <div class="ans"><div class="inner">
+            瓶内原本装满了空气。拧紧瓶盖压入水中，空气出不去，占着瓶里的空间，水就进不来，水位低；<br>
+            拧开瓶盖，空气被水挤出去，水涌进来填上空位，水位升高；再注入空气，空气又把水挤出去，水位又降下来。
+          </div></div>
+        </div>
+        <div class="qitem">
+          <div class="qhead"><span class="qno">2</span>
+            <span class="qtxt">空气能占据空间吗？还有其他方法可以证明空气的这一性质吗？</span>
+            <span class="caret">▾</span></div>
+          <div class="ans"><div class="inner">
+            能。空瓶子倒扣压入水中，水进不去，就是空气占着里面的空间。<br>
+            别的办法：给瘪的篮球打气它会鼓起来；把塑料袋张开口兜一兜，袋子鼓起来；往水里吹气，气泡占了水原来待的地方。
+          </div></div>
+        </div>
+      </div>
+      <div class="hint">先同桌互相说一遍，再点开对照。</div>
+    </div>
+  </section>
+
+  <section class="page" data-page="6">
+    <div class="card">
+      <h2><span class="badge">拓 展</span>小挑战</h2>
+      <div class="grid2">
+        <div>
+          <div class="stage fit">
+            <svg viewBox="0 0 1020 460" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="b6waterG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c3e5f6"/><stop offset="100%" stop-color="#8bc7e5"/>
+                </linearGradient>
+                <radialGradient id="b6clayG" cx="34%" cy="30%" r="66%">
+                  <stop offset="0%" stop-color="#8fc4d6"/><stop offset="100%" stop-color="#5e9bb0"/>
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="1020" height="460" rx="10" fill="#fcfefc"/>
+              <rect x="0" y="412" width="1020" height="48" fill="#eef5ef"/>
+
+              <!-- 半瓶水的瓶子（广口，橡皮泥封口，两根吸管） -->
+              <g id="b6bottle">
+                <clipPath id="b6clip">
+                  <path d="M382 246 l0 152 q0 22 22 22 l172 0 q22 0 22 -22 l0 -152 z"/>
+                </clipPath>
+                <g clip-path="url(#b6clip)">
+                  <rect id="b6water" x="380" y="286" width="200" height="140" fill="url(#b6waterG)"/>
+                </g>
+                <path d="M380 196 l0 202 q0 22 22 22 l172 0 q22 0 22 -22 l0 -202"
+                      fill="none" stroke="#8fb0c2" stroke-width="5"/>
+                <ellipse cx="488" cy="196" rx="108" ry="11" fill="none" stroke="#a9c3d1" stroke-width="4"/>
+                <!-- 橡皮泥封口（与瓶口同宽） -->
+                <g id="b6clay">
+                  <path d="M378 196 q110 -26 220 0 q6 20 -6 26 q-104 22 -208 0 q-12 -6 -6 -26 z"
+                        fill="url(#b6clayG)" stroke="#4e889c" stroke-width="2.8"/>
+                </g>
+                <!-- 两根吸管穿过橡皮泥 -->
+                <g>
+                  <rect x="440" y="52" width="20" height="150" rx="5" fill="#f0a8b8" stroke="#d97e93" stroke-width="2.4"/>
+                  <rect x="500" y="52" width="20" height="150" rx="5" fill="#a8cbe8" stroke="#7ba7c9" stroke-width="2.4"/>
+                </g>
+                <text x="488" y="404" font-size="19" font-weight="800" fill="#6f8577" text-anchor="middle">半瓶水</text>
+              </g>
+
+              <g id="b6air" opacity="0">
+                <path d="M510 20 l0 26 M502 32 l8 12 l8 -12" stroke="#c9902f" stroke-width="3.2" fill="none"/>
+                <text x="532" y="34" font-size="19" font-weight="800" fill="#8a6a2f">往这根吹</text>
+              </g>
+
+              <text x="30" y="60" font-size="20" font-weight="800" fill="#6f8577">两根吸管插进瓶里</text>
+              <text x="30" y="92" font-size="19" font-weight="700" fill="#9aab9d">橡皮泥把瓶口封严</text>
+              <text x="620" y="180" font-size="21" font-weight="800" fill="#6f8577">有半瓶水、一块橡皮泥</text>
+              <text x="620" y="212" font-size="21" font-weight="800" fill="#6f8577">和两根吸管</text>
+              <text x="620" y="252" font-size="20" font-weight="700" fill="#8a6a2f">不倾斜瓶子</text>
+              <text x="620" y="282" font-size="20" font-weight="700" fill="#8a6a2f">能把水挤出来吗？</text>
+            </svg>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn" id="b6blow">往一根吸管里吹气</button>
+            <button class="btn ghost" id="b6reset">恢复</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>小挑战</span></div>
+            <div style="font-size:22.5px;line-height:1.8;color:#3d5145">
+              有半瓶水、一块橡皮泥和两根吸管。在不倾斜瓶子的情况下，我们能利用空气将水从瓶中挤出来吗？
+            </div>
+          </div>
+          <div class="panel">
+            <div class="lbl"><span>我的办法</span></div>
+            <div style="font-size:22px;line-height:1.9;color:#94a89a">
+              第一步：＿＿＿＿＿＿＿＿＿＿<br>
+              第二步：＿＿＿＿＿＿＿＿＿＿<br>
+              我猜水会：＿＿＿＿＿＿＿＿＿
+            </div>
+          </div>
+          <div class="hint">吹气时别对着人，也别把水吸进嘴里。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+
+<script>
+
+(function(){
+  var nav = document.getElementById('nav');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('section.page'));
+  function $(id){ return document.getElementById(id); }
+  function fitAll(retry){
+    var wrap = document.querySelector('.wrap');
+    if(!wrap) return;
+    wrap.style.width = '';
+    wrap.style.transform = 'none';
+    wrap.style.transformOrigin = 'top left';
+    var ih = window.innerHeight - 8;
+    /* .wrap 有 min-height:100vh，短页面也会被顶成满屏高度、误判"超高"再缩掉 5%，
+       字跟着一起变小。量高度时先摘掉它。 */
+    wrap.style.minHeight = '0';
+    if(wrap.scrollHeight > ih + 1){
+      /* 等比缩放到刚好填满视口高度；同时按 1/s 反向补偿布局宽度。
+         反补偿封顶 108%：aspect-ratio 舞台的高度会跟着宽度一起涨，
+         不封顶就成了"越缩越放不下"，一路缩到 0.45。 */
+      var probe = function(s){
+        wrap.style.width = Math.min(100 / s, 108) + '%';
+        return wrap.scrollHeight;
+      };
+      var lo = 0.45, hi = 1;
+      for(var k = 0; k < 12; k++){
+        var mid = (lo + hi) / 2;
+        if(probe(mid) * mid > ih) hi = mid; else lo = mid;
+      }
+      var s = Math.min(1, lo);
+      wrap.style.width = Math.min(100 / s, 108) + '%';
+      wrap.style.transform = 'scale(' + s + ')';
+      document.body.style.overflow = 'hidden';
+    } else {
+      wrap.style.width = '';
+      wrap.style.transform = 'none';
+      document.body.style.overflow = '';
+    }
+    wrap.style.minHeight = '';
+    if(!retry){
+      clearTimeout(window.__fitT);
+      window.__fitT = setTimeout(function(){ fitAll(true); }, 200);
+    }
+  }
+  window.fitAll = fitAll;
+  function go(i){
+    pages.forEach(function(p, k){ p.classList.toggle('show', k === i); });
+    Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b, k){
+      b.classList.toggle('active', k === i);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+    requestAnimationFrame(fitAll);
+    document.dispatchEvent(new CustomEvent('pagechange', {detail:i}));
+  }
+  window.go = go;
+  window.addEventListener('resize', fitAll);
+  window.addEventListener('load', fitAll);
+  Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b){
+    b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-go'), 10)); });
+  });
+  /* 研讨问题折叠 */
+  Array.prototype.slice.call(document.querySelectorAll('.qitem .qhead')).forEach(function(h){
+    h.addEventListener('click', function(){ h.parentNode.classList.toggle('open'); });
+  });
+  /* 记录单点格子出参考 */
+  Array.prototype.slice.call(document.querySelectorAll('td.ans')).forEach(function(td){
+    td.addEventListener('click', function(){ td.classList.toggle('on'); });
+  });
+})();
+
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function bubble(box, x, y, n, big, upTo){
+    for(var i = 0; i < n; i++){
+      (function(i){
+        setTimeout(function(){
+          var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          var r = (big ? 4.6 : 3.2) + Math.random() * 3;
+          c.setAttribute('cx', (x + Math.random() * 52 - 26).toFixed(1));
+          c.setAttribute('cy', y);
+          c.setAttribute('r', r.toFixed(1));
+          c.setAttribute('opacity', '.92');
+          box.appendChild(c);
+          var t = 0;
+          var iv = setInterval(function(){
+            t += 1;
+            c.setAttribute('cy', (y - t * 4.4).toFixed(1));
+            c.setAttribute('opacity', Math.max(0, .92 - t / 24).toFixed(2));
+            if(t > upTo){ clearInterval(iv); c.remove(); }
+          }, 40);
+        }, i * 85);
+      })(i);
+    }
+  }
+
+  /* ---------- 0 聚焦：倾斜压入 ---------- */
+  var b0done = false;
+  $('b0play').addEventListener('click', function(){
+    if(b0done) return;
+    b0done = true;
+    bubble($('b0bub'), 600, 300, 12, true, 26);
+  });
+  $('b0reset').addEventListener('click', function(){
+    b0done = false;
+    $('b0bub').innerHTML = '';
+  });
+
+  /* ---------- 1 剪瓶 ---------- */
+  $('b1cut').addEventListener('click', function(){
+    $('b1whole').style.opacity = '.25';
+    $('b1whole').style.transition = 'opacity .3s';
+    $('b1ball').setAttribute('cy', '316');
+  });
+  $('b1back').addEventListener('click', function(){
+    $('b1whole').style.opacity = '1';
+  });
+
+  /* ---------- 2 三步实验：水位与小球联动 ----------
+     外部水面 y=160；瓶内水位随之变化：拧紧 238（低）、拧开 176（近齐平）、注入 300（更低）
+     小球浮在瓶内水面上，球心 = 水位 - 16 */
+  var LV = {s1: 258, s2: 170, s3: 330};
+  var HOVER = -226;  /* 未压入时瓶子悬在水面上方 */
+  $('b2body').setAttribute('transform', 'translate(0,' + HOVER + ')');
+  function setLevel(y){
+    $('b2inwater').setAttribute('y', y);
+    $('b2inwater').setAttribute('height', (366 - y) + 0.1);
+    $('b2inwater2').setAttribute('y', y);
+    $('b2ball').setAttribute('cy', y - 6);
+  }
+  function step(k){
+    var y = LV[k];
+    $('b2body').setAttribute('transform', 'translate(0,0)');
+    setLevel(y);
+    if(k === 's2'){
+      $('b2cap').style.opacity = '0';
+      bubble($('b2bub'), 493, 350, 10, true, 22);
+      $('b2r2').textContent = '升高了';
+      $('b2r2').className = '';
+      $('b2find').textContent = '拧开瓶盖，空气跑出去，水涌进来，小球升高了。';
+      $('b2find').style.color = '#3d5145';
+    } else if(k === 's1'){
+      $('b2cap').style.opacity = '1';
+      $('b2r1').textContent = '位置低';
+      $('b2r1').className = '';
+      $('b2find').textContent = '拧紧瓶盖，水进不去，小球停在低处。';
+      $('b2find').style.color = '#3d5145';
+      $('b2mark').style.opacity = '1';
+    } else {
+      $('b2cap').style.opacity = '0';
+      bubble($('b2bub'), 493, 350, 8, true, 20);
+      $('b2r3').textContent = '又降下来';
+      $('b2r3').className = '';
+      $('b2find').textContent = '注入空气，空气把水挤出去，小球又降下来。';
+      $('b2find').style.color = '#3d5145';
+    }
+  }
+  $('b2s1').addEventListener('click', function(){ step('s1'); });
+  $('b2s2').addEventListener('click', function(){ step('s2'); });
+  $('b2s3').addEventListener('click', function(){ step('s3'); });
+  $('b2reset').addEventListener('click', function(){
+    $('b2inwater').setAttribute('y', '258');
+    $('b2inwater').setAttribute('height', '108');
+    $('b2inwater2').setAttribute('y', '258');
+    $('b2ball').setAttribute('cy', '252');
+    $('b2body').setAttribute('transform', 'translate(0,' + HOVER + ')');
+    $('b2cap').style.opacity = '1';
+    $('b2mark').style.opacity = '0';
+    $('b2bub').innerHTML = '';
+    ['b2r1', 'b2r2', 'b2r3'].forEach(function(id){
+      $(id).textContent = '还没做'; $(id).className = 'blank';
+    });
+    $('b2find').textContent = '按顺序做三步，再写下来。';
+    $('b2find').style.color = '#94a89a';
+  });
+
+  /* ---------- 3 资料：拖动滑块让杯子倾斜 ---------- */
+  var tilt = $('b3tilt');
+  function applyTilt(){
+    var a = parseFloat(tilt.value || '0');
+    $('b3cup').style.transform = 'rotate(' + a + 'deg)';
+    /* 杯子一歪，角落就会露出气泡（水面仍是水平的） */
+    var box = $('b3bub');
+    box.innerHTML = '';
+    if(Math.abs(a) > 6){
+      var n = Math.round(Math.abs(a) / 5);
+      for(var i = 0; i < n; i++){
+        var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        var left = a > 0;
+        c.setAttribute('cx', (left ? 300 + i * 30 : 460 - i * 30).toFixed(0));
+        c.setAttribute('cy', (240 + Math.random() * 10).toFixed(0));
+        c.setAttribute('r', (3 + Math.random() * 2).toFixed(1));
+        c.setAttribute('opacity', '.85');
+        box.appendChild(c);
+      }
+    }
+  }
+  tilt.addEventListener('input', applyTilt);
+  $('b3zero').addEventListener('click', function(){ tilt.value = 0; applyTilt(); });
+
+  /* ---------- 6 拓展：吹气挤水 ---------- */
+  var blown = false;
+  $('b6blow').addEventListener('click', function(){
+    if(blown) return;
+    blown = true;
+    $('b6air').style.transition = 'opacity .3s';
+    $('b6air').style.opacity = '1';
+    $('b6water').style.transition = 'y .6s ease, height .6s ease';
+    /* 水位降下去，水从另一根吸管被挤出来 */
+    $('b6water').setAttribute('y', '400');
+    $('b6water').setAttribute('height', '26');
+    var box = $('b6bottle');
+    setTimeout(function(){
+      for(var i = 0; i < 10; i++){
+        (function(i){
+          setTimeout(function(){
+            var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', 510);
+            c.setAttribute('cy', 46);
+            c.setAttribute('r', '4');
+            c.setAttribute('fill', '#8bc7e5');
+            box.appendChild(c);
+            var t = 0;
+            var iv = setInterval(function(){
+              t += 1;
+              c.setAttribute('cy', (46 - t * 5).toFixed(1));
+              c.setAttribute('opacity', Math.max(0, 1 - t / 12).toFixed(2));
+              if(t > 12){ clearInterval(iv); c.remove(); }
+            }, 40);
+          }, i * 120);
+        })(i);
+      }
+    }, 600);
+  });
+  $('b6reset').addEventListener('click', function(){
+    blown = false;
+    $('b6air').style.opacity = '0';
+    $('b6water').setAttribute('y', '286');
+    $('b6water').setAttribute('height', '140');
+  });
+})();
+
+</script>
+<script>/* 首屏兜底：早期版本漏了初始 go(0)，打开是空白页 */
+(function(){var ps=document.querySelectorAll('section.page');if(!ps.length)return;
+for(var i=0;i<ps.length;i++){if(ps[i].classList.contains('show'))return;}
+if(window.go){window.go(0);}else{ps[0].classList.add('show');}})();
+</script>
+</body>
+</html>

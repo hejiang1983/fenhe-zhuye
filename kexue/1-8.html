@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自制打气筒 · 四年级科学互动课件</title>
+<style>
+  :root{
+    --green:#2e7d32;
+    --green-2:#4caf50;
+    --green-soft:#e8f5e9;
+    --orange:#ef6c33;
+    --orange-soft:#fff1e8;
+    --blue:#2f7fd1;
+    --blue-soft:#e8f2fd;
+    --red:#d64533;
+    --red-soft:#fdeceb;
+    --ink:#20302a;
+    --ink-2:#5b6b64;
+    --line:#dfe8e2;
+    --card:#ffffff;
+    --bg:#f4f9f5;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(30,80,50,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 12% -10%, #fdeee2 0%, rgba(253,238,226,0) 62%),
+      radial-gradient(900px 480px at 92% 4%, #e6f0fb 0%, rgba(230,240,251,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{max-width:1340px;margin:0 auto;padding:20px 20px 58px;}
+  @media(min-width:1500px){.wrap{max-width:1580px;}}
+  @media(min-width:1920px){.wrap{max-width:1800px;}}
+
+  header.top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#e2672c,#f0932f 55%,#f4c245);
+    color:#fff;border-radius:22px;padding:18px 24px;
+    box-shadow:0 10px 26px rgba(226,103,44,.24);
+  }
+  .unit-no{
+    width:56px;height:56px;flex:none;border-radius:16px;
+    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;line-height:1;
+  }
+  .top h1{margin:0;font-size:26px;letter-spacing:1px;}
+  .top p{margin:4px 0 0;font-size:16px;opacity:.92;letter-spacing:.3px;}
+  .top .spacer{flex:1;}
+
+  nav.steps{
+    display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;
+    box-shadow:var(--shadow);
+  }
+  nav.steps button{
+    flex:1 1 128px;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:16.5px;font-weight:700;
+    padding:13px 8px;border-radius:12px;cursor:pointer;
+    transition:.18s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  nav.steps button .dot{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:#eef3ef;color:#8a9a92;font-size:15px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  nav.steps button:hover{background:#f2f8f3;color:var(--green);}
+  nav.steps button.active{background:var(--orange);color:#fff;box-shadow:0 6px 14px rgba(239,108,51,.28);}
+  nav.steps button.active .dot{background:rgba(255,255,255,.28);color:#fff;}
+  nav.steps button.done .dot{background:var(--green-2);color:#fff;}
+
+  section.page{display:none;}
+  section.page.show{display:block;animation:fade .34s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .card h2{
+    margin:0 0 14px;font-size:22px;display:flex;align-items:center;gap:10px;
+    color:var(--green);
+  }
+  .card h2 .badge{
+    font-size:15px;font-weight:800;color:#fff;background:var(--green);
+    border-radius:8px;padding:4px 11px;letter-spacing:.5px;flex:none;
+  }
+  .card h2 .badge.o{background:var(--orange);}
+  .card h2 .badge.b{background:var(--blue);}
+
+
+  /* 教材云朵（虚线气泡） */
+  .cloud{border:1.5px dashed #f0b596;background:#fffaf6;}
+  .cloud .qhead{background:transparent;}
+  .cloud .qhead:hover{background:#fff3ea;}
+  .cloudtip{
+    position:relative;margin:0 0 11px;padding:14px 16px 14px 54px;
+    border:1.5px dashed #cfdcd5;border-radius:14px;background:#f8fbf8;
+    font-size:18.5px;font-weight:700;color:#3c5a49;line-height:1.55;
+  }
+  .cloudtip .tno{
+    position:absolute;left:15px;top:14px;width:26px;height:26px;border-radius:50%;
+    background:#9db3a5;color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:800;
+  }
+  /* 挤压 / 松开 两态标注（对应教材左栏两张照片） */
+  .staterow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:2px 4px 4px;}
+  .statetag{
+    font-size:15.5px;font-weight:700;padding:6px 14px;border-radius:999px;
+    background:#f2f6f3;color:#94a79b;border:1.5px dashed #d3ded7;transition:.18s;
+  }
+  .statetag.on{background:var(--orange-soft);color:#a8481a;border:1.5px solid var(--orange);}
+  .stage .hint{margin:8px 2px 4px;}
+
+  .qitem.o .qno{background:var(--orange);}
+  .qitem.o .ans{background:#fffaf6;}
+  .qitem.o .ans .inner{color:#5c3a26;}
+  .qitem.o .ans .inner b{color:#c14a10;}
+
+  .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start;}
+  .grid2.eq{grid-template-columns:1fr 1fr;}
+  @media(max-width:920px){.grid2{grid-template-columns:1fr;}}
+
+  .panel{background:#f8fbf8;border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .panel + .panel{margin-top:12px;}
+  .panel .lbl{font-size:15.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;
+    background:linear-gradient(90deg,#cfe6d2,#eef3ef);outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:4px solid var(--green);cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+  input[type=range]:disabled{opacity:.45;cursor:not-allowed;}
+
+  button.btn{
+    font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:12px;
+    padding:13px 20px;cursor:pointer;transition:.16s;color:#fff;background:var(--green);
+    box-shadow:0 4px 12px rgba(46,125,50,.24);
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(46,125,50,.3);}
+  button.btn:active{transform:translateY(0);}
+  button.btn:disabled{background:#c9d5cd;box-shadow:none;cursor:not-allowed;transform:none;}
+  button.btn.o{background:var(--orange);box-shadow:0 4px 12px rgba(239,108,51,.26);}
+  button.btn.squeeze{background:linear-gradient(180deg,#f2934a,#dd6a22);box-shadow:0 5px 14px rgba(221,106,34,.32);}
+  button.btn.squeeze.holding{background:linear-gradient(180deg,#c9541a,#a63f0e);transform:scale(.97);}
+  button.btn.b{background:var(--blue);box-shadow:0 4px 12px rgba(47,127,209,.26);}
+  button.btn.ghost{background:#fff;color:var(--green);border:1.5px solid #bcd8bf;box-shadow:none;}
+  button.btn.ghost:hover{background:#f4fbf5;}
+  button.btn.o:disabled,button.btn.b:disabled,button.btn.squeeze:disabled{background:#c9d5cd;background-image:none;color:#fff;box-shadow:none;cursor:not-allowed;transform:none;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;}
+
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .readout.three{grid-template-columns:1fr 1fr 1fr;}
+  .readout.four{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:920px){.readout.four{grid-template-columns:1fr 1fr;}}
+  .readout .it{
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:center;
+  }
+  .readout .it .k{font-size:15px;color:var(--ink-2);}
+  .readout .it .v{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;}
+  .readout .it .v.o{color:var(--orange);}
+  .readout .it .v.b{color:var(--blue);}
+  .readout .it .v.r{color:var(--red);}
+  .readout .it .v.gray{color:#9aada0;}
+
+  .hint{
+    border-radius:12px;padding:12px 15px;font-size:16px;margin-top:12px;
+    background:var(--blue-soft);border-left:4px solid var(--blue);color:#1d5488;
+  }
+  .hint.ok{background:var(--green-soft);border-left-color:var(--green);color:#256b2a;}
+  .hint.warn{background:var(--orange-soft);border-left-color:var(--orange);color:#a8481a;}
+  .hint.bad{background:var(--red-soft);border-left-color:var(--red);color:#a33122;}
+
+  .stage{
+    background:linear-gradient(180deg,#fbfdfb,#f2f8f3);
+    border:1px solid var(--line);border-radius:14px;padding:6px;
+  }
+  .stage svg{display:block;width:100%;height:auto;}
+
+  .rec{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px;}
+  .rec th,.rec td{border:1px solid #cddfd0;padding:9px 10px;text-align:center;}
+  .rec th{background:#fff1e8;color:#a8481a;font-weight:700;font-size:15.5px;}
+  .rec tr.filled td{background:#fffaf6;}
+  .rec td.opt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;}
+
+  .qitem{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;background:#fff;}
+  .qitem .qhead{
+    display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer;
+    background:#f8fbf8;transition:.16s;
+  }
+  .qitem .qhead:hover{background:#f1f8f2;}
+  .qitem .qno{
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-top:2px;
+  }
+  .qitem .qtxt{flex:1;font-size:18.5px;font-weight:700;}
+  .qitem .caret{color:#9db3a5;font-size:15px;margin-top:4px;transition:.24s;}
+  .qitem.open .caret{transform:rotate(180deg);}
+  .qitem .ans{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    background:#f6fbf7;border-top:0 solid var(--line);
+  }
+  .qitem.open .ans{max-height:900px;border-top:1px solid var(--line);}
+  .qitem .ans .inner{padding:14px 18px 18px 54px;font-size:17px;line-height:1.75;color:#2c4c36;}
+  .qitem .ans .inner b{color:var(--green);}
+
+  .kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:17px;}
+  .kv:last-child{border-bottom:0;}
+  .kv b{color:var(--green);font-variant-numeric:tabular-nums;}
+
+  .pill{
+    display:inline-block;font-size:15px;font-weight:700;padding:5px 13px;border-radius:999px;
+    background:var(--green-soft);color:#2b7030;margin:0 6px 6px 0;
+  }
+  .pill.b{background:var(--blue-soft);color:#1d5488;}
+  .pill.o{background:var(--orange-soft);color:#a8481a;}
+
+  footer.foot{text-align:center;color:#93a79a;font-size:15px;margin-top:26px;}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{
+    font-family:inherit;font-size:16.5px;font-weight:700;border:1.5px solid #cddfd0;background:#fff;
+    color:var(--ink-2);border-radius:999px;padding:9px 16px;cursor:pointer;transition:.16s;
+  }
+  .chip:hover{border-color:var(--green-2);color:var(--green);}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 10px rgba(46,125,50,.24);}
+  .chip.small{font-size:15px;padding:6px 12px;}
+  .chip.good{background:var(--green);border-color:var(--green);color:#fff;}
+  .chip.bad{border-color:var(--red);background:var(--red-soft);color:var(--red);}
+  .chip.shake{animation:shake .34s;}
+
+  .slot{
+    flex:1 1 0;min-width:112px;min-height:88px;border:2px dashed #cfded3;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    font-size:16px;color:#a9bbb0;text-align:center;padding:9px 7px;transition:.2s;background:#fbfdfb;
+  }
+  .slot.on{border-style:solid;border-color:var(--green-2);background:var(--green-soft);color:#256b2a;font-weight:700;}
+  .stepcard{
+    font-family:inherit;font-size:17px;font-weight:600;border:1.5px solid #cddfd0;background:#fff;
+    color:var(--ink);border-radius:12px;padding:12px 17px;cursor:pointer;transition:.16s;
+  }
+  .stepcard:hover{border-color:var(--green-2);color:var(--green);transform:translateY(-1px);}
+  .stepcard.shake{animation:shake .34s;border-color:var(--red);color:var(--red);}
+  .stepcard.used{display:none;}
+  .stages{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:11px;}
+  .stages .snote{font-size:15px;color:#9aada0;margin-right:1px;}
+  .stages button{
+    font-family:inherit;font-size:15px;font-weight:700;border:1.5px dashed #d5e0d8;background:#fff;
+    color:#9aada0;border-radius:999px;padding:7px 13px;cursor:pointer;transition:.18s;
+  }
+  .stages button:hover{border-color:var(--orange);color:var(--orange);}
+  .stages button.on{border-style:solid;border-color:#f2c3a5;background:var(--orange-soft);color:#a8481a;}
+  .stages button.cur{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 3px 9px rgba(239,108,51,.28);}
+  .kv.link{cursor:pointer;transition:.2s;}
+  .kv.on{background:var(--orange-soft);border-radius:9px;padding-left:9px;padding-right:9px;border-bottom-color:transparent;}
+  .kv.on b{color:#a8481a;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}
+  }
+  .gauge{height:13px;border-radius:8px;background:#eef3ef;overflow:hidden;margin-top:8px;}
+  .gauge i{display:block;height:100%;width:0;background:var(--green-2);transition:.45s;}
+  .gauge i.warn{background:var(--orange);}
+  .gauge i.bad{background:var(--red);}
+  .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:920px){.pickrow{grid-template-columns:1fr;}}
+  .pickcard{border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;background:#fff;cursor:pointer;transition:.2s;}
+  .pickcard:hover{border-color:var(--orange);}
+  .pickcard.on{border-color:var(--orange);background:var(--orange-soft);box-shadow:0 5px 14px rgba(239,108,51,.16);}
+  .pickcard .pt{font-size:17.5px;font-weight:800;margin-bottom:4px;}
+  .pickcard .pl{font-size:15.5px;color:var(--ink-2);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="unit-no">8</div>
+    <div>
+      <h1>自制打气筒</h1>
+      <p>四年级科学 · 互动探究课件</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill" style="background:rgba(255,255,255,.24);color:#fff;margin:0;">塑料瓶 · 气球 · 气球皮 · 胶带</div>
+  </header>
+
+  <nav class="steps" id="nav">
+    <button data-go="0"><span class="dot">1</span>明确任务</button>
+    <button data-go="1"><span class="dot">2</span>探索① 设计制作</button>
+    <button data-go="2"><span class="dot">3</span>探索② 空气流动</button>
+    <button data-go="3"><span class="dot">4</span>展示交流</button>
+    <button data-go="4"><span class="dot">5</span>评估改进</button>
+  </nav>
+
+  <!-- ==================== 1 明确任务 ==================== -->
+  <section class="page show" data-page="0">
+    <div class="card">
+      <h2><span class="badge o">明确任务</span>用身边的材料制作一个简易的打气筒，能方便快捷地给气球充气</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="taskSvg">
+            <defs>
+              <linearGradient id="tBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdf9f4"/><stop offset="100%" stop-color="#f3ede3"/>
+              </linearGradient>
+              <linearGradient id="tBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#dceef8" stop-opacity=".95"/>
+                <stop offset="24%" stop-color="#ffffff" stop-opacity=".86"/>
+                <stop offset="70%" stop-color="#e9f5fc" stop-opacity=".86"/>
+                <stop offset="100%" stop-color="#cde2ef" stop-opacity=".95"/>
+              </linearGradient>
+              <linearGradient id="tRing" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c8dce8"/><stop offset="100%" stop-color="#8fafc4"/>
+              </linearGradient>
+              <radialGradient id="tBal" cx="34%" cy="26%" r="76%">
+                <stop offset="0%" stop-color="#dcbcf2"/><stop offset="52%" stop-color="#b57de0"/><stop offset="100%" stop-color="#8a49a4"/>
+              </radialGradient>
+              <radialGradient id="tSkin" cx="32%" cy="24%" r="78%">
+                <stop offset="0%" stop-color="#fcdcc2"/><stop offset="100%" stop-color="#e9b58d"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="640" height="400" fill="url(#tBg)"/>
+
+            <g transform="translate(0,-18)">
+            <!-- 塑料瓶（倒置，瓶口朝下）：挤压时整体变窄 -->
+            <g id="bottleG" style="transform-box:view-box;transform-origin:330px 130px;transition:transform .22s ease;">
+              <rect x="264" y="30" width="132" height="164" rx="18" fill="url(#tBody)" stroke="#a4c7dd" stroke-width="2.6"/>
+              <path d="M280 44 Q330 68 380 44" stroke="#c3dced" stroke-width="3" fill="none"/>
+              <path d="M264 166 C266 206 300 212 306 238 L354 238 C360 212 394 206 396 166 Z" fill="url(#tBody)" stroke="#a4c7dd" stroke-width="2.6"/>
+              <rect x="286" y="48" width="15" height="100" rx="7.5" fill="#ffffff" opacity=".72"/>
+              <rect x="300" y="232" width="60" height="20" rx="6" fill="url(#tRing)"/>
+              <path d="M313 236 L313 248 M327 236 L327 248 M341 236 L341 248 M355 236 L355 248" stroke="#7d9fb5" stroke-width="2" opacity=".75"/>
+              <rect x="312" y="248" width="36" height="36" rx="7" fill="#7d3f9e"/>
+            </g>
+
+            <!-- 气球：松开手小而瘪，挤压时鼓大 -->
+            <g id="balG" style="transform-box:view-box;transform-origin:330px 266px;transition:transform .28s ease;">
+              <ellipse cx="330" cy="330" rx="62" ry="68" fill="url(#tBal)"/>
+              <ellipse cx="306" cy="301" rx="16" ry="22" fill="#ffffff" opacity=".3" transform="rotate(-26,306,301)"/>
+            </g>
+
+            <!-- 左手 -->
+            <g id="handL" style="transition:transform .22s ease;">
+              <path d="M40 136 L136 110 L158 176 L52 200 Z" fill="url(#tSkin)" stroke="#d9a882" stroke-width="2"/>
+              <ellipse cx="174" cy="156" rx="44" ry="50" fill="url(#tSkin)" stroke="#d9a882" stroke-width="2"/>
+              <g fill="url(#tSkin)" stroke="#d9a882" stroke-width="2">
+                <rect x="202" y="106" width="74" height="17" rx="8.5"/>
+                <rect x="206" y="130" width="74" height="17" rx="8.5"/>
+                <rect x="206" y="154" width="74" height="17" rx="8.5"/>
+                <rect x="202" y="178" width="74" height="17" rx="8.5"/>
+              </g>
+            </g>
+
+            <!-- 右手 -->
+            <g id="handR" style="transition:transform .22s ease;">
+              <path d="M620 136 L524 110 L502 176 L608 200 Z" fill="url(#tSkin)" stroke="#d9a882" stroke-width="2"/>
+              <ellipse cx="486" cy="156" rx="44" ry="50" fill="url(#tSkin)" stroke="#d9a882" stroke-width="2"/>
+              <g fill="url(#tSkin)" stroke="#d9a882" stroke-width="2">
+                <rect x="384" y="106" width="74" height="17" rx="8.5"/>
+                <rect x="380" y="130" width="74" height="17" rx="8.5"/>
+                <rect x="380" y="154" width="74" height="17" rx="8.5"/>
+                <rect x="384" y="178" width="74" height="17" rx="8.5"/>
+              </g>
+            </g>
+            </g>
+          </svg>
+
+          <div class="staterow">
+            <button class="btn squeeze" id="sqBtn">🤏 按住挤压瓶子</button>
+            <span class="statetag" id="tagSq">挤压时</span>
+            <span class="statetag on" id="tagRl">松开手</span>
+          </div>
+          <div class="hint" id="squeezeTip">按住按钮挤一挤瓶子，看看气球会怎样。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>教材上的三朵云</span></div>
+
+            <div class="qitem o cloud" id="q1">
+              <div class="qhead">
+                <span class="qno">1</span>
+                <span class="qtxt">要用什么材料呢？</span>
+                <span class="caret">▾</span>
+              </div>
+              <div class="ans"><div class="inner">塑料瓶和气球。也许还要剪刀、胶带。</div></div>
+            </div>
+
+            <div class="cloudtip"><span class="tno">2</span>用气球和塑料瓶试一试。</div>
+
+            <div class="qitem o cloud" id="q3">
+              <div class="qhead">
+                <span class="qno">3</span>
+                <span class="qtxt">要把气球充满气，还要解决什么问题？</span>
+                <span class="caret">▾</span>
+              </div>
+              <div class="ans"><div class="inner">一松手，空气就<b>倒流</b>回瓶里，气球又瘪了。</div></div>
+            </div>
+
+            <div class="hint" id="taskTip">先想一想，再点开云朵看答案。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 2 探索① 设计制作 ==================== -->
+  <section class="page" data-page="1">
+    <div class="card">
+      <h2><span class="badge o">探索①</span>按流程做出打气筒</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="buildSvg">
+            <defs>
+              <linearGradient id="bBoard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdf7f0"/><stop offset="100%" stop-color="#f3efe7"/>
+              </linearGradient>
+              <linearGradient id="bBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e5f3fc" stop-opacity=".96"/>
+                <stop offset="46%" stop-color="#ffffff" stop-opacity=".74"/>
+                <stop offset="100%" stop-color="#d2e7f4" stop-opacity=".96"/>
+              </linearGradient>
+              <linearGradient id="bCap" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#a3c7de"/><stop offset="100%" stop-color="#5c8cae"/>
+              </linearGradient>
+              <radialGradient id="bBalloon" cx="34%" cy="28%" r="74%">
+                <stop offset="0%" stop-color="#ff9aa6"/><stop offset="100%" stop-color="#d14258"/>
+              </radialGradient>
+              <linearGradient id="bSkin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cf8fe0"/><stop offset="100%" stop-color="#9a54b5"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="640" height="400" fill="url(#bBoard)"/>
+            <line x1="40" y1="302" x2="600" y2="302" stroke="#e4dccd" stroke-width="2"/>
+
+            <g id="bG1" opacity="0">
+              <rect x="140" y="178" width="250" height="96" rx="30" fill="url(#bBody)" stroke="#9dc4dc" stroke-width="2.6"/>
+              <rect x="386" y="198" width="34" height="56" rx="8" fill="url(#bBody)" stroke="#9dc4dc" stroke-width="2.6"/>
+              <rect x="414" y="186" width="38" height="80" rx="10" fill="url(#bCap)" stroke="#4d7d9c" stroke-width="2.4"/>
+              <rect x="148" y="192" width="62" height="9" rx="4.5" fill="#ffffff" opacity=".62"/>
+              <circle cx="448" cy="226" r="6" fill="#26414f"/>
+              <circle cx="448" cy="226" r="2.4" fill="#0f2733"/>
+            </g>
+
+            <g id="bG2" opacity="0">
+              <ellipse cx="252" cy="74" rx="40" ry="46" fill="url(#bSkin)" opacity=".92"/>
+              <ellipse cx="238" cy="56" rx="10" ry="15" fill="#ffffff" opacity=".3" transform="rotate(-22,238,56)"/>
+              <path d="M243 118 L261 118 L252 132 Z" fill="#8a49a4"/>
+              <g stroke="#7f8f99" stroke-width="3" fill="none">
+                <circle cx="322" cy="58" r="11"/><circle cx="322" cy="84" r="11"/>
+                <path d="M311 54 L282 40"/><path d="M311 88 L282 102"/>
+              </g>
+              <rect x="352" y="52" width="20" height="72" rx="5" fill="url(#bSkin)" stroke="#8a49a4" stroke-width="2.2"/>
+              <text x="418" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#8a49a4">剪一条长气球皮</text>
+            </g>
+
+            <g id="bG3" opacity="0">
+              <rect x="438" y="192" width="22" height="68" rx="5" fill="url(#bSkin)" stroke="#8a49a4" stroke-width="2.2"/>
+              <rect x="431" y="197" width="36" height="15" rx="4" fill="#f7e2ad" stroke="#dcb96a" stroke-width="1.6"/>
+              <rect x="431" y="240" width="36" height="15" rx="4" fill="#f7e2ad" stroke="#dcb96a" stroke-width="1.6"/>
+              <text x="520" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#a8862f">用胶带贴牢</text>
+            </g>
+
+            <g id="bG4" opacity="0">
+              <circle cx="200" cy="178" r="6.5" fill="#26414f"/>
+              <circle cx="200" cy="178" r="2.6" fill="#0f2733"/>
+              <path d="M200 152 L200 168" stroke="#ef6c33" stroke-width="3" stroke-dasharray="6 5"/>
+              <text x="200" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#c2571c">瓶身小孔</text>
+            </g>
+
+            <g id="bG5" opacity="0">
+              <path d="M450 202 Q496 196 518 200 L518 252 Q496 256 450 252 Z" fill="#c4384f"/>
+              <ellipse cx="556" cy="226" rx="46" ry="52" fill="url(#bBalloon)"/>
+              <ellipse cx="540" cy="206" rx="12" ry="17" fill="#ffffff" opacity=".36" transform="rotate(-22,540,206)"/>
+            </g>
+
+            <text x="320" y="340" text-anchor="middle" font-size="15.5" font-weight="700" fill="#8a9a92" id="buildCap">点「下一步」，一步一步做出来</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>制作流程</span><b id="buildNo">第 0 / 5 步</b></div>
+            <div class="btnrow">
+              <button class="btn" id="nextBtn">下一步 ▶</button>
+              <button class="btn ghost" id="buildReset">重做一遍</button>
+            </div>
+            <div class="hint" id="buildTip">点「下一步」，一步一步做出来。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>边做边想</span></div>
+            <div class="kv"><span>每完成一步</span><b>测一测打气效果</b></div>
+            <div class="kv"><span>下一步要解决</span><b>什么问题？</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stages" id="buildChips">
+        <span class="snote">点步骤可回看 →</span>
+        <button data-s="0">① 瓶盖打小孔</button>
+        <button data-s="1">② 剪长条气球皮</button>
+        <button data-s="2">③ 气球皮固定住小孔</button>
+        <button data-s="3">④ 瓶身打小孔</button>
+        <button data-s="4">⑤ 气球套在瓶口</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 探索② 空气的流动 ==================== -->
+  <section class="page" data-page="2">
+    <div class="card">
+      <h2><span class="badge b">探索②</span>挤一挤、松一松，空气往哪儿跑？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 360" id="flowSvg">
+            <defs>
+              <marker id="fArrowO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L10 5 L0 10 z" fill="#e0562b"/>
+              </marker>
+              <marker id="fArrowB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L10 5 L0 10 z" fill="#2f7fd1"/>
+              </marker>
+              <linearGradient id="flBoard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdf7f0"/><stop offset="100%" stop-color="#f4f0e8"/>
+              </linearGradient>
+              <linearGradient id="flBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e5f3fc" stop-opacity=".95"/>
+                <stop offset="44%" stop-color="#ffffff" stop-opacity=".72"/>
+                <stop offset="100%" stop-color="#d2e7f4" stop-opacity=".95"/>
+              </linearGradient>
+              <linearGradient id="flCap" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#a3c7de"/><stop offset="100%" stop-color="#5c8cae"/>
+              </linearGradient>
+              <radialGradient id="flBal" cx="32%" cy="26%" r="76%">
+                <stop offset="0%" stop-color="#ff9aa6"/><stop offset="100%" stop-color="#d14258"/>
+              </radialGradient>
+              <linearGradient id="flBalHi" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="flValve" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cf8fe0"/><stop offset="100%" stop-color="#9a54b5"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="640" height="360" fill="url(#flBoard)"/>
+            <line x1="30" y1="326" x2="610" y2="326" stroke="#e6ded1" stroke-width="2"/>
+
+            <g id="flBottleG">
+              <rect x="120" y="164" width="240" height="100" rx="30" fill="url(#flBody)" stroke="#9dc4dc" stroke-width="2.6"/>
+              <rect x="128" y="178" width="66" height="9" rx="4.5" fill="#ffffff" opacity=".62"/>
+              <rect x="352" y="192" width="32" height="44" rx="8" fill="url(#flBody)" stroke="#9dc4dc" stroke-width="2.6"/>
+              <rect x="376" y="180" width="38" height="68" rx="10" fill="url(#flCap)" stroke="#4d7d9c" stroke-width="2.4"/>
+              <circle cx="408" cy="214" r="7" fill="#3c5b6d"/>
+              <circle cx="408" cy="214" r="6.6" fill="#26414f"/>
+              <circle cx="408" cy="214" r="2.6" fill="#0f2733"/>
+            </g>
+
+            <!-- 瓶身小孔（手指堵住的地方） -->
+            <g id="bodyHoleG">
+              <circle cx="176" cy="164" r="8" fill="#cfe3ee" opacity=".9"/>
+              <circle cx="176" cy="164" r="6.4" fill="#26414f"/>
+              <circle cx="176" cy="164" r="2.5" fill="#0f2733"/>
+            </g>
+
+            <g id="dotsG"></g>
+
+            <!-- 气球：嘴管 + 本体 -->
+            <rect id="balMouth" x="414" y="200" width="60" height="28" rx="14" fill="#c4384f" opacity=".4" stroke="#c4384f" stroke-width="2"/>
+            <g id="flBalG">
+              <ellipse id="balBody" cx="486" cy="214" rx="24" ry="25" fill="url(#flBal)"/>
+              <ellipse id="balHi" cx="478" cy="204" rx="7" ry="10" fill="url(#flBalHi)" transform="rotate(-22,478,204)"/>
+              <path id="balKnot" d="M476 238 L492 238 L484 249 Z" fill="#bb3b4f"/>
+            </g>
+
+            <!-- 阀片（气球皮做的小门） -->
+            <g id="valveG" transform="rotate(0,412,188)">
+              <rect x="412" y="188" width="11" height="52" rx="4" fill="url(#flValve)" stroke="#7d3d96" stroke-width="1.8"/>
+            </g>
+
+            <!-- 手指 -->
+            <g id="fingerG">
+              <rect x="163" y="100" width="27" height="72" rx="13" fill="#f6c7a8" stroke="#dba57f" stroke-width="2.2"/>
+              <path d="M167 152 Q176 158 186 152" stroke="#e0a888" stroke-width="1.8" fill="none"/>
+            </g>
+
+            <!-- 挤压箭头 -->
+            <g id="pressG" opacity="0">
+              <g stroke="#ef6c33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M240 132 L240 154"/><path d="M229 144 L240 156 L251 144"/>
+                <path d="M240 298 L240 276"/><path d="M229 286 L240 274 L251 286"/>
+              </g>
+              <text x="284" y="130" font-size="15" font-weight="800" fill="#c2571c">挤压瓶身</text>
+            </g>
+
+            <!-- 气流：挤压时 瓶内 → 气球 -->
+            <g id="outG" opacity="0">
+              <path d="M232 214 L470 214" stroke="#e0562b" stroke-width="4" fill="none"
+                    stroke-dasharray="13 8" id="outPath" marker-end="url(#fArrowO)"/>
+              <text x="330" y="154" font-size="15" font-weight="800" fill="#c2571c">空气进入气球</text>
+            </g>
+
+            <!-- 气流：松手时 外面 → 瓶内 -->
+            <g id="inG" opacity="0">
+              <path d="M96 100 Q136 132 166 152 Q176 160 180 168 Q190 190 218 202" stroke="#2f7fd1" stroke-width="4"
+                    fill="none" stroke-dasharray="13 8" id="inPath" marker-end="url(#fArrowB)"/>
+              <text x="88" y="84" font-size="15" font-weight="800" fill="#1d5488">空气进入瓶子</text>
+            </g>
+
+            <!-- 标注 -->
+            <text id="holeLbl" x="176" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#a8481a">堵住</text>
+            <line id="holeLine" x1="176" y1="72" x2="176" y2="80" stroke="#a8481a" stroke-width="2" opacity="0"/>
+            <text id="valveLbl" x="424" y="306" text-anchor="middle" font-size="17" font-weight="800" fill="#7d3d96">闭紧</text>
+            <path id="valveLine" d="M420 252 Q424 282 424 288" stroke="#7d3d96" stroke-width="2" fill="none"/>
+
+            <text x="320" y="348" text-anchor="middle" font-size="15" fill="#9aada0" id="flowMsg">
+              点「挤压瓶身」，看空气往哪儿跑
+            </text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>动手做</span><b id="cycleN">第 0 次</b></div>
+            <div class="btnrow">
+              <button class="btn squeeze" id="pressBtn">✊ 挤压瓶身</button>
+              <button class="btn b" id="releaseBtn">✋ 松手</button>
+            </div>
+            <div class="btnrow" style="margin-top:9px;">
+              <button class="btn ghost" id="autoBtn">▶ 自动打气 5 次</button>
+              <button class="btn ghost" id="flowReset">重置</button>
+            </div>
+            <div class="readout">
+              <div class="it"><div class="k">瓶身小孔</div><div class="v o" id="stHole">—</div></div>
+              <div class="it"><div class="k">瓶盖处</div><div class="v b" id="stValve">—</div></div>
+              <div class="it"><div class="k">瓶内空气</div><div class="v" id="stAir">—</div></div>
+              <div class="it"><div class="k">气球</div><div class="v r" id="stBal">—</div></div>
+            </div>
+            <div class="hint" id="flowTip">先点「挤压瓶身」，看瓶里的空气往哪跑。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4 展示交流 ==================== -->
+  <section class="page" data-page="3">
+    <div class="card">
+      <h2><span class="badge">展示交流</span>填一填：空气的流动过程</h2>
+
+      <table class="rec" id="recTable">
+        <thead>
+          <tr>
+            <th style="width:84px;">状态</th>
+            <th>瓶身小孔</th>
+            <th>瓶盖处</th>
+            <th>空气怎么走</th>
+            <th style="width:150px;">气球</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-row="0">
+            <td><b style="color:#c2571c;">挤压</b></td>
+            <td><div class="chips" style="justify-content:center;">
+              <button class="chip small" data-g="r0c1" data-v="堵住">堵住</button>
+              <button class="chip small" data-g="r0c1" data-v="松开">松开</button>
+            </div></td>
+            <td><div class="chips" style="justify-content:center;">
+              <button class="chip small" data-g="r0c2" data-v="打开">打开</button>
+              <button class="chip small" data-g="r0c2" data-v="闭紧">闭紧</button>
+            </div></td>
+            <td><div class="chips" style="justify-content:center;">
+              <button class="chip small" data-g="r0c3" data-v="瓶 → 气球">瓶 → 气球</button>
+              <button class="chip small" data-g="r0c3" data-v="气球 → 瓶">气球 → 瓶</button>
+              <button class="chip small" data-g="r0c3" data-v="外面 → 瓶">外面 → 瓶</button>
+            </div></td>
+            <td><div class="chips" style="justify-content:center;">
+              <button class="chip small" data-g="r0c4" data-v="变大">变大</button>
+              <button class="chip small" data-g="r0c4" data-v="缩小">缩小</button>
+            </div></td>
+          </tr>
+          <tr data-row="1">
+            <td><b style="color:#1d5488;">松手</b></td>
+            <td><div class="chips" style="justify-content:center;">
+              <button class="chip small" data-g="r1c1" data-v="堵住">堵住</button>
+              <button class="chip small" data-g="r1c1" data-v="松开">松开</button>
+            </div></td>
+            <td><div class="chips" style="justify-content:center;">
+              <button class="chip small" data-g="r1c2" data-v="打开">打开</button>
+              <button class="chip small" data-g="r1c2" data-v="闭紧">闭紧</button>
+            </div></td>
+            <td><div class="chips" style="justify-content:center;">
+              <button class="chip small" data-g="r1c3" data-v="瓶 → 气球">瓶 → 气球</button>
+              <button class="chip small" data-g="r1c3" data-v="气球 → 瓶">气球 → 瓶</button>
+              <button class="chip small" data-g="r1c3" data-v="外面 → 瓶">外面 → 瓶</button>
+            </div></td>
+            <td><div class="chips" style="justify-content:center;">
+              <button class="chip small" data-g="r1c4" data-v="变大">变大</button>
+              <button class="chip small" data-g="r1c4" data-v="保持">保持</button>
+            </div></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="hint" id="recTip">一行一行点。选错了会抖一下，再想想。</div>
+
+      <div class="panel" style="margin-top:14px;">
+        <div class="lbl"><span>一句话说清</span></div>
+        <div class="kv"><span>挤压时</span><b>堵住小孔 → 空气进气球</b></div>
+        <div class="kv"><span>松手时</span><b>移开手指 → 空气进瓶子</b></div>
+        <div class="kv"><span>来回一次</span><b>气球就多一口气</b></div>
+      </div>
+
+      <div class="chips" style="margin-top:12px;">
+        <span class="pill">用图画表示空气流动的过程。</span>
+        <span class="pill b">和同学说一说你是怎么想的。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5 评估改进 ==================== -->
+  <section class="page" data-page="4">
+    <div class="card">
+      <h2><span class="badge b">评估改进</span>瓶身容易变形，怎么办？</h2>
+
+      <div class="grid2">
+        <div class="panel">
+          <div class="lbl"><span>换一种瓶子试试</span></div>
+          <div class="pickrow" id="pickRow">
+            <div class="pickcard" data-k="0"><div class="pt">薄软矿泉水瓶</div><div class="pl">随手就能找到</div></div>
+            <div class="pickcard" data-k="1"><div class="pt">厚壁硬质饮料瓶</div><div class="pl">捏得动，回弹好</div></div>
+            <div class="pickcard" data-k="2"><div class="pt">玻璃瓶</div><div class="pl">很硬，捏不动</div></div>
+            <div class="pickcard" data-k="3"><div class="pt">很软的酸奶瓶</div><div class="pl">一捏就塌下去</div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="lbl"><span>实测结果</span><b id="pickName">还没选</b></div>
+          <div class="readout">
+            <div class="it"><div class="k">瓶身变形</div><div class="v o" id="pickDeform">—</div></div>
+            <div class="it"><div class="k">打气效率</div><div class="v b" id="pickEff">—</div></div>
+          </div>
+          <div class="gauge"><i id="pickBar"></i></div>
+          <div class="hint" id="pickTip">选一种瓶子，看看哪个最好用。</div>
+        </div>
+      </div>
+
+      <div class="chips" style="margin-top:14px;">
+        <span class="pill o">多次使用后瓶身变形，效率降低。</span>
+        <span class="pill b">有没有柔韧性更好的瓶子呢？</span>
+        <span class="pill">还有哪些要改进的？</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">四年级科学 · 自制打气筒 · 互动探究课件 &nbsp;|&nbsp; 建议全屏（F11）投屏使用</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function num(v){ return String(Math.round(v * 10) / 10); }
+
+  var nav = $('nav');
+  var navBtns = Array.prototype.slice.call(nav.querySelectorAll('button'));
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  function go(i){
+    navBtns.forEach(function(b,k){ b.classList.toggle('active', k===i); });
+    pages.forEach(function(p,k){ p.classList.toggle('show', k===i); });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  navBtns.forEach(function(b,i){ b.addEventListener('click', function(){ go(i); }); });
+  function markDone(i){ navBtns[i].classList.add('done'); }
+
+  /* ================= 1  明确任务：提出问题 → 明确任务（照教材） ================= */
+  (function(){
+    var tip   = $('taskTip');
+    var items = [$('q1'), $('q3')];
+
+    /* --- 挤压 / 松开 两态（对应教材左栏两张照片） --- */
+    var bottleG = $('bottleG'), balG = $('balG'), handL = $('handL'), handR = $('handR');
+    var sqBtn = $('sqBtn'), sTip = $('squeezeTip');
+    var tagSq = $('tagSq'), tagRl = $('tagRl');
+    var SX = 0.86, HX = 12, MIN_HOLD = 900;
+    var squeezed = false, tried = false, t0 = 0, relTimer = null;
+
+    function paint(){
+      bottleG.style.transform = 'scaleX(' + (squeezed ? SX : 1) + ')';
+      balG.style.transform    = 'scale(' + (squeezed ? 1 : 0.72) + ')';
+      handL.style.transform   = 'translateX(' + (squeezed ? HX : 0) + 'px)';
+      handR.style.transform   = 'translateX(' + (squeezed ? -HX : 0) + 'px)';
+      tagSq.classList.toggle('on', squeezed);
+      tagRl.classList.toggle('on', !squeezed);
+      if(squeezed){
+        sTip.className = 'hint warn';
+        sTip.textContent = '气球鼓起来了！';
+      }else if(tried){
+        sTip.className = 'hint';
+        sTip.textContent = '咦，一松手气球又瘪回去了…怎样才能让它一直鼓着？';
+      }else{
+        sTip.className = 'hint';
+        sTip.textContent = '按住按钮挤一挤瓶子，看看气球会怎样。';
+      }
+    }
+    function press(){
+      if(relTimer){ clearTimeout(relTimer); relTimer = null; }
+      if(squeezed){ return; }
+      squeezed = true; tried = true; t0 = Date.now(); paint();
+    }
+    function release(){
+      if(!squeezed || relTimer){ return; }
+      var wait = Math.max(0, MIN_HOLD - (Date.now() - t0));
+      relTimer = setTimeout(function(){ relTimer = null; squeezed = false; paint(); }, wait);
+    }
+    function letGo(){ sqBtn.classList.remove('holding'); release(); }
+    sqBtn.addEventListener('pointerdown', function(e){ e.preventDefault(); sqBtn.classList.add('holding'); press(); });
+    sqBtn.addEventListener('pointerup', letGo);
+    sqBtn.addEventListener('pointerleave', letGo);
+    sqBtn.addEventListener('pointercancel', letGo);
+    window.addEventListener('pointerup', letGo);
+    sqBtn.addEventListener('keydown', function(e){ if(e.key === ' ' || e.key === 'Enter'){ press(); } });
+    sqBtn.addEventListener('keyup',   function(e){ if(e.key === ' ' || e.key === 'Enter'){ release(); } });
+
+    /* --- 两朵云都点开 → 环节完成（完成过就不回退） --- */
+    var allDone = false;
+    function refresh(){
+      var open = 0;
+      items.forEach(function(it){ if(it.classList.contains('open')){ open++; } });
+      if(open === items.length){ allDone = true; }
+      if(allDone){
+        tip.className = 'hint ok';
+        tip.textContent = '材料和问题都想好了，动手做一个吧！';
+        markDone(0);
+      }else{
+        tip.className = 'hint';
+        tip.textContent = open ? '还有一朵云没点开哦。' : '先想一想，再点开云朵看答案。';
+      }
+    }
+
+    items.forEach(function(it){
+      it.querySelector('.qhead').addEventListener('click', function(){
+        it.classList.toggle('open');
+        refresh();
+      });
+    });
+
+    paint();
+    refresh();
+  })();
+
+  /* ================= 2  探索① 设计制作（分步搭建） ================= */
+  (function(){
+    var G = [$('bG1'), $('bG2'), $('bG3'), $('bG4'), $('bG5')];
+    var CAP = [
+      '① 在瓶盖上打个小孔',
+      '② 剪一块长条形的气球皮',
+      '③ 用胶带把气球皮固定住，盖住小孔',
+      '④ 在瓶身上打一个小孔',
+      '⑤ 把气球套在瓶口上'
+    ];
+    var NEXT = [
+      '测一测：小孔会漏气吗？',
+      '气球皮要绷紧！下一步想办法把它固定住。',
+      '想一想：瓶里的空气从哪里出去？',
+      '再想一想：手指要能堵住哪个孔？',
+      '捏一捏、松一松，看气球鼓不鼓。'
+    ];
+    var capEl = $('buildCap'), noEl = $('buildNo'), tip = $('buildTip');
+    var chips = Array.prototype.slice.call($('buildChips').querySelectorAll('button'));
+    var step = 0;
+
+    function render(){
+      for(var i = 0; i < 5; i++){
+        G[i].setAttribute('opacity', i < step ? '1' : '0');
+        chips[i].classList.toggle('on',  i < step);
+        chips[i].classList.toggle('cur', i === step - 1);
+      }
+      noEl.textContent = '第 ' + step + ' / 5 步';
+      if(step === 0){
+        capEl.textContent = '点「下一步」，一步一步做出来';
+        tip.className = 'hint';
+        tip.textContent = '点「下一步」，一步一步做出来。';
+      }else if(step < 5){
+        capEl.textContent = CAP[step - 1];
+        tip.className = 'hint';
+        tip.textContent = NEXT[step - 1];
+      }else{
+        capEl.textContent = CAP[4];
+        tip.className = 'hint ok';
+        tip.textContent = '挤时堵住小孔，松手时手指移开。';
+        markDone(1);
+      }
+      $('nextBtn').disabled = (step >= 5);
+    }
+    $('nextBtn').addEventListener('click', function(){
+      if(step < 5){ step++; render(); }
+    });
+    $('buildReset').addEventListener('click', function(){ step = 0; render(); });
+    chips.forEach(function(b){
+      b.addEventListener('click', function(){ step = parseInt(b.getAttribute('data-s'), 10) + 1; render(); });
+    });
+    render();
+  })();
+
+  /* ================= 3  探索② 空气的流动（核心动画） ================= */
+  (function(){
+    var bal = $('balBody'), balHi = $('balHi'), knot = $('balKnot');
+    var valve = $('valveG'), finger = $('fingerG'), press = $('pressG');
+    var outG = $('outG'), inG = $('inG');
+    var outPath = $('outPath'), inPath = $('inPath');
+    var holeLbl = $('holeLbl'), valveLbl = $('valveLbl');
+    var stHole = $('stHole'), stValve = $('stValve'), stAir = $('stAir'), stBal = $('stBal');
+    var tip = $('flowTip'), msg = $('flowMsg'), cyc = $('cycleN'), dotsG = $('dotsG');
+    var autoBtn = $('autoBtn');
+
+    var N = 20, dots = [], base = [], seed = 1;
+    function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for(var i = 0; i < N; i++){
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('r', '3.4');
+      c.setAttribute('fill', '#7fb6d6');
+      dotsG.appendChild(c);
+      dots.push(c);
+      base.push({ x: 142 + rnd() * 196, y: 180 + rnd() * 66 });
+    }
+
+    var state = 'idle', p = 0, cycles = 0, auto = null;
+
+    function drawDots(){
+      var kx = (state === 'press') ? 0.58 : 1;
+      var ky = (state === 'press') ? 0.76 : 1;
+      for(var k = 0; k < N; k++){
+        dots[k].setAttribute('cx', num(242 + (base[k].x - 242) * kx));
+        dots[k].setAttribute('cy', num(214 + (base[k].y - 214) * ky));
+        dots[k].setAttribute('r',  state === 'press' ? '4.3' : '3.4');
+        dots[k].setAttribute('fill', state === 'press' ? '#4f93bd' : '#7fb6d6');
+      }
+    }
+    function drawBal(){
+      var rx = 24 + p * 46, ry = rx * 1.06, cx = 462 + rx, cy = 214;
+      bal.setAttribute('rx', num(rx));
+      bal.setAttribute('ry', num(ry));
+      bal.setAttribute('cx', num(cx));
+      balHi.setAttribute('cx', num(cx - rx * 0.42));
+      balHi.setAttribute('cy', num(cy - ry * 0.4));
+      balHi.setAttribute('rx', num(rx * 0.3));
+      balHi.setAttribute('ry', num(ry * 0.38));
+      balHi.setAttribute('transform', 'rotate(-22,' + num(cx - rx * 0.42) + ',' + num(cy - ry * 0.4) + ')');
+      knot.setAttribute('d', 'M' + num(cx - 9) + ' ' + num(cy + ry - 2) +
+                           ' L' + num(cx + 9) + ' ' + num(cy + ry - 2) +
+                           ' L' + num(cx) + ' ' + num(cy + ry + 14) + ' Z');
+    }
+    function apply(){
+      var pressed = (state === 'press'), released = (state === 'release');
+      drawDots(); drawBal();
+      valve.setAttribute('transform', pressed ? 'rotate(-26,412,188)' : 'rotate(0,412,188)');
+      finger.setAttribute('transform', pressed ? 'translate(0,0)' : 'rotate(-42,176,100)');
+      press.setAttribute('opacity', pressed ? '1' : '0');
+      outG.setAttribute('opacity', pressed ? '1' : '0');
+      inG.setAttribute('opacity', released ? '1' : '0');
+      holeLbl.textContent  = pressed ? '堵住' : '松开';
+      valveLbl.textContent = pressed ? '打开' : '闭紧';
+      stHole.textContent  = pressed ? '堵住' : (released ? '松开' : '—');
+      stValve.textContent = pressed ? '打开' : (released ? '闭紧' : '—');
+      stAir.textContent   = pressed ? '被压缩' : (released ? '变稀' : '—');
+      stBal.textContent   = pressed ? '变大' : (released ? '保持' : '—');
+      cyc.textContent = '第 ' + cycles + ' 次';
+      if(state === 'idle'){ msg.textContent = '点「挤压瓶身」，看空气往哪儿跑'; }
+      else if(pressed){ msg.textContent = '空气从瓶盖小孔挤进气球'; }
+      else { msg.textContent = '外面的空气从瓶身小孔补进瓶子'; }
+    }
+    function tipText(){
+      if(p >= 0.999){
+        tip.className = 'hint ok';
+        tip.textContent = '气球满了！来回一次，气球就多一口气。';
+        return;
+      }
+      if(state === 'press'){
+        tip.className = 'hint warn';
+        tip.textContent = '小孔被堵住，空气只能往气球里跑。';
+      }else if(state === 'release'){
+        tip.className = 'hint';
+        tip.textContent = '手指移开，外面的空气补进瓶子。';
+      }
+    }
+    function setState(s){
+      if(s === 'press' && state !== 'press'){
+        cycles++;
+        p = clamp(p + 0.22, 0, 1);
+      }
+      state = s;
+      apply(); tipText();
+      if(s === 'release'){ markDone(2); }
+    }
+    function autoStop(){
+      if(auto){ clearInterval(auto); auto = null; }
+      autoBtn.disabled = false;
+      autoBtn.textContent = '▶ 自动打气 5 次';
+    }
+    $('pressBtn').addEventListener('click', function(){ autoStop(); setState('press'); });
+    $('releaseBtn').addEventListener('click', function(){ autoStop(); setState('release'); });
+    autoBtn.addEventListener('click', function(){
+      autoStop();
+      autoBtn.disabled = true;
+      autoBtn.textContent = '演示中…';
+      var presses = 1;
+      setState('press');
+      auto = setInterval(function(){
+        if(state === 'press'){ setState('release'); }
+        else if(presses < 5){ presses++; setState('press'); }
+        else { autoStop(); }
+      }, 800);
+    });
+    $('flowReset').addEventListener('click', function(){
+      autoStop();
+      state = 'idle'; p = 0; cycles = 0;
+      tip.className = 'hint';
+      tip.textContent = '先点「挤压瓶身」，看瓶里的空气往哪跑。';
+      apply();
+    });
+
+    var dash = 0;
+    setInterval(function(){
+      dash = (dash + 1) % 21;
+      outPath.setAttribute('stroke-dashoffset', String(-dash));
+      inPath.setAttribute('stroke-dashoffset', String(-dash));
+    }, 60);
+
+    apply();
+  })();
+
+  /* ================= 4  展示交流：填记录单 ================= */
+  (function(){
+    var ANS = {
+      r0c1:'堵住', r0c2:'打开',   r0c3:'瓶 → 气球',   r0c4:'变大',
+      r1c1:'松开', r1c2:'闭紧',   r1c3:'外面 → 瓶',   r1c4:'保持'
+    };
+    var solved = {}, total = 8;
+    var tip = $('recTip');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('#recTable .chip'));
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){
+        var g = c.getAttribute('data-g'), v = c.getAttribute('data-v');
+        if(solved[g]){ return; }
+        if(ANS[g] === v){
+          c.classList.add('good');
+          solved[g] = true;
+          var k = Object.keys(solved).length;
+          if(k >= total){
+            tip.className = 'hint ok';
+            tip.textContent = '全对了！把空气流动的过程讲给同学听。';
+            markDone(3);
+          }else{
+            tip.className = 'hint';
+            tip.textContent = '对了，已经填好 ' + k + ' / ' + total + ' 处。';
+          }
+        }else{
+          c.classList.add('bad', 'shake');
+          setTimeout(function(){ c.classList.remove('bad', 'shake'); }, 700);
+          tip.className = 'hint warn';
+          tip.textContent = '再想想：这时小孔是开的还是关的？';
+        }
+      });
+    });
+  })();
+
+  /* ================= 5  评估改进：换瓶子 ================= */
+  (function(){
+    var DATA = [
+      { name:'薄软矿泉水瓶',  def:'大',   eff:'中',   v:52, tip:'随手能找到，但捏几次就变形。' },
+      { name:'厚壁硬质饮料瓶', def:'小',   eff:'高',   v:90, tip:'不易变形、回弹好，效率最高。' },
+      { name:'玻璃瓶',       def:'不变', eff:'无',   v:4,  tip:'很硬，根本捏不动，打不了气。' },
+      { name:'很软的酸奶瓶',  def:'极大', eff:'很低', v:18, tip:'一捏就塌，回不来，效率最低。' }
+    ];
+    var cards = Array.prototype.slice.call($('pickRow').querySelectorAll('.pickcard'));
+    var nameEl = $('pickName'), defEl = $('pickDeform'), effEl = $('pickEff');
+    var bar = $('pickBar'), tip = $('pickTip');
+
+    cards.forEach(function(card){
+      card.addEventListener('click', function(){
+        var k = parseInt(card.getAttribute('data-k'), 10), d = DATA[k];
+        cards.forEach(function(o){ o.classList.toggle('on', o === card); });
+        nameEl.textContent = d.name;
+        defEl.textContent = d.def;
+        effEl.textContent = d.eff;
+        bar.style.width = d.v + '%';
+        bar.className = (d.v >= 80) ? '' : (d.v >= 40 ? 'warn' : 'bad');
+        if(k === 1){
+          tip.className = 'hint ok';
+          tip.textContent = '就选它！厚壁瓶子不变形，打气效率最高。';
+          markDone(4);
+        }else{
+          tip.className = 'hint warn';
+          tip.textContent = d.tip;
+        }
+      });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

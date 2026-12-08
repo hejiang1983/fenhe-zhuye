@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们来做"热气球" · 四年级科学互动课件</title>
+<style>
+  :root{
+    --green:#2e7d32;
+    --green-2:#4caf50;
+    --green-soft:#e8f5e9;
+    --orange:#ef6c33;
+    --orange-soft:#fff1e8;
+    --blue:#2f7fd1;
+    --blue-soft:#e8f2fd;
+    --red:#d64533;
+    --red-soft:#fdeceb;
+    --ink:#20302a;
+    --ink-2:#5b6b64;
+    --line:#dfe8e2;
+    --card:#ffffff;
+    --bg:#f4f9f5;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(30,80,50,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 12% -10%, #e4f3e6 0%, rgba(228,243,230,0) 62%),
+      radial-gradient(900px 480px at 92% 4%, #fdeee6 0%, rgba(253,238,230,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 64px;}
+
+  /* ================= 顶部 ================= */
+  header.top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#e0562b,#f08a3c 58%,#f3b13f);
+    color:#fff;border-radius:22px;padding:18px 24px;
+    box-shadow:0 10px 26px rgba(224,86,43,.24);
+  }
+  .unit-no{
+    width:56px;height:56px;flex:none;border-radius:16px;
+    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;line-height:1;
+  }
+  .top h1{margin:0;font-size:26px;letter-spacing:1px;}
+  .top p{margin:2px 0 0;font-size:15px;opacity:.92;}
+  .top .spacer{flex:1;}
+
+  /* ================= 导航 ================= */
+  nav.steps{
+    display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;
+    box-shadow:var(--shadow);
+  }
+  nav.steps button{
+    flex:1 1 128px;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:15px;font-weight:600;
+    padding:11px 8px;border-radius:12px;cursor:pointer;
+    transition:.18s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  nav.steps button .dot{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:#eef3ef;color:#8a9a92;font-size:15px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  nav.steps button:hover{background:#f2f8f3;color:var(--green);}
+  nav.steps button.active{background:var(--green);color:#fff;box-shadow:0 6px 14px rgba(46,125,50,.28);}
+  nav.steps button.active .dot{background:rgba(255,255,255,.28);color:#fff;}
+  nav.steps button.done .dot{background:var(--green-2);color:#fff;}
+
+  /* ================= 面板 ================= */
+  section.page{display:none;}
+  section.page.show{display:block;animation:fade .34s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .card h2{
+    margin:0 0 12px;font-size:18.5px;display:flex;align-items:center;gap:10px;
+    color:var(--green);
+  }
+  .card h2 .badge{
+    font-size:15px;font-weight:800;color:#fff;background:var(--green);
+    border-radius:8px;padding:3px 9px;letter-spacing:.5px;flex:none;
+  }
+  .card h2 .badge.o{background:var(--orange);}
+  .card h2 .badge.b{background:var(--blue);}
+
+  .focus-q{
+    background:var(--orange-soft);border:1.5px dashed #f3b595;
+    border-radius:14px;padding:16px 20px;font-size:17px;font-weight:700;color:#b04c18;
+    display:flex;gap:12px;align-items:center;
+  }
+  .focus-q .qmark{
+    width:32px;height:32px;flex:none;border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;
+  }
+
+  .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start;}
+  .grid2.eq{grid-template-columns:1fr 1fr;}
+  @media(max-width:920px){.grid2{grid-template-columns:1fr;}}
+
+  /* ================= 控制区 ================= */
+  .panel{background:#f8fbf8;border:1px solid var(--line);border-radius:14px;padding:15px 16px;}
+  .panel + .panel{margin-top:12px;}
+  .panel .lbl{font-size:15px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;
+    background:linear-gradient(90deg,#cfe6d2,#eef3ef);outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:4px solid var(--green);cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+  input[type=range]:disabled{opacity:.45;cursor:not-allowed;}
+
+  button.btn{
+    font-family:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;
+    padding:11px 18px;cursor:pointer;transition:.16s;color:#fff;background:var(--green);
+    box-shadow:0 4px 12px rgba(46,125,50,.24);
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(46,125,50,.3);}
+  button.btn:active{transform:translateY(0);}
+  button.btn:disabled{background:#c9d5cd;box-shadow:none;cursor:not-allowed;transform:none;}
+  button.btn.o{background:var(--orange);box-shadow:0 4px 12px rgba(239,108,51,.26);}
+  button.btn.heat{background:linear-gradient(180deg,#f2683a,#d94a1f);box-shadow:0 5px 14px rgba(217,74,31,.32);}
+  button.btn.heat.holding{background:linear-gradient(180deg,#ffb03a,#f07a1e);transform:scale(.97);}
+  button.btn.b{background:var(--blue);box-shadow:0 4px 12px rgba(47,127,209,.26);}
+  button.btn.ghost{background:#fff;color:var(--green);border:1.5px solid #bcd8bf;box-shadow:none;}
+  /* 禁用态要压过 .heat / .o 的背景色，否则灰不掉 */
+  button.btn.heat:disabled,button.btn.o:disabled,button.btn.b:disabled{background:#c9d5cd;background-image:none;color:#fff;box-shadow:none;cursor:not-allowed;transform:none;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;}
+
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .readout.three{grid-template-columns:1fr 1fr 1fr;}
+  .readout .it{
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px;text-align:center;
+  }
+  .readout .it .k{font-size:15px;color:var(--ink-2);}
+  .readout .it .v{font-size:18px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;}
+  .readout .it .v.o{color:var(--orange);}
+  .readout .it .v.b{color:var(--blue);}
+  .readout .it .v.r{color:var(--red);}
+
+  .hint{
+    border-radius:12px;padding:11px 14px;font-size:15px;margin-top:12px;
+    background:var(--blue-soft);border-left:4px solid var(--blue);color:#1d5488;
+  }
+  .hint.ok{background:var(--green-soft);border-left-color:var(--green);color:#256b2a;}
+  .hint.warn{background:var(--orange-soft);border-left-color:var(--orange);color:#a8481a;}
+
+  /* ================= SVG 舞台 ================= */
+  .stage{
+    background:linear-gradient(180deg,#fbfdfb,#f2f8f3);
+    border:1px solid var(--line);border-radius:14px;padding:6px;
+  }
+  .stage svg{display:block;width:100%;height:auto;}
+
+  /* ================= 材料卡 ================= */
+  .matgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .matcard{
+    background:#fff;border:1.5px dashed #c9dccb;border-radius:12px;
+    padding:10px 8px;text-align:center;cursor:pointer;transition:.18s;
+  }
+  .matcard:hover{border-color:var(--green-2);background:#f7fdf8;transform:translateY(-2px);}
+  .matcard.used{opacity:.45;border-style:solid;border-color:var(--line);cursor:default;background:#f4f7f5;transform:none;}
+  .matcard .t{font-size:15px;font-weight:700;color:var(--ink-2);margin-top:6px;}
+
+  /* ================= 表格 ================= */
+  .rec{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px;}
+  .rec th,.rec td{border:1px solid #cddfd0;padding:9px 10px;text-align:center;}
+  .rec th{background:#e8f5e9;color:#255f2a;font-weight:700;font-size:15px;}
+  .rec tr.filled td{background:#f6fdf7;}
+  textarea.discovery{
+    width:100%;min-height:76px;border:1px solid #cddfd0;border-radius:11px;padding:10px 12px;
+    font-family:inherit;font-size:15px;color:var(--ink);resize:vertical;background:#fff;
+  }
+  textarea.discovery:focus{outline:2px solid #b7dcba;border-color:var(--green-2);}
+  .rin{
+    width:100%;border:1px solid #cddfd0;border-radius:9px;padding:7px 9px;
+    font-family:inherit;font-size:15px;color:var(--ink);background:#fff;
+  }
+  .rin:focus{outline:2px solid #b7dcba;border-color:var(--green-2);}
+
+  /* ================= 研讨 ================= */
+  .qitem{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;background:#fff;}
+  .qitem .qhead{
+    display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer;
+    background:#f8fbf8;transition:.16s;
+  }
+  .qitem .qhead:hover{background:#f1f8f2;}
+  .qitem .qno{
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-top:2px;
+  }
+  .qitem .qtxt{flex:1;font-size:15.5px;font-weight:600;}
+  .qitem .caret{color:#9db3a5;font-size:15px;margin-top:4px;transition:.24s;}
+  .qitem.open .caret{transform:rotate(180deg);}
+  .qitem .ans{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    background:#f6fbf7;border-top:0 solid var(--line);
+  }
+  .qitem.open .ans{max-height:1100px;border-top:1px solid var(--line);}
+  .qitem .ans .inner{padding:14px 18px 16px 54px;font-size:15px;color:#2c4c36;}
+  .qitem .ans .inner b{color:var(--green);}
+  .qitem .ans .inner .tag{
+    display:inline-block;font-size:15px;font-weight:800;background:var(--green);color:#fff;
+    border-radius:7px;padding:2px 8px;margin-right:6px;
+  }
+
+  /* ================= 其他 ================= */
+  .kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;}
+  .kv:last-child{border-bottom:0;}
+  .kv b{color:var(--green);font-variant-numeric:tabular-nums;}
+
+  .pill{
+    display:inline-block;font-size:15px;font-weight:700;padding:3px 10px;border-radius:999px;
+    background:var(--green-soft);color:#2b7030;margin:0 6px 6px 0;
+  }
+  .pill.b{background:var(--blue-soft);color:#1d5488;}
+  .pill.o{background:var(--orange-soft);color:#a8481a;}
+
+  .flow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .flow .fx{
+    font-size:15px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:#eef3ef;color:#87978e;border:1px solid transparent;transition:.2s;
+  }
+  .flow .fx.on{background:var(--green);color:#fff;}
+  .flow .fx.cur{background:#fff;border-color:var(--green);color:var(--green);}
+
+  .warnbox{
+    background:var(--red-soft);border:1.5px solid #f0b9ad;border-radius:14px;
+    padding:14px 16px;color:#a8382a;font-size:15px;
+  }
+  .warnbox .wt{font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:15px;}
+  .warnbox .wt .tri{font-size:18px;}
+
+  footer.foot{text-align:center;color:#93a79a;font-size:15px;margin-top:26px;}
+  .kbd{background:#eef3ef;border:1px solid #d6e2d9;border-radius:6px;padding:1px 7px;font-size:15px;font-weight:700;color:#4a6353;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="unit-no">6</div>
+    <div>
+      <h1>我们来做"热气球"</h1>
+      <p>四年级科学 · 互动探究课件 &nbsp;|&nbsp; 猜想 → 组装 → 加热 → 升与降 → 解释</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill" style="background:rgba(255,255,255,.24);color:#fff;margin:0;">塑料袋 · 纸筒 · 蜡烛</div>
+  </header>
+
+  <nav class="steps" id="nav">
+    <button data-go="0"><span class="dot">1</span>聚焦</button>
+    <button data-go="1"><span class="dot">2</span>探索① 组装装置</button>
+    <button data-go="2"><span class="dot">3</span>探索② 加热升空</button>
+    <button data-go="3"><span class="dot">4</span>探索③ 冷却下落</button>
+    <button data-go="4"><span class="dot">5</span>研讨</button>
+    <button data-go="5"><span class="dot">6</span>拓展 孔明灯</button>
+  </nav>
+
+  <!-- ============================================================
+       1  聚焦
+       ============================================================ -->
+  <section class="page" data-page="0">
+    <div class="card">
+      <h2><span class="badge o">聚焦</span>热气球是怎样升上去、又怎样落下来的？</h2>
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="focusSvg">
+            <defs>
+              <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#cfe9f9"/><stop offset="62%" stop-color="#e6f4fd"/><stop offset="100%" stop-color="#f4fbfe"/>
+              </linearGradient>
+              <clipPath id="fClip">
+                <path d="M320 44 C 396 44 434 118 412 180 C 400 212 372 226 320 232 C 268 226 240 212 228 180 C 206 118 244 44 320 44 Z"/>
+              </clipPath>
+              <radialGradient id="fShade" cx="34%" cy="24%" r="78%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".46"/>
+                <stop offset="62%" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#1d3d5c" stop-opacity=".26"/>
+              </radialGradient>
+              <linearGradient id="fBasket" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d8a165"/><stop offset="100%" stop-color="#a97240"/>
+              </linearGradient>
+              <radialGradient id="fFlame" cx="50%" cy="70%" r="60%">
+                <stop offset="0%" stop-color="#fff6c9"/><stop offset="46%" stop-color="#ffc240"/><stop offset="100%" stop-color="#f2692b"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="640" height="400" fill="url(#fSky)"/>
+            <!-- 云 -->
+            <g fill="#ffffff" opacity=".78">
+              <ellipse cx="104" cy="86" rx="46" ry="19"/><ellipse cx="140" cy="74" rx="32" ry="16"/><ellipse cx="72" cy="76" rx="26" ry="13"/>
+              <ellipse cx="546" cy="128" rx="40" ry="16"/><ellipse cx="578" cy="118" rx="26" ry="13"/>
+              <ellipse cx="470" cy="62" rx="34" ry="14"/>
+            </g>
+            <!-- 远山 -->
+            <path d="M0 336 L92 276 L168 322 L262 262 L352 320 L440 272 L540 326 L640 286 L640 400 L0 400 Z"
+                  fill="#cfe3d4" opacity=".85"/>
+            <path d="M0 356 L110 316 L206 352 L318 308 L422 350 L530 312 L640 348 L640 400 L0 400 Z"
+                  fill="#b9d5c0"/>
+
+            <g id="fBalloon" transform="translate(320,248) scale(0.72) translate(-320,-185)">
+              <!-- 球体条纹 -->
+              <g clip-path="url(#fClip)">
+                <rect x="206" y="40" width="28.4" height="200" fill="#e0522c"/>
+                <rect x="234.4" y="40" width="28.4" height="200" fill="#f4a63a"/>
+                <rect x="262.8" y="40" width="28.4" height="200" fill="#f6d24d"/>
+                <rect x="291.2" y="40" width="28.4" height="200" fill="#3f9e57"/>
+                <rect x="319.6" y="40" width="28.4" height="200" fill="#2f7fd1"/>
+                <rect x="348" y="40" width="28.4" height="200" fill="#f4a63a"/>
+                <rect x="376.4" y="40" width="28.4" height="200" fill="#e0522c"/>
+                <rect x="206" y="40" width="198" height="200" fill="url(#fShade)"/>
+              </g>
+              <path d="M320 44 C 396 44 434 118 412 180 C 400 212 372 226 320 232 C 268 226 240 212 228 180 C 206 118 244 44 320 44 Z"
+                    fill="none" stroke="#b8763a" stroke-width="2.4" opacity=".55"/>
+              <!-- 吊索 -->
+              <line x1="284" y1="224" x2="291" y2="286" stroke="#8b6b4a" stroke-width="2.4"/>
+              <line x1="356" y1="224" x2="349" y2="286" stroke="#8b6b4a" stroke-width="2.4"/>
+              <!-- 燃烧器 -->
+              <g id="fBurner" transform="translate(320,272)" opacity="0">
+                <ellipse cx="0" cy="14" rx="17" ry="19" fill="url(#fFlame)" id="fFlameEl"/>
+              </g>
+              <rect x="306" y="252" width="28" height="12" rx="4" fill="#8d949a"/>
+              <!-- 吊篮 -->
+              <path d="M288 288 L352 288 L344 326 L296 326 Z" fill="url(#fBasket)" stroke="#8d6236" stroke-width="1.8"/>
+              <line x1="292" y1="302" x2="348" y2="302" stroke="#8d6236" stroke-width="1.6"/>
+            </g>
+
+            <g id="fPuff" opacity="0"></g>
+            <text x="320" y="386" text-anchor="middle" font-size="18.5" fill="#7f9a89">热气球正飘在空中</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="focus-q">
+            <span class="qmark">?</span>
+            <span>热气球是怎样升上去、又怎样落下来的？</span>
+          </div>
+
+          <div class="panel" style="margin-top:12px;">
+            <div class="lbl"><span>试一试：点燃和熄灭燃烧器</span>
+              <span id="altVal" style="color:var(--orange);">离地 0 m</span></div>
+            <div class="btnrow">
+              <button class="btn heat" id="burnOn">🔥 点燃燃烧器</button>
+              <button class="btn ghost" id="burnOff">熄灭</button>
+            </div>
+            <div class="hint" id="burnTip" style="margin-top:10px;">
+              点火后气球里的空气会被加热。看看气球会怎样移动。
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>先猜一猜</span></div>
+            <div class="btnrow" id="guessRow">
+              <button class="btn ghost guess" data-g="0">热空气让它上升</button>
+              <button class="btn ghost guess" data-g="1">空气被"挤"出去了</button>
+              <button class="btn ghost guess" data-g="2">风把气球吹上去的</button>
+            </div>
+            <div class="hint warn" id="guessTip" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2  探索① 组装装置
+       ============================================================ -->
+  <section class="page" data-page="1">
+    <div class="card">
+      <h2><span class="badge">探索①</span>模拟制作热气球 —— 先把装置装好</h2>
+      <p style="margin:0 0 12px;font-size:15px;color:var(--ink-2);">
+        准备一个较大的塑料袋、一个纸筒和一支蜡烛。<b>按正确顺序</b>点下面的材料，把它们装到桌面上。
+      </p>
+
+      <div class="stage">
+        <svg viewBox="0 0 640 360" id="buildSvg">
+          <defs>
+            <linearGradient id="bRoom" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f6fbf8"/><stop offset="100%" stop-color="#e9f3ec"/>
+            </linearGradient>
+            <linearGradient id="bDesk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e4cdab"/><stop offset="100%" stop-color="#cfb28a"/>
+            </linearGradient>
+            <linearGradient id="bTube" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#b9a6d6"/><stop offset="46%" stop-color="#cfc0e6"/><stop offset="100%" stop-color="#a490c4"/>
+            </linearGradient>
+            <linearGradient id="bCandle" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#efe6d4"/><stop offset="46%" stop-color="#fdf8ee"/><stop offset="100%" stop-color="#dfd2b8"/>
+            </linearGradient>
+            <linearGradient id="bBag" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e4eef3" stop-opacity=".62"/>
+              <stop offset="40%" stop-color="#ffffff" stop-opacity=".5"/>
+              <stop offset="100%" stop-color="#d5e4ec" stop-opacity=".62"/>
+            </linearGradient>
+            <radialGradient id="bFlame" cx="50%" cy="72%" r="58%">
+              <stop offset="0%" stop-color="#fff8cf"/><stop offset="42%" stop-color="#ffc84a"/><stop offset="100%" stop-color="#f2692b"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="640" height="360" fill="url(#bRoom)"/>
+          <!-- 桌面 -->
+          <rect x="0" y="306" width="640" height="54" fill="url(#bDesk)"/>
+          <rect x="0" y="306" width="640" height="6" fill="#d9bd97"/>
+          <!-- 桌面投影 -->
+          <ellipse cx="320" cy="312" rx="150" ry="12" fill="#b99f78" opacity=".22"/>
+
+          <!-- 蜡烛（第1步） -->
+          <g id="partCandle" opacity="0" transform="translate(0,-24)">
+            <rect x="312" y="284" width="17" height="46" rx="4" fill="url(#bCandle)" stroke="#cbb999" stroke-width="1.2"/>
+            <rect x="315" y="286" width="4" height="42" rx="2" fill="#ffffff" opacity=".55"/>
+            <line x1="320.5" y1="284" x2="320.5" y2="276" stroke="#7d6a4e" stroke-width="2.4"/>
+            <g id="candleFlame" opacity="0">
+              <ellipse cx="320.5" cy="268" rx="7.5" ry="12" fill="url(#bFlame)"/>
+              <ellipse cx="320.5" cy="271" rx="3.2" ry="6" fill="#fffdf0" opacity=".9"/>
+            </g>
+          </g>
+
+          <!-- 纸筒（第2步） -->
+          <g id="partTube" opacity="0" transform="translate(0,-24)">
+            <rect x="295" y="196" width="51" height="136" rx="5" fill="url(#bTube)" stroke="#9c88bb" stroke-width="1.6"/>
+            <rect x="300" y="202" width="10" height="124" rx="4" fill="#ffffff" opacity=".34"/>
+            <ellipse cx="320.5" cy="196" rx="25.5" ry="6.4" fill="#ded2ee" stroke="#9c88bb" stroke-width="1.4"/>
+            <ellipse cx="320.5" cy="332" rx="25.5" ry="6.4" fill="#b9a6d6" opacity=".7"/>
+            <rect x="297" y="242" width="47" height="89" rx="5" fill="#f7a83c" opacity=".32"/>
+            <ellipse cx="320.5" cy="322" rx="18" ry="22" fill="#ffc860" opacity=".4"/>
+          </g>
+
+          <!-- 塑料袋（第3步） -->
+          <g id="partBag" opacity="0" transform="translate(0,-24)">
+            <path d="M232 332 C 224 292 230 200 250 158 C 268 120 354 120 372 158 C 392 200 398 292 390 332 Z"
+                  fill="url(#bBag)" stroke="#84a5b8" stroke-width="2.3" stroke-dasharray="7 4"/>
+            <path d="M258 330 C 252 292 256 206 268 168" stroke="#ffffff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+            <path d="M320 126 C 302 148 294 212 292 328" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".4" stroke-linecap="round"/>
+            <path d="M382 330 C 388 292 384 206 372 168" stroke="#ffffff" stroke-width="2" fill="none" opacity=".34" stroke-linecap="round"/>
+            <path d="M256 332 C 250 296 256 214 268 176" stroke="#ffffff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+            <path d="M320 128 C 300 150 292 214 290 330" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".34" stroke-linecap="round"/>
+          </g>
+
+          <!-- 提示 -->
+          <text x="320" y="344" text-anchor="middle" font-size="18.5" fill="#7f9a89" id="buildMsg">桌面上还什么都没有</text>
+        </svg>
+      </div>
+
+      <div class="matgrid" style="margin-top:14px;">
+        <div class="matcard" data-mat="candle">
+          <svg viewBox="0 0 80 62" style="width:80px;height:62px;">
+            <rect x="34" y="26" width="12" height="30" rx="3" fill="#fdf8ee" stroke="#d9cbaf" stroke-width="1.2"/>
+            <line x1="40" y1="26" x2="40" y2="19" stroke="#7d6a4e" stroke-width="2"/>
+            <ellipse cx="40" cy="12" rx="5.5" ry="9" fill="#ffc240"/>
+          </svg>
+          <div class="t">蜡烛</div>
+        </div>
+        <div class="matcard" data-mat="tube">
+          <svg viewBox="0 0 80 62" style="width:80px;height:62px;">
+            <rect x="26" y="12" width="28" height="44" rx="4" fill="#cfc0e6" stroke="#9c88bb" stroke-width="1.4"/>
+            <ellipse cx="40" cy="12" rx="14" ry="4" fill="#ded2ee" stroke="#9c88bb" stroke-width="1.2"/>
+          </svg>
+          <div class="t">纸筒</div>
+        </div>
+        <div class="matcard" data-mat="bag">
+          <svg viewBox="0 0 80 62" style="width:80px;height:62px;">
+            <path d="M22 56 C 17 40 20 16 28 8 C 34 -1 46 -1 52 8 C 60 16 63 40 58 56 Z"
+                  fill="#eaf2f7" stroke="#9db8c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+          </svg>
+          <div class="t">塑料袋</div>
+        </div>
+      </div>
+
+      <div class="hint" id="buildTip">按<b>先蜡烛 → 再纸筒 → 后塑料袋</b>的顺序点材料。</div>
+
+      <div class="panel" style="margin-top:12px;display:none;" id="qTubePanel">
+        <div class="lbl"><span>想一想：为什么要用纸筒罩住蜡烛呢？</span>
+          <button class="btn ghost" id="showTubeAns" style="padding:6px 12px;font-size:15px;">看看老师怎么说</button></div>
+        <div class="hint ok" id="tubeAns" style="display:none;">
+          纸筒把火焰和热气<b>聚拢</b>，让热量集中送进袋子；不罩纸筒，热气就四处散开。<br>
+          和"给火加个罩子"一个道理 —— <b>别让热气白白跑掉</b>。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3  探索② 加热升空
+       ============================================================ -->
+  <section class="page" data-page="2">
+    <div class="card">
+      <h2><span class="badge o">探索②</span>加热袋中的空气，看看多少度才升得起来</h2>
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 460" id="heatSvg">
+            <defs>
+              <linearGradient id="hRoom" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7fbf9"/><stop offset="100%" stop-color="#e9f3ec"/>
+              </linearGradient>
+              <linearGradient id="hDesk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e4cdab"/><stop offset="100%" stop-color="#cfb28a"/>
+              </linearGradient>
+              <linearGradient id="hTube" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b9a6d6"/><stop offset="46%" stop-color="#cfc0e6"/><stop offset="100%" stop-color="#a490c4"/>
+              </linearGradient>
+              <linearGradient id="hCandle" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#efe6d4"/><stop offset="46%" stop-color="#fdf8ee"/><stop offset="100%" stop-color="#dfd2b8"/>
+              </linearGradient>
+              <linearGradient id="hBag" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#dbe9f1" stop-opacity=".7"/>
+                <stop offset="38%" stop-color="#ffffff" stop-opacity=".58"/>
+                <stop offset="100%" stop-color="#cddfe9" stop-opacity=".7"/>
+              </linearGradient>
+              <radialGradient id="hFlame" cx="50%" cy="72%" r="58%">
+                <stop offset="0%" stop-color="#fff8cf"/><stop offset="42%" stop-color="#ffc84a"/><stop offset="100%" stop-color="#f2692b"/>
+              </radialGradient>
+              <linearGradient id="hGlow" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#ffcf6a" stop-opacity=".55"/>
+                <stop offset="100%" stop-color="#ffcf6a" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="hMerc" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#e0562b"/><stop offset="100%" stop-color="#f5a03c"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="640" height="460" fill="url(#hRoom)"/>
+            <rect x="0" y="400" width="640" height="60" fill="url(#hDesk)"/>
+            <rect x="0" y="400" width="640" height="6" fill="#d9bd97"/>
+            <ellipse cx="320" cy="406" rx="170" ry="12" fill="#b99f78" opacity=".2"/>
+
+            <!-- 热气光晕 -->
+            <g id="heatGlow" opacity="0">
+              <rect x="286" y="210" width="68" height="190" fill="url(#hGlow)"/>
+            </g>
+
+            <!-- 蜡烛 + 火焰 -->
+            <rect x="312" y="354" width="17" height="46" rx="4" fill="url(#hCandle)" stroke="#cbb999" stroke-width="1.2"/>
+            <line x1="320.5" y1="354" x2="320.5" y2="346" stroke="#7d6a4e" stroke-width="2.4"/>
+            <g id="hFlameG" opacity="0">
+              <ellipse cx="320.5" cy="338" rx="8" ry="13" fill="url(#hFlame)"/>
+              <ellipse cx="320.5" cy="341" rx="3.4" ry="6.4" fill="#fffdf0" opacity=".9"/>
+            </g>
+
+            <!-- 纸筒 -->
+            <rect x="295" y="266" width="51" height="136" rx="5" fill="url(#hTube)" stroke="#9c88bb" stroke-width="1.6"/>
+            <rect x="300" y="272" width="10" height="124" rx="4" fill="#ffffff" opacity=".3"/>
+            <ellipse cx="320.5" cy="266" rx="25.5" ry="6.4" fill="#ded2ee" stroke="#9c88bb" stroke-width="1.4"/>
+
+            <!-- 塑料袋（本地原点 = 袋底中心，缩放天然绕底心） -->
+            <g id="bagG" transform="translate(320,402) scale(0.68)">
+              <path d="M-92 0 C-101 -42 -95 -146 -74 -194 C-55 -236 -29 -248 0 -248 C29 -248 55 -236 74 -194 C95 -146 101 -42 92 0 Z"
+                    fill="url(#hBag)" stroke="#93b1c2" stroke-width="1.8"/>
+              <path d="M-58 0 C-64 -50 -60 -150 -46 -196" stroke="#ffffff" stroke-width="3.4" fill="none" opacity=".5" stroke-linecap="round"/>
+              <path d="M0 -244 C-18 -200 -24 -110 -24 0" stroke="#ffffff" stroke-width="2.6" fill="none" opacity=".34" stroke-linecap="round"/>
+              <path d="M58 0 C64 -50 60 -150 46 -196" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".28" stroke-linecap="round"/>
+              <g id="bagHot" opacity="0">
+                <ellipse cx="0" cy="-150" rx="66" ry="86" fill="#ffb04a" opacity=".16"/>
+              </g>
+              <text x="0" y="-118" text-anchor="middle" font-size="18.5" font-weight="700" fill="#6d8b9c" opacity=".8">袋内空气</text>
+            </g>
+
+            <!-- 温度计 -->
+            <g>
+              <rect x="498" y="150" width="26" height="240" rx="13" fill="#ffffff" stroke="#c6d6dc" stroke-width="1.6"/>
+              <rect x="503" y="162" width="16" height="222" rx="8" fill="#eef4f6"/>
+              <rect id="merc" x="503" y="372" width="16" height="12" rx="8" fill="url(#hMerc)"/>
+              <circle cx="511" cy="384" r="15" fill="#e0562b"/>
+              <circle cx="511" cy="384" r="9" fill="#f5a03c"/>
+              <g font-size="15.5" fill="#8aa0a8" text-anchor="end">
+                <text x="492" y="166">80℃</text>
+                <text x="492" y="240">60℃</text>
+                <text x="492" y="314">40℃</text>
+                <text x="492" y="388">20℃</text>
+              </g>
+              <line x1="484" y1="292" x2="498" y2="292" stroke="#b06a3a" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="536" y="286" font-size="16.5" font-weight="700" fill="#b06a3a">要升起来，</text>
+              <text x="536" y="300" font-size="16.5" font-weight="700" fill="#b06a3a">差不多要 45℃</text>
+              <line x1="524" y1="362" x2="538" y2="362" stroke="#b06a3a" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="542" y="366" font-size="16.5" font-weight="700" fill="#b06a3a">≈27℃ 时</text>
+              <text x="542" y="380" font-size="16.5" font-weight="700" fill="#b06a3a">落回桌面</text>
+              <!-- 三个自动检验温度 -->
+              <g stroke="#5d92ab" stroke-width="1.6" stroke-dasharray="3 3">
+                <line x1="524" y1="328.5" x2="538" y2="328.5"/>
+                <line x1="524" y1="254.5" x2="538" y2="254.5"/>
+                <line x1="524" y1="180.5" x2="538" y2="180.5"/>
+              </g>
+              <g font-size="15" font-weight="700" fill="#4f8199">
+                <text x="542" y="332">35℃</text>
+                <text x="542" y="258">55℃</text>
+                <text x="542" y="184">75℃</text>
+              </g>
+            </g>
+
+            <g id="handG" opacity="0">
+              <text x="150" y="340" font-size="34">✋</text>
+            </g>
+            <text x="320" y="446" text-anchor="middle" font-size="18.5" fill="#7f9a89" id="heatMsg">点击「开始加热」，给袋子里的空气加热</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>操作</span><span style="color:var(--ink-2);font-size:15px;">加热到目标温度，再点「松开双手」</span></div>
+            <div class="btnrow">
+              <button class="btn heat" id="heatBtn">🔥 开始加热</button>
+              <button class="btn b" id="releaseBtn">✋ 松开双手</button>
+              <button class="btn ghost" id="heatReset">重置</button>
+            </div>
+            <div class="readout three">
+              <div class="it"><div class="k">袋内温度</div><div class="v o" id="tempVal">20℃</div></div>
+              <div class="it"><div class="k">袋子状态</div><div class="v" id="bagState">瘪的</div></div>
+              <div class="it"><div class="k">是否上升</div><div class="v b" id="riseState">没有</div></div>
+            </div>
+            <div class="hint" id="heatTip">点「开始加热」给袋子里的空气加热，加热到 <b>35℃</b>、<b>55℃</b>、<b>75℃</b> 左右时，点「✋ 松开双手」检验一次，看看袋子升不升得起来。</div>
+            <div class="hint" id="heatResult" style="display:none;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>记录单 · 袋子的变化</span>
+              <span style="font-size:15px;color:var(--ink-2);">日期：<input class="rin" id="recDate" style="width:120px;display:inline-block;padding:3px 7px;" placeholder="填日期"></span></div>
+            <table class="rec" id="heatTable">
+              <thead>
+                <tr><th>袋内温度</th><th>松开手后，袋子怎样了</th><th>是否上升</th></tr>
+              </thead>
+              <tbody>
+                <tr data-row="35"><td class="p">35℃</td><td class="d">—</td><td class="verdict">—</td></tr>
+                <tr data-row="55"><td class="p">55℃</td><td class="d">—</td><td class="verdict">—</td></tr>
+                <tr data-row="75"><td class="p">75℃</td><td class="d">—</td><td class="verdict">—</td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:10px;">
+              <div class="lbl" style="margin-bottom:6px;"><span>用手摸一摸袋子，有什么感觉？</span></div>
+              <textarea class="discovery" id="touchNote" placeholder="例如：袋子摸上去温温的／有点烫手，而且比刚才鼓了……"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4  探索③ 冷却下落
+       ============================================================ -->
+  <section class="page" data-page="3">
+    <div class="card">
+      <h2><span class="badge b">探索③</span>松开手以后，袋子又为什么落下来？</h2>
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 460" id="coolSvg">
+            <defs>
+              <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e2f0fa"/><stop offset="100%" stop-color="#f7fcfd"/>
+              </linearGradient>
+              <linearGradient id="cDesk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e4cdab"/><stop offset="100%" stop-color="#cfb28a"/>
+              </linearGradient>
+              <linearGradient id="cBag" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#dbe9f1" stop-opacity=".72"/>
+                <stop offset="38%" stop-color="#ffffff" stop-opacity=".6"/>
+                <stop offset="100%" stop-color="#cddfe9" stop-opacity=".72"/>
+              </linearGradient>
+              <linearGradient id="cLine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e0562b" stop-opacity=".05"/>
+                <stop offset="100%" stop-color="#e0562b" stop-opacity=".22"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="640" height="460" fill="url(#cSky)"/>
+            <!-- 高度刻度 -->
+            <g stroke="#cfe0e8" stroke-width="1.4" stroke-dasharray="5 6">
+              <line x1="80" y1="120" x2="126" y2="120"/>
+              <line x1="80" y1="200" x2="126" y2="200"/>
+              <line x1="80" y1="280" x2="126" y2="280"/>
+              <line x1="80" y1="360" x2="126" y2="360"/>
+            </g>
+            <g font-size="16.5" fill="#9bb4bf" text-anchor="start">
+              <text x="132" y="124">最高</text><text x="132" y="204">较高</text><text x="132" y="284">较低</text><text x="132" y="364">接近桌面</text>
+            </g>
+
+            <rect x="0" y="400" width="640" height="60" fill="url(#cDesk)"/>
+            <rect x="0" y="400" width="640" height="6" fill="#d9bd97"/>
+            <rect x="295" y="268" width="51" height="136" rx="5" fill="#cbbcdd" stroke="#9c88bb" stroke-width="1.4" opacity=".55"/>
+            <ellipse cx="320.5" cy="268" rx="25.5" ry="6.4" fill="#ded2ee" opacity=".6"/>
+
+            <!-- 袋子（顶部中心为本地原点，方便画顶部温度气泡） -->
+            <g id="coolBag" transform="translate(320,402) scale(0.68)">
+              <path d="M-92 0 C-101 -42 -95 -146 -74 -194 C-55 -236 -29 -248 0 -248 C29 -248 55 -236 74 -194 C95 -146 101 -42 92 0 Z"
+                    fill="url(#cBag)" stroke="#93b1c2" stroke-width="1.8"/>
+              <path d="M-58 0 C-64 -50 -60 -150 -46 -196" stroke="#ffffff" stroke-width="3.4" fill="none" opacity=".5" stroke-linecap="round"/>
+              <path d="M0 -244 C-18 -200 -24 -110 -24 0" stroke="#ffffff" stroke-width="2.6" fill="none" opacity=".34" stroke-linecap="round"/>
+              <g id="coolHot" opacity="0">
+                <ellipse cx="0" cy="-150" rx="66" ry="86" fill="#ffb04a" opacity=".18"/>
+              </g>
+            </g>
+
+            <!-- 温度曲线 -->
+            <g transform="translate(426,340)">
+              <rect x="-6" y="-106" width="206" height="116" rx="10" fill="#ffffff" stroke="#dfe8e2" stroke-width="1.2"/>
+              <path id="curveFill" d="" fill="url(#cLine)"/>
+              <path id="curveLine" d="" fill="none" stroke="#e0562b" stroke-width="2.4" stroke-linejoin="round"/>
+              <line x1="0" y1="0" x2="190" y2="0" stroke="#c9dbd0" stroke-width="1.4"/>
+              <line x1="0" y1="-5" x2="0" y2="4" stroke="#c9dbd0" stroke-width="1.4"/>
+              <text x="-2" y="-4" font-size="15" fill="#9bb4bf" text-anchor="end">0</text>
+              <text x="190" y="-4" font-size="15" fill="#9bb4bf" text-anchor="end">30 秒</text>
+              <text x="188" y="-96" font-size="16.5" fill="#b06a3a" font-weight="700" text-anchor="end">袋内温度</text>
+              <circle id="curveDot" cx="0" cy="0" r="5" fill="#fff" stroke="#e0562b" stroke-width="2.6"/>
+            </g>
+
+            <text x="320" y="446" text-anchor="middle" font-size="18.5" fill="#7f9a89" id="coolMsg">拖动下面的时间轴，看看袋子在空中发生了什么</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>时间轴（松手以后）</span><span id="tVal" style="color:var(--blue);">第 0 秒</span></div>
+            <input type="range" id="timeSlider" min="0" max="30" step="1" value="0">
+            <div class="btnrow" style="margin-top:10px;">
+              <button class="btn b" id="playCool">▶ 自动播放</button>
+              <button class="btn ghost" id="coolReset">回到第 0 秒</button>
+            </div>
+            <div class="readout three">
+              <div class="it"><div class="k">袋内温度</div><div class="v o" id="coolTemp">60℃</div></div>
+              <div class="it"><div class="k">袋子体积</div><div class="v" id="coolVol">饱满</div></div>
+              <div class="it"><div class="k">在空中停留</div><div class="v b" id="coolAir">0 秒</div></div>
+            </div>
+            <div class="hint" id="coolTip">袋子里装的是<b>热空气</b>。热空气比同体积的冷空气轻，所以袋子会上升。</div>
+            <div class="hint ok" id="coolResult" style="display:none;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>对比一下：起点温度不同</span></div>
+            <div class="btnrow">
+              <button class="btn ghost tstart" data-t="40">松手时 40℃</button>
+              <button class="btn ghost tstart" data-t="55">松手时 55℃</button>
+              <button class="btn ghost tstart" data-t="70">松手时 70℃</button>
+            </div>
+            <div class="hint" id="tstartTip">
+              选松手温度，再拖时间轴，比一比高度和停留时间。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5  研讨
+       ============================================================ -->
+  <section class="page" data-page="4">
+    <div class="card">
+      <h2><span class="badge">研讨</span>说一说，解释一下</h2>
+
+      <div class="qitem">
+        <div class="qhead">
+          <span class="qno">1</span>
+          <span class="qtxt">我们可以怎样解释热气球上升或下降的原因？怎样进一步检验我们的想法？</span>
+          <span class="caret">▼</span>
+        </div>
+        <div class="ans"><div class="inner">
+          <span class="tag">参考答案</span>
+          <b>上升：</b><b>热空气比同体积的冷空气轻</b>，被周围的冷空气托上去。<br>
+          <b>下降：</b>熄灭燃烧器，袋内空气变冷变重，托不住就落下来。<br>
+          <b>进一步检验：</b><br>
+          ① 换不同的加热时间，比谁升得高、停得久；<br>
+          ② 放到更冷的地方（冬天室外、空调房）再试一次；<br>
+          ③ 用"袋子鼓不鼓"间接说明空气的冷热变化。
+          <div class="hint" style="margin-top:10px;">本课只改变<b>袋内温度</b>这一个变量，就是在做<b>对比实验</b>。</div>
+        </div></div>
+      </div>
+
+      <div class="qitem">
+        <div class="qhead">
+          <span class="qno">2</span>
+          <span class="qtxt">怎样能让热气球在空中停留更长时间？</span>
+          <span class="caret">▼</span>
+        </div>
+        <div class="ans"><div class="inner">
+          <span class="tag">参考答案</span>
+          核心是<b>让袋内空气一直保持热</b>，同时<b>让气球更轻</b>：<br>
+          ① <b>持续加热</b>：冷了再烧，让袋内温度始终高于外界；<br>
+          ② <b>减少散热</b>：球皮更保温、更密封；<br>
+          ③ <b>减轻重量</b>：球皮、吊篮尽量轻；<br>
+          ④ <b>球更大</b>：容积越大，装的热空气越多；<br>
+          ⑤ <b>选对时机</b>：清晨、傍晚温差大，停得久；大风天不行。
+          <div class="hint" style="margin-top:10px;">本课能直接做到的只有①和② —— 加热更久、袋子更鼓，就停得更久。</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6  拓展 孔明灯
+       ============================================================ -->
+  <section class="page" data-page="5">
+    <div class="card">
+      <h2><span class="badge b">拓展</span>孔明灯为什么能在空中停很久？</h2>
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="lanternSvg">
+            <defs>
+              <linearGradient id="lNight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1b2b45"/><stop offset="58%" stop-color="#334b6b"/><stop offset="100%" stop-color="#4b6584"/>
+              </linearGradient>
+              <linearGradient id="lBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c8341f"/><stop offset="34%" stop-color="#e8552f"/><stop offset="70%" stop-color="#f0a23c"/><stop offset="100%" stop-color="#d1481f"/>
+              </linearGradient>
+              <radialGradient id="lFlame" cx="50%" cy="70%" r="60%">
+                <stop offset="0%" stop-color="#fff6c9"/><stop offset="44%" stop-color="#ffc240"/><stop offset="100%" stop-color="#f2692b"/>
+              </radialGradient>
+              <radialGradient id="lHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffb84a" stop-opacity=".5"/>
+                <stop offset="100%" stop-color="#ffb84a" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="640" height="400" fill="url(#lNight)"/>
+            <g fill="#ffffff">
+              <circle cx="72" cy="52" r="1.8" opacity=".85"/><circle cx="148" cy="34" r="1.4" opacity=".7"/>
+              <circle cx="238" cy="66" r="1.6" opacity=".75"/><circle cx="386" cy="40" r="1.5" opacity=".7"/>
+              <circle cx="486" cy="72" r="1.8" opacity=".8"/><circle cx="572" cy="38" r="1.4" opacity=".65"/>
+              <circle cx="596" cy="106" r="1.6" opacity=".7"/><circle cx="330" cy="26" r="1.3" opacity=".6"/>
+            </g>
+            <circle cx="118" cy="96" r="26" fill="#f7e9c0" opacity=".9"/>
+            <circle cx="126" cy="90" r="24" fill="#1b2b45" opacity=".55"/>
+            <!-- 地面 -->
+            <path d="M0 350 L120 320 L250 346 L390 314 L520 344 L640 318 L640 400 L0 400 Z" fill="#16233a"/>
+            <g fill="#f0c060" opacity=".7">
+              <rect x="150" y="354" width="6" height="10"/><rect x="196" y="360" width="6" height="10"/>
+              <rect x="440" y="356" width="6" height="10"/><rect x="492" y="350" width="6" height="10"/>
+            </g>
+
+            <g id="lanternG" transform="translate(320,300)">
+              <ellipse cx="0" cy="30" rx="76" ry="46" fill="url(#lHalo)"/>
+              <path d="M-52 0 C-52 -34 -34 -52 0 -52 C34 -52 52 -34 52 0 C52 30 34 40 0 40 C-34 40 -52 30 -52 0 Z"
+                    fill="url(#lBody)" stroke="#a82a16" stroke-width="1.6"/>
+              <path d="M-14 -50 C-20 -20 -22 10 -20 40" stroke="#ffd68a" stroke-width="2" fill="none" opacity=".45"/>
+              <path d="M14 -50 C20 -20 22 10 20 40" stroke="#ffd68a" stroke-width="2" fill="none" opacity=".45"/>
+              <ellipse cx="0" cy="40" rx="34" ry="9" fill="#a82a16" opacity=".85"/>
+              <ellipse cx="0" cy="40" rx="20" ry="6" fill="#6d1b0e"/>
+              <ellipse id="lanternFlame" cx="0" cy="34" rx="9" ry="14" fill="url(#lFlame)"/>
+            </g>
+            <g id="trailG"></g>
+            <text x="320" y="386" text-anchor="middle" font-size="18.5" fill="#9fb3c9" id="lanternMsg">调好燃料量，再点燃放飞</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>燃料量（决定能烧多久）</span><span id="fuelVal" style="color:var(--orange);">中</span></div>
+            <input type="range" id="fuelSlider" min="1" max="3" step="1" value="2">
+            <div class="btnrow" style="margin-top:10px;">
+              <button class="btn heat" id="lanternGo">🔥 点燃放飞</button>
+              <button class="btn ghost" id="lanternReset">重来</button>
+            </div>
+            <div class="readout">
+              <div class="it"><div class="k">升高高度</div><div class="v b" id="lanternAlt">0 m</div></div>
+              <div class="it"><div class="k">空中停留</div><div class="v o" id="lanternTime">0 秒</div></div>
+            </div>
+            <div class="hint" id="lanternTip">孔明灯里烧的是燃料，和热气球里的燃烧器是一个道理。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>孔明灯的资料</span></div>
+            <div class="kv"><span>又叫什么</span><b>天灯、许愿灯</b></div>
+            <div class="kv"><span>靠什么升空</span><b>灯内热空气</b></div>
+            <div class="kv"><span>为什么停得久</span><b>燃料一直在烧</b></div>
+            <div class="kv"><span>怎么落下来</span><b>燃料烧完 · 空气变冷</b></div>
+            <div class="hint ok" style="margin-top:10px;">
+              孔明灯停得久，是因为它<b>一直在加热</b>灯里的空气，让它始终比外面轻。
+            </div>
+          </div>
+
+          <div class="warnbox" style="margin-top:12px;">
+            <div class="wt"><span class="tri">⚠️</span>安全提醒</div>
+            孔明灯会随风飘落，落到哪里、火有没有熄灭都控制不了，存在火灾隐患。<br>
+            <b>校园、小区、山林边、机场附近都不能放飞。</b>本课只做实验袋，<b>不要真的放飞孔明灯</b>。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+
+  /* ================= 导航 ================= */
+  var nav = $('nav');
+  var navBtns = Array.prototype.slice.call(nav.querySelectorAll('button'));
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  function go(i){
+    navBtns.forEach(function(b,k){ b.classList.toggle('active', k===i); });
+    pages.forEach(function(p,k){ p.classList.toggle('show', k===i); });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  navBtns.forEach(function(b,i){ b.addEventListener('click', function(){ go(i); }); });
+  function markDone(i){ navBtns[i].classList.add('done'); }
+
+  /* ================= 1  聚焦 ================= */
+  (function(){
+    var balloon = $('fBalloon'), burner = $('fBurner'), altEl = $('altVal');
+    var tip = $('burnTip'), gTip = $('guessTip'), flame = $('fFlameEl');
+    var alt = 0, target = 0;
+
+    $('burnOn').addEventListener('click', function(){
+      burner.setAttribute('opacity','1');
+      target = 110;
+      tip.className = 'hint ok';
+      tip.innerHTML = '🔥 燃烧器点着了，球里的空气正在变热 —— 看，热气球<b>升上去</b>了！';
+      markDone(0);
+    });
+    $('burnOff').addEventListener('click', function(){
+      burner.setAttribute('opacity','0');
+      target = 0;
+      tip.className = 'hint warn';
+      tip.innerHTML = '燃烧器熄灭了，球里的空气慢慢变冷 —— 热气球又<b>落回地面</b>。';
+    });
+
+    setInterval(function(){
+      alt += (target - alt) * 0.07;
+      if(Math.abs(target - alt) < 0.4) alt = target;
+      balloon.setAttribute('transform', 'translate(320,' + (248 - alt).toFixed(1) + ') scale(0.72) translate(-320,-185)');
+      altEl.textContent = '离地 ' + Math.round(alt / 6) + ' m';
+    }, 30);
+
+    var ft = 0;
+    setInterval(function(){
+      ft += 0.28;
+      flame.setAttribute('ry', (19 + Math.sin(ft) * 2.6).toFixed(1));
+    }, 70);
+
+    document.querySelectorAll('.guess').forEach(function(b){
+      b.addEventListener('click', function(){
+        var g = +b.dataset.g;
+        gTip.style.display = 'block';
+        if(g === 0){
+          gTip.className = 'hint ok';
+          gTip.innerHTML = '✔ 你的猜想和科学家一致 —— 被加热的空气会变轻，把气球托上去。接着做完下面的实验，看看是不是这样。';
+        }else if(g === 1){
+          gTip.className = 'hint warn';
+          gTip.innerHTML = '再想想 —— 气球是封闭的，空气并没有跑出去。到底是什么在变化？做完实验再回来改一改你的猜想。';
+        }else{
+          gTip.className = 'hint warn';
+          gTip.innerHTML = '再想想 —— 实验是在没有风的教室里做的，热气球照样会升起来。真正的原因和"热"有关。';
+        }
+      });
+    });
+  })();
+
+  /* ================= 2  探索① 组装装置 ================= */
+  (function(){
+    var ORDER = ['candle','tube','bag'];
+    var CUE = [
+      '先点<b>蜡烛</b>，把它放到桌面上。',
+      '再把<b>纸筒</b>罩到蜡烛上。',
+      '最后用<b>塑料袋</b>罩住纸筒。'
+    ];
+    var MSG = ['桌面还空着','蜡烛放好了','纸筒罩住蜡烛了','塑料袋罩好了 —— 装置完成'];
+    var step = 0;
+    var tip = $('buildTip'), msg = $('buildMsg');
+
+    document.querySelectorAll('.matcard').forEach(function(c){
+      c.addEventListener('click', function(){
+        if(c.classList.contains('used')) return;
+        var m = c.dataset.mat, k = ORDER.indexOf(m);
+        if(k !== step){
+          tip.className = 'hint warn';
+          tip.innerHTML = '顺序不对哦 —— ' + CUE[step];
+          return;
+        }
+        c.classList.add('used');
+        if(m === 'candle'){ $('partCandle').setAttribute('opacity','1'); $('candleFlame').setAttribute('opacity','1'); }
+        if(m === 'tube'){ $('partTube').setAttribute('opacity','1'); }
+        if(m === 'bag'){ $('partBag').setAttribute('opacity','1'); }
+        step++;
+        msg.textContent = MSG[step];
+        if(step < 3){
+          tip.className = 'hint';
+          tip.innerHTML = CUE[step];
+        }else{
+          tip.className = 'hint ok';
+          tip.innerHTML = '✔ 装置装好了：蜡烛在纸筒里，塑料袋罩在外面。接下来到「探索②」，给袋中的空气加热。';
+          $('qTubePanel').style.display = 'block';
+          markDone(1);
+        }
+      });
+    });
+
+    $('showTubeAns').addEventListener('click', function(){
+      var a = $('tubeAns'), open = a.style.display !== 'none';
+      a.style.display = open ? 'none' : 'block';
+      this.textContent = open ? '看看老师怎么说' : '收起';
+    });
+  })();
+
+  /* ================= 3  探索② 加热升空 ================= */
+  (function(){
+    var bagG = $('bagG'), merc = $('merc'), bagHot = $('bagHot'), handG = $('handG');
+    var tempVal = $('tempVal'), bagState = $('bagState'), riseState = $('riseState');
+    var tip = $('heatTip'), result = $('heatResult'), msg = $('heatMsg');
+    var heatBtn = $('heatBtn'), glow = $('heatGlow'), flame = $('hFlameG');
+    var releaseBtn = $('releaseBtn');
+    /* 三个固定检验温度：把袋子加热到点上，再点「松开双手」检验 */
+    var MARKS = [35, 55, 75];
+    var recorded = {};       /* 已经填过的检验档；三档填满 → 蜡烛接管，自动演示反复升落 */
+    var temp = 20, heating = false, lit = false;
+    var riseY = 0, riseTarget = 0;
+    /* 空中状态：relT=离开手后经过的秒数，T0=离开手瞬间的温度 */
+    var relT = 0, T0 = 20, peaked = false, landed = false;
+    /* flying=正在空中；cycles=落回纸筒后被蜡烛重新加热、再次离开的次数（0=第一次松手） */
+    var flying = false, cycles = 0;
+    /* freeCycle=三档都检验完了，蜡烛一直烧着，袋子自己反复升落（收尾演示） */
+    var freeCycle = false;
+    /* 袋内温度降到 27℃ 左右，浮力就托不住袋子了（与探索③的"停留时间"同一口径） */
+    var LIFT = 27;
+    /* 45℃ 以上才托得起来；低于它松手，袋子只鼓一点、不会离开手 */
+    var LIFT_T = 45;
+
+    function allRecorded(){
+      return MARKS.every(function(m){ return recorded[m]; });
+    }
+
+    function verdict(t){
+      if(t < LIFT_T) return ['只鼓了一点，没有离开手','没有上升'];
+      if(t < 65) return ['慢慢升了起来','上升了'];
+      return ['很快升了起来','上升了'];
+    }
+    function stateName(t){
+      if(t < 30) return '瘪的';
+      if(t < 45) return '有点鼓';
+      if(t < 60) return '鼓起';
+      return '很饱满';
+    }
+    function render(){
+      var s = 0.68 + (temp - 20) / 60 * 0.20;
+      bagG.setAttribute('transform', 'translate(320,' + (402 - riseY).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
+      var h = Math.max(6, (temp - 20) / 60 * 222);
+      merc.setAttribute('height', h.toFixed(1));
+      merc.setAttribute('y', (384 - h).toFixed(1));
+      tempVal.textContent = Math.round(temp) + '℃';
+      bagState.textContent = stateName(temp);
+      bagHot.setAttribute('opacity', clamp((temp - 35) / 40, 0, 1).toFixed(2));
+      glow.setAttribute('opacity', lit ? '1' : '0');
+      handG.setAttribute('opacity', (!flying && heating) ? '1' : '0');
+      /* 蜡烛点着以后一直燃着（袋子飞走了，蜡烛还留在桌面上烧） */
+      flame.setAttribute('opacity', lit ? '1' : '0');
+    }
+    /* 手动松手时，温度落在哪一档就记到哪一行 */
+    function nearestMark(t){
+      var best = MARKS[0], bd = Infinity;
+      MARKS.forEach(function(m){ var d = Math.abs(t - m); if(d < bd){ bd = d; best = m; } });
+      return best;
+    }
+    /* 记录一行：行标题固定写检验温度 m；判定按实际温度 t 来（松手温度可能不在整档上） */
+    function recordRow(m, t){
+      if(t === undefined) t = m;
+      var v = verdict(t);
+      var row = $('heatTable').querySelector('tbody tr[data-row="' + m + '"]');
+      if(row){
+        row.classList.add('filled');
+        row.querySelector('.p').textContent = m + '℃';
+        row.querySelector('.d').textContent = v[0];
+        row.querySelector('.verdict').textContent = v[1];
+      }
+      recorded[m] = true;
+      markDone(2);
+    }
+
+    /* 离开手（或离开热源）起飞：峰值高度 = (起飞温度 − 27℃) × 5.2，与探索③同一公式 */
+    function takeOff(t, auto){
+      T0 = t; relT = 0; peaked = false; landed = false;
+      flying = true;
+      cycles = auto ? cycles + 1 : 0;
+      riseTarget = clamp((t - LIFT) * 5.2, 0, 168);
+      riseState.textContent = '上升中…';
+      msg.textContent = auto ? '空气重新被加热，袋子又升起来了' : '袋子离开手，正在上升';
+      /* 袋子在空中，两个按钮这会儿都不起作用 —— 置灰，落回纸筒就恢复 */
+      heatBtn.disabled = true;
+      heatBtn.classList.remove('holding');
+      if(!freeCycle) heatBtn.innerHTML = '✈ 袋子在空中…';
+      releaseBtn.disabled = true;
+      tip.className = 'hint ok';
+      tip.innerHTML = '松手时袋内 ' + Math.round(t) + '℃ —— 袋子里的空气比外面轻，被托着往上升。' +
+        '但蜡烛留在了纸筒里，袋里的空气不会再被加热，它正在慢慢变冷，注意看温度计。';
+    }
+
+    heatBtn.addEventListener('click', function(e){
+      if(flying || freeCycle) return;      /* 在空中 / 已进入自动演示，按钮不再起作用 */
+      e.preventDefault();
+      heating = !heating;
+      if(heating){
+        lit = true;
+        heatBtn.classList.add('holding');
+        heatBtn.innerHTML = '⏸ 停止加热';
+        tip.className = 'hint ok';
+        tip.innerHTML = '🔥 正在加热袋中的空气……注意看温度计的水银柱，袋子也在慢慢鼓起来。' +
+          '加热到目标温度后，点「✋ 松开双手」检验一次；再点一下按钮就停止加热。';
+        if(riseState.textContent === '落回桌面') riseState.textContent = '重新加热中…';
+        else if(riseState.textContent === '没有') msg.textContent = '正在加热袋中的空气……';
+        result.style.display = 'none';
+      }else{
+        heatBtn.classList.remove('holding');
+        heatBtn.innerHTML = '🔥 开始加热';
+        tip.className = 'hint';
+        tip.innerHTML = '停止了加热。袋子里的空气会开始变冷哦 —— 想继续看下一种温度，就再点「开始加热」。';
+      }
+    });
+
+    /* 只有点这个按钮，袋子才会离开手 —— 不会自己飞 */
+    releaseBtn.addEventListener('click', function(e){
+      if(flying || freeCycle) return;
+      e.preventDefault();
+      var t = temp;
+      recordRow(nearestMark(t), t);
+      result.style.display = 'block';
+      if(t < LIFT_T){
+        riseState.textContent = '没有';
+        result.className = 'hint warn';
+        result.innerHTML = '松开双手试了一次 —— 袋内只有 <b>' + Math.round(t) + '℃</b>，还热得不够：' +
+          '袋子<b>只鼓了一点，没有离开手</b>，和外面的冷空气差不多重，托不起来。' +
+          '继续加热，热到 <b>45℃ 以上</b>再松手，袋子才会升起来。';
+        msg.textContent = Math.round(t) + '℃：袋子没升起来 —— 温度还不够';
+      }else{
+        result.className = 'hint ok';
+        result.innerHTML = '松开双手试了一次 —— 袋内 <b>' + Math.round(t) + '℃</b>，' +
+          '袋子里的空气比外面轻，被托着升了起来！';
+        takeOff(t, false);
+      }
+    });
+
+    $('heatReset').addEventListener('click', function(){
+      temp = 20; heating = false; lit = false;
+      riseY = 0; riseTarget = 0;
+      relT = 0; T0 = 20; peaked = false; landed = false;
+      flying = false; cycles = 0; freeCycle = false; recorded = {};
+      heatBtn.disabled = false;
+      heatBtn.classList.remove('holding');
+      heatBtn.innerHTML = '🔥 开始加热';
+      releaseBtn.disabled = false;
+      releaseBtn.innerHTML = '✋ 松开双手';
+      riseState.textContent = '没有';
+      result.style.display = 'none';
+      tip.className = 'hint';
+      tip.innerHTML = '点「开始加热」给袋子里的空气加热，加热到 <b>35℃</b>、<b>55℃</b>、<b>75℃</b> 左右时，点「✋ 松开双手」检验一次，看看袋子升不升得起来。';
+      msg.textContent = '点击「开始加热」，给袋子里的空气加热';
+      $('heatTable').querySelectorAll('tbody tr').forEach(function(tr){
+        tr.classList.remove('filled');
+        tr.querySelector('.p').textContent = tr.getAttribute('data-row') + '℃';
+        tr.querySelector('.d').textContent = '—';
+        tr.querySelector('.verdict').textContent = '—';
+      });
+      render();
+    });
+
+    var T_PEAK = 4;          /* 离开手后约 4 秒升到最高点 */
+    var b = 1;               /* 浮力系数：(袋内温度 − 27) / (T0 − 27)，1 → 0 */
+    setInterval(function(){
+      if(flying){
+        /* 在空中：袋子离开热源，袋内空气按指数规律冷却（τ=10s，与探索③同一规律） */
+        relT += 0.04;
+        temp = 20 + (T0 - 20) * Math.exp(-relT / 10);
+        /* 浮力∝（袋内温度 − 27℃）：温度一直降，浮力一直小，袋子升到最高点后匀速回落 */
+        b = Math.max(0, (temp - LIFT) / (T0 - LIFT));
+        if(relT <= T_PEAK){
+          riseY = riseTarget * (1 - Math.exp(-relT / 1.8)) / (1 - Math.exp(-T_PEAK / 1.8));
+        }else{
+          var bp = Math.max(0.02, (20 + (T0 - 20) * Math.exp(-T_PEAK / 10) - LIFT) / (T0 - LIFT));
+          riseY = riseTarget * Math.max(0, b / bp);
+        }
+        if(!peaked && relT >= T_PEAK){
+          peaked = true;
+          riseState.textContent = '升到最高点';
+          result.style.display = 'block';
+          result.className = 'hint ok';
+          result.innerHTML = cycles === 0
+            ? '✔ 袋子<b>升起来了</b>！袋里装的是热空气，热空气比同体积的冷空气轻，所以被托着上升。' +
+              '再看温度计 —— 离开手以后没有再加热，袋里的空气正在慢慢变冷。'
+            : '✔ 袋子落回纸筒上以后，被蜡烛<b>重新加热</b>，温度升过 45℃，袋子<b>又升起来了</b>！' +
+              '这一次升得比第一次低，因为它只热到 45℃ 就离开了热源。';
+          msg.textContent = cycles === 0 ? '袋子升到最高点，空气正在变冷' : '又被加热了 —— 袋子再次升空';
+        }
+        /* 一路冷到 27℃，浮力没了 → 落回纸筒 */
+        if(!landed && relT > T_PEAK && b <= 0.004){
+          landed = true; flying = false; riseY = 0;
+          riseState.textContent = '落回桌面';
+          result.style.display = 'block';
+          result.className = 'hint ok';
+          if(freeCycle){
+            result.innerHTML = '✔ 又落下来了 —— 冷到约 <b>27℃</b> 托不住，加热过 45℃ 又升起来，' +
+              '袋子就这样一级一级地升升降降。';
+            msg.textContent = '袋子又落回纸筒，等下一次被加热';
+          }else if(allRecorded()){
+            result.innerHTML = '✔ 三档都检验完了！袋子落回纸筒上，蜡烛还在烧着 —— 盯着温度计，它马上又会升起来。';
+            msg.textContent = '三档检验完成，袋子将被重新加热';
+          }else{
+            heating = false;
+            heatBtn.disabled = false;
+            heatBtn.classList.remove('holding');
+            heatBtn.innerHTML = '🔥 开始加热';
+            releaseBtn.disabled = false;
+            result.innerHTML = '袋里的空气一路冷到约 <b>27℃</b>，和外面的空气差不多重了，托不住袋子，它就落回纸筒。' +
+              '蜡烛还留在里面烧着 —— 想继续检验，点「开始加热」把温度加热到下一档，再点「✋ 松开双手」。';
+            msg.textContent = '空气变冷，袋子落回纸筒';
+          }
+        }
+      }else{
+        /* 在地面上：手托着袋子加热，点「松开双手」才离开；三档都检验完后，交给蜡烛自动演示反复升落 */
+        if(!freeCycle && allRecorded()){
+          freeCycle = true;
+          heating = false;
+          heatBtn.disabled = true;
+          heatBtn.classList.remove('holding');
+          heatBtn.innerHTML = '✔ 检验完成';
+          releaseBtn.disabled = true;
+          releaseBtn.innerHTML = '✔ 检验完成';
+          result.style.display = 'block';
+          result.className = 'hint ok';
+          result.innerHTML = '✔ 三档都检验完了！注意：只要蜡烛还在烧，袋子就会这样<b>一次又一次</b>升上去、落下来：' +
+            '空气冷了托不住，加热够了又升起来。想让热气球一直停在空中，就得像热气球那样<b>不停地加热</b>。' +
+            '（想量一量温度和停留时间的关系？到「探索③」拖一拖时间轴。）';
+          msg.textContent = '只要蜡烛还烧着，袋子就这样升升降降';
+        }
+        var onHeat = heating || freeCycle;
+        if(onHeat) temp = Math.min(80, temp + 0.26);
+        else temp = Math.max(20, temp - 0.13);
+
+        if(freeCycle && temp >= LIFT_T){
+          /* 三档检验之后的收尾演示：蜡烛托着袋子自动升落 */
+          result.style.display = 'block';
+          result.className = 'hint ok';
+          result.innerHTML = '看温度计 —— 袋子落回纸筒上以后，蜡烛一直在加热袋里的空气。' +
+            '温度升过 <b>45℃</b>，浮力又够了，袋子<b>又升起来了</b>！';
+          takeOff(temp, true);
+        }
+      }
+      render();
+    }, 40);
+
+    render();
+  })();
+
+  /* ================= 4  探索③ 冷却下落 ================= */
+  (function(){
+    var bag = $('coolBag'), hot = $('coolHot'), slider = $('timeSlider');
+    var tempEl = $('coolTemp'), volEl = $('coolVol'), airEl = $('coolAir'), tVal = $('tVal');
+    var line = $('curveLine'), fill = $('curveFill'), dot = $('curveDot');
+    var tip = $('coolTip'), result = $('coolResult'), msg = $('coolMsg');
+    var W = 190, H = 92;
+    var T0 = 60, playing = false, timer = null;
+    /* 与探索②完全同一套模型：LIFT=浮力阈值，LIFT_T=松手起飞门槛，T_PEAK=升到最高点用时 */
+    var LIFT = 27, LIFT_T = 45, T_PEAK = 4;
+
+    function tempAt(t){ return 20 + (T0 - 20) * Math.exp(-t / 10); }
+    function canLift(){ return T0 >= LIFT_T; }
+    function peakH(){ return canLift() ? clamp((T0 - LIFT) * 5.2, 0, 168) : 0; }
+    function riseAt(t){
+      var p = peakH();
+      if(p <= 0) return 0;
+      if(t <= T_PEAK){
+        return p * (1 - Math.exp(-t / 1.8)) / (1 - Math.exp(-T_PEAK / 1.8));
+      }
+      var b  = Math.max(0, (tempAt(t) - LIFT) / (T0 - LIFT));
+      var bp = Math.max(0.02, (tempAt(T_PEAK) - LIFT) / (T0 - LIFT));
+      return p * Math.max(0, b / bp);
+    }
+    /* 空中停留时间 = 温度冷到 27℃ 所需要的时间 */
+    function stayTotal(){
+      return canLift() ? 10 * Math.log((T0 - 20) / (LIFT - 20)) : 0;
+    }
+    function drawCurve(){
+      var pts = [];
+      for(var t = 0; t <= 30; t++){
+        pts.push([(t / 30 * W).toFixed(1), (-((tempAt(t) - 20) / 60) * H).toFixed(1)]);
+      }
+      var d = 'M' + pts.map(function(p){ return p[0] + ',' + p[1]; }).join(' L');
+      line.setAttribute('d', d);
+      fill.setAttribute('d', d + ' L' + W + ',0 Z');
+    }
+    function apply(t){
+      var temp = tempAt(t), rise = riseAt(t);
+      var s = 0.68 + (temp - 20) / 60 * 0.20;
+      bag.setAttribute('transform', 'translate(320,' + (402 - rise).toFixed(1) + ') scale(' + s.toFixed(3) + ')');
+      hot.setAttribute('opacity', clamp((temp - 35) / 40, 0, 1).toFixed(2));
+      tempEl.textContent = Math.round(temp) + '℃';
+      volEl.textContent = temp < 30 ? '瘪了' : (temp < 45 ? '有点鼓' : (temp < 60 ? '鼓起' : '饱满'));
+      tVal.textContent = '第 ' + t + ' 秒';
+      var stay = stayTotal();
+      airEl.textContent = (stay > 0 ? stay.toFixed(0) : '0') + ' 秒';
+      dot.setAttribute('cx', (t / 30 * W).toFixed(1));
+      dot.setAttribute('cy', (-((temp - 20) / 60) * H).toFixed(1));
+      if(!canLift()){
+        result.style.display = 'block';
+        result.className = 'hint warn';
+        result.innerHTML = '松手时只有 <b>' + T0 + '℃</b>，比外面的空气热得还不够，托不起袋子 —— ' +
+          '袋子一直放在桌面上，根本没有升起来，停留 <b>0 秒</b>。加热到 <b>45℃ 以上</b>再松手，袋子才会升起来。';
+        msg.textContent = '温度不够，袋子没有升起来';
+        return;
+      }
+      if(t >= 30 || (stay > 0 && t >= stay)){
+        result.style.display = 'block';
+        result.className = 'hint ok';
+        result.innerHTML = '✔ 袋子里的空气<b>慢慢变冷变重</b>，冷到约 27℃ 就托不住袋子了，袋子落回桌面。' +
+          '松手时 ' + T0 + '℃，一共在空中停了约 <b>' + stay.toFixed(0) + ' 秒</b>。' +
+          '（这里只看松手后的那一次；像探索②里落回纸筒上被重新加热，它还会再升起来。）';
+        msg.textContent = '袋子落回了桌面';
+      }
+    }
+    function stopPlay(){ playing = false; if(timer){ clearInterval(timer); timer = null; } }
+
+    slider.addEventListener('input', function(){
+      stopPlay();
+      apply(+slider.value);
+      markDone(3);
+    });
+    $('playCool').addEventListener('click', function(){
+      if(playing) return;
+      playing = true;
+      var t = 0;
+      slider.value = 0; apply(0); markDone(3);
+      timer = setInterval(function(){
+        t++;
+        if(t > 30){ stopPlay(); return; }
+        slider.value = t; apply(t);
+      }, 300);
+    });
+    $('coolReset').addEventListener('click', function(){
+      stopPlay(); slider.value = 0;
+      result.style.display = 'none';
+      apply(0);
+    });
+    document.querySelectorAll('.tstart').forEach(function(b){
+      b.addEventListener('click', function(){
+        T0 = +b.dataset.t;
+        document.querySelectorAll('.tstart').forEach(function(x){ x.className = 'btn ghost tstart'; });
+        b.className = 'btn tstart';
+        stopPlay(); slider.value = 0;
+        result.style.display = 'none';
+        drawCurve(); apply(0);
+        tip.className = 'hint';
+        tip.innerHTML = canLift()
+          ? '松手时袋内 <b>' + T0 + '℃</b>。拖时间轴或点「自动播放」，看看袋子最高升到哪、一共停多久。'
+          : '松手时袋内只有 <b>' + T0 + '℃</b>，比外面的空气热得不够 —— 看看袋子升起来了没有？';
+      });
+    });
+
+    document.querySelectorAll('.tstart')[1].click();
+    drawCurve(); apply(0);
+    result.style.display = 'none';
+  })();
+
+  /* ================= 5  研讨 ================= */
+  document.querySelectorAll('.qitem .qhead').forEach(function(h){
+    h.addEventListener('click', function(){
+      h.parentNode.classList.toggle('open');
+      markDone(4);
+    });
+  });
+
+  /* ================= 6  拓展 孔明灯 ================= */
+  (function(){
+    var g = $('lanternG'), altEl = $('lanternAlt'), timeEl = $('lanternTime');
+    var fuel = $('fuelSlider'), fuelVal = $('fuelVal'), tip = $('lanternTip'), msg = $('lanternMsg');
+    var flame = $('lanternFlame');
+    var FUEL = { 1:{n:'少', maxT:45, burn:4}, 2:{n:'中', maxT:58, burn:8}, 3:{n:'多', maxT:72, burn:12} };
+    var flying = false, timer = null, t = 0;
+
+    fuel.addEventListener('input', function(){
+      fuelVal.textContent = FUEL[+fuel.value].n;
+    });
+    // 用自累加计时 + setInterval 驱动：requestAnimationFrame 在标签页不可见时会被浏览器
+    // 节流甚至暂停，动画会卡住不动；setInterval 稳定得多，也更方便做无头验证。
+    function tick(){
+      t += 0.06;
+      var f = FUEL[+fuel.value];
+      var temp;
+      if(t < 2.5) temp = 20 + (f.maxT - 20) * (t / 2.5);
+      else if(t < 2.5 + f.burn) temp = f.maxT;
+      else temp = 20 + (f.maxT - 20) * Math.exp(-(t - 2.5 - f.burn) / 6);
+      var alt = clamp((temp - 26) * 5.5, 0, 230);
+      g.setAttribute('transform', 'translate(320,' + (300 - alt).toFixed(1) + ')');
+      flame.setAttribute('ry', (14 * (0.5 + 0.5 * clamp((temp - 20) / 52, 0, 1))).toFixed(1));
+      altEl.textContent = Math.round(alt / 8) + ' m';
+      timeEl.textContent = t.toFixed(0) + ' 秒';
+      if(t > 4 && alt <= 0.8){
+        flying = false;
+        clearInterval(timer); timer = null;
+        msg.textContent = '燃料烧完了，灯里的空气变冷，孔明灯落了下来';
+        tip.className = 'hint ok';
+        tip.innerHTML = '✔ 这盏孔明灯在空中停了约 <b>' + t.toFixed(0) + ' 秒</b>。燃料越多，能烧的时间越长，' +
+          '灯里的空气保持热的时间就越久，停留时间也就越长。';
+        markDone(5);
+      }
+    }
+    $('lanternGo').addEventListener('click', function(){
+      if(flying) return;
+      flying = true; t = 0;
+      tip.className = 'hint';
+      tip.innerHTML = '🔥 点燃了！灯里的空气正在变热，孔明灯慢慢鼓起来……';
+      msg.textContent = '孔明灯正在升空';
+      timer = setInterval(tick, 60);
+    });
+    $('lanternReset').addEventListener('click', function(){
+      flying = false; t = 0;
+      if(timer){ clearInterval(timer); timer = null; }
+      g.setAttribute('transform', 'translate(320,300)');
+      flame.setAttribute('ry', '14');
+      altEl.textContent = '0 m';
+      timeEl.textContent = '0 秒';
+      tip.className = 'hint';
+      tip.innerHTML = '孔明灯里烧的是燃料，和热气球里的燃烧器是一个道理。';
+      msg.textContent = '调好燃料量，再点燃放飞';
+    });
+  })();
+
+  go(0);
+})();
+</script>
+</body>
+</html>

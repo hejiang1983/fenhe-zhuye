@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口腔里的消化 · 四年级科学互动课件</title>
+<style>
+  :root{
+    --green:#2e7d32;
+    --green-2:#4caf50;
+    --green-soft:#e8f5e9;
+    --orange:#ef6c33;
+    --orange-soft:#fff1e8;
+    --blue:#2f7fd1;
+    --blue-soft:#e8f2fd;
+    --red:#d64533;
+    --red-soft:#fdeceb;
+    --ink:#20302a;
+    --ink-2:#5b6b64;
+    --line:#dfe8e2;
+    --card:#ffffff;
+    --bg:#f4f8fb;
+    --radius:18px;
+    --shadow:0 6px 22px rgba(30,60,90,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 10% -10%, #e6f0fb 0%, rgba(230,240,251,0) 62%),
+      radial-gradient(900px 480px at 94% 4%, #fdeee2 0%, rgba(253,238,226,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{max-width:1340px;margin:0 auto;padding:20px 20px 58px;}
+  @media(min-width:1500px){.wrap{max-width:1580px;}}
+  @media(min-width:1920px){.wrap{max-width:1800px;}}
+
+  header.top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#2464a8,#2f7fd1 55%,#59b0e8);
+    color:#fff;border-radius:22px;padding:18px 24px;
+    box-shadow:0 10px 26px rgba(36,100,168,.24);
+  }
+  .unit-no{
+    width:56px;height:56px;flex:none;border-radius:16px;
+    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;line-height:1;
+  }
+  .top h1{margin:0;font-size:26px;letter-spacing:1px;}
+  .top p{margin:4px 0 0;font-size:16px;opacity:.92;letter-spacing:.3px;}
+  .top .spacer{flex:1;}
+  .top .pill{background:rgba(255,255,255,.22);color:#fff;font-weight:700;}
+
+  nav.steps{
+    display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;
+    box-shadow:var(--shadow);
+  }
+  nav.steps button{
+    flex:1 1 128px;border:0;background:transparent;color:var(--ink-2);
+    font-family:inherit;font-size:16.5px;font-weight:700;
+    padding:13px 8px;border-radius:12px;cursor:pointer;
+    transition:.18s;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  nav.steps button .dot{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:#eef3ef;color:#8a9a92;font-size:15px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  nav.steps button:hover{background:#f2f8fd;color:var(--blue);}
+  nav.steps button.active{background:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(47,127,209,.28);}
+  nav.steps button.active .dot{background:rgba(255,255,255,.28);color:#fff;}
+  nav.steps button.done .dot{background:var(--orange);color:#fff;}
+
+  section.page{display:none;}
+  section.page.show{display:block;animation:fade .34s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .card h2{
+    margin:0 0 14px;font-size:22px;display:flex;align-items:center;gap:10px;
+    color:var(--blue);flex-wrap:wrap;
+  }
+  .card h2 .badge{
+    font-size:15px;font-weight:800;color:#fff;background:var(--blue);
+    border-radius:8px;padding:4px 11px;letter-spacing:.5px;flex:none;
+  }
+  .card h2 .badge.o{background:var(--orange);}
+  .card h2 .badge.g{background:var(--green);}
+  .card h2 .pill{margin-left:auto;}
+
+  .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start;}
+  .grid2.eq{grid-template-columns:1fr 1fr;}
+  @media(max-width:920px){.grid2{grid-template-columns:1fr;}}
+
+  .stage{
+    background:linear-gradient(180deg,#fbfdfe,#eef6fb);
+    border:1px solid var(--line);border-radius:14px;padding:6px;
+  }
+  .stage svg{display:block;width:100%;height:auto;}
+  .stage .hint{margin:8px 2px 4px;}
+
+  .panel{background:#f7fbfe;border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .panel + .panel{margin-top:12px;}
+  .panel .lbl{font-size:15.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+
+  button.btn{
+    font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:12px;
+    padding:13px 20px;cursor:pointer;transition:.16s;color:#fff;background:var(--blue);
+    box-shadow:0 4px 12px rgba(47,127,209,.24);
+  }
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(47,127,209,.3);}
+  button.btn:active{transform:translateY(0);}
+  button.btn:disabled{background:#c9d5cd;box-shadow:none;cursor:not-allowed;transform:none;}
+  button.btn.o{background:var(--orange);box-shadow:0 4px 12px rgba(239,108,51,.26);}
+  button.btn.g{background:var(--green);box-shadow:0 4px 12px rgba(46,125,50,.24);}
+  button.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid #bdd8ee;box-shadow:none;}
+  button.btn.ghost:hover{background:#f2f8fd;}
+  button.btn.o:disabled,button.btn.g:disabled{background:#c9d5cd;background-image:none;color:#fff;box-shadow:none;cursor:not-allowed;transform:none;}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .readout.three{grid-template-columns:1fr 1fr 1fr;}
+  @media(max-width:920px){.readout.three{grid-template-columns:1fr 1fr;}}
+  .readout .it{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:center;}
+  .readout .it .k{font-size:15px;color:var(--ink-2);}
+  .readout .it .v{font-size:22px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;}
+  .readout .it .v.o{color:var(--orange);}
+  .readout .it .v.g{color:var(--green);}
+  .readout .it .v.txt{font-size:17px;}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;
+    background:linear-gradient(90deg,#cfdced,#eef3f8);outline:none;cursor:pointer;margin-top:4px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:4px solid var(--orange);cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+
+  .hint{
+    border-radius:12px;padding:12px 15px;font-size:16px;margin-top:12px;
+    background:var(--blue-soft);border-left:4px solid var(--blue);color:#1d5488;
+  }
+  .hint.ok{background:var(--green-soft);border-left-color:var(--green);color:#256b2a;}
+  .hint.warn{background:var(--orange-soft);border-left-color:var(--orange);color:#a8481a;}
+  .hint.bad{background:var(--red-soft);border-left-color:var(--red);color:#a33122;}
+
+  .qitem{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;background:#fff;}
+  .qitem .qhead{
+    display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer;
+    background:#f7fbfe;transition:.16s;
+  }
+  .qitem .qhead:hover{background:#eef6fd;}
+  .qitem .qno{
+    width:26px;height:26px;flex:none;border-radius:50%;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-top:2px;
+  }
+  .qitem .qtxt{flex:1;font-size:18px;font-weight:700;}
+  .qitem .caret{color:#9db3c5;font-size:15px;margin-top:4px;transition:.24s;}
+  .qitem.open .caret{transform:rotate(180deg);}
+  .qitem .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#f6fbfd;border-top:0 solid var(--line);}
+  .qitem.open .ans{max-height:900px;border-top:1px solid var(--line);}
+  .qitem .ans .inner{padding:14px 18px 18px 54px;font-size:16.5px;line-height:1.75;color:#26485f;}
+  .qitem .ans .inner b{color:var(--blue);}
+
+  .pill{
+    display:inline-block;font-size:15px;font-weight:700;padding:5px 13px;border-radius:999px;
+    background:var(--blue-soft);color:#1d5488;margin:0 6px 6px 0;
+  }
+  .pill.o{background:var(--orange-soft);color:#a8481a;}
+  .pill.g{background:var(--green-soft);color:#2b7030;}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{
+    font-family:inherit;font-size:16.5px;font-weight:700;border:1.5px solid #cddce6;background:#fff;
+    color:var(--ink-2);border-radius:999px;padding:9px 16px;cursor:pointer;transition:.16s;
+  }
+  .chip:hover{border-color:var(--blue);color:var(--blue);}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(47,127,209,.24);}
+  .chip.small{font-size:15.5px;padding:6px 13px;}
+  .chip.good{background:var(--green);border-color:var(--green);color:#fff;}
+  .chip.bad{border-color:var(--red);background:var(--red-soft);color:var(--red);}
+  .chip.shake{animation:shake .34s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}
+  }
+
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:16px;}
+  .kv:last-child{border-bottom:0;}
+  .kv b{color:var(--blue);flex:none;}
+
+  .rec{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px;table-layout:fixed;}
+  .rec th,.rec td{border:1px solid #cddce6;padding:10px 11px;text-align:left;vertical-align:top;word-break:break-word;}
+  .rec th{background:#eaf4fd;color:#1d5488;font-weight:700;font-size:15.5px;text-align:center;}
+  .rec td{min-height:64px;font-size:15.5px;line-height:1.7;color:var(--ink-2);}
+  .rec td.filled{background:#f7fbff;color:var(--ink);font-weight:600;}
+
+  /* 呼吸器官可点区域 */
+  .org{cursor:pointer;}
+  .org .shape{transition:fill .2s,stroke .2s;}
+  .org .lead{stroke:#c3d3df;stroke-width:2;stroke-dasharray:4 4;transition:stroke .2s;}
+  .org .orglabel{font-size:16px;font-weight:700;fill:#8496a3;transition:fill .2s;}
+  .org.on .lead{stroke:var(--blue);stroke-dasharray:none;}
+  .org.on .orglabel{fill:var(--blue);}
+  .org.dim{opacity:.94;}
+  /* 纯展示的问答卡（不可点，别让它看着像能点） */
+  .qitem.static .qhead{cursor:default;}
+  .qitem.static .qhead:hover{background:#f7fbfe;}
+
+  footer.foot{text-align:center;color:#93a3b0;font-size:15px;margin-top:26px;}
+
+  /* ===== 2.5《口腔里的消化》追加 ===== */
+  /* 探索② 牙齿点选 */
+  .tooth{cursor:pointer;}
+  .tooth .shape{transition:fill .2s,stroke .2s;}
+  /* 探索① 咀嚼：两排牙齿整体开合，馒头跟着缩放 */
+  #upG,#loG,#bigG{transform-box:view-box;}
+  #upG{transform-origin:320px 96px;}
+  #loG{transform-origin:320px 302px;}
+  #bigG{transform-origin:320px 200px;}
+  .chip.tl{font-size:16px;}
+  .taste{font-size:16px;font-weight:800;fill:#ef6c33;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="unit-no">5</div>
+    <div>
+      <h1>口腔里的消化</h1>
+      <p>四年级科学 · 第二单元 呼吸与消化</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill">细嚼慢咽 · 好消化</span>
+  </header>
+
+  <nav class="steps" id="nav">
+    <button data-go="0"><span class="dot">1</span>聚焦</button>
+    <button data-go="1"><span class="dot">2</span>探索① 咀嚼馒头</button>
+    <button data-go="2"><span class="dot">3</span>探索② 观察牙齿</button>
+    <button data-go="3"><span class="dot">4</span>探索③ 舌和唾液</button>
+    <button data-go="4"><span class="dot">5</span>研讨</button>
+    <button data-go="5"><span class="dot">6</span>拓展 护牙</button>
+  </nav>
+
+  <!-- ==================== 1 聚焦 ==================== -->
+  <section class="page show" data-page="0">
+    <div class="card">
+      <h2><span class="badge g">聚焦</span>吃馒头时，嘴里发生了什么？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="focusSvg">
+            <defs>
+              <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eaf3fa"/>
+              </linearGradient>
+              <radialGradient id="fskin" cx="34%" cy="28%" r="80%">
+                <stop offset="0%" stop-color="#fff3e6"/><stop offset="100%" stop-color="#f7dcbf"/>
+              </radialGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#fbg)"/>
+
+            <text x="24" y="38" font-size="16" font-weight="700" fill="#5b6b64">吃得太急会噎住</text>
+            <path d="M122 48 L192 212" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="404" y="38" font-size="16" font-weight="700" fill="#5b6b64">为什么越嚼越甜？</text>
+            <path d="M466 50 L382 216" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+
+            <ellipse cx="240" cy="185" rx="108" ry="128" fill="url(#fskin)" stroke="#e6bb99" stroke-width="2.8"/>
+            <path d="M142 130 A108 128 0 0 1 338 130 Z" fill="#4a3a2e"/>
+            <circle cx="206" cy="178" r="8" fill="#3a2b22"/>
+            <circle cx="274" cy="178" r="8" fill="#3a2b22"/>
+            <path d="M190 160 Q206 152 222 160" stroke="#4a3a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M258 160 Q274 152 290 160" stroke="#4a3a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+            <ellipse cx="240" cy="252" rx="48" ry="32" fill="#8a4a4a" stroke="#c98a8a" stroke-width="2.4"/>
+            <path d="M200 234 Q240 252 280 234" stroke="#fffdf8" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <ellipse cx="240" cy="272" rx="28" ry="12" fill="#e08a92"/>
+
+            <circle cx="404" cy="252" r="36" fill="#f7ecd6" stroke="#ddc9a6" stroke-width="2.6"/>
+            <circle cx="392" cy="238" r="3.4" fill="#e6d2ae"/>
+            <circle cx="414" cy="252" r="3.4" fill="#e6d2ae"/>
+            <circle cx="398" cy="268" r="3.4" fill="#e6d2ae"/>
+            <path d="M362 252 L308 252 M320 246 L306 252 L320 258"
+                  stroke="#2f7fd1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="404" y="308" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">一小块干馒头</text>
+          </svg>
+          <div class="hint" id="focusTip">先猜一猜：食物在嘴里会变成什么样？</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>带着这两个问题去探索</span></div>
+            <div class="qitem" id="fq1">
+              <div class="qhead"><span class="qno">1</span><span class="qtxt">吃饭太急，为什么容易噎住？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner">食物没嚼碎就咽下去，<b>容易卡住</b>。<br>所以吃饭要细嚼慢咽。</div></div>
+            </div>
+            <div class="qitem" id="fq2">
+              <div class="qhead"><span class="qno">2</span><span class="qtxt">馒头在嘴里为什么越嚼越甜？</span><span class="caret">▾</span></div>
+              <div class="ans"><div class="inner"><b>唾液</b>把馒头里的淀粉初步分解，<br>甜味就出来了。</div></div>
+            </div>
+            <div class="hint" id="focusTip2">两个问题都点开，我们就有探索方向了。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>口腔里的"帮手"</span></div>
+            <div class="chips">
+              <span class="pill">牙齿</span>
+              <span class="pill o">舌</span>
+              <span class="pill g">唾液</span>
+            </div>
+            <div class="hint">它们一起动手，食物在嘴里就开始消化了。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2 探索① 咀嚼馒头 ==================== -->
+  <section class="page" data-page="1">
+    <div class="card">
+      <h2><span class="badge o">探索①</span>点按钮，看馒头在嘴里怎么变</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="chewSvg">
+            <defs>
+              <linearGradient id="cbg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eaf3fa"/>
+              </linearGradient>
+              <linearGradient id="enl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f2ecdd"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#cbg)"/>
+
+            <text x="24" y="38" font-size="16" font-weight="700" fill="#5b6b64">慢慢嚼，仔细看变化</text>
+
+            <ellipse cx="320" cy="200" rx="192" ry="154" fill="#fff3f4" stroke="#e9bcc2" stroke-width="2.6"/>
+            <ellipse cx="320" cy="264" rx="98" ry="24" fill="#e79aa2" stroke="#c96f79" stroke-width="2.2"/>
+
+            <ellipse cx="320" cy="200" rx="176" ry="132" fill="none" stroke="#f6d3d6" stroke-width="30"/>
+
+            <g id="upG">
+              <g transform="translate(197,115.6)"><path fill="url(#enl)" d="M-21,-14 Q-21,-18 0,-18 Q21,-18 21,-14 L21,12.6 Q21,24.6 14.3,28.5 L-14.3,28.5 Q-21,24.6 -21,12.6 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(243,91.3)"><path fill="url(#enl)" d="M-14,-14 Q-14,-18 0,-18 Q14,-18 14,-14 L10.9,11.9 L0,34 L-10.9,11.9 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(283,80.9)"><path fill="url(#enl)" d="M-16,-14 Q-16,-18 0,-18 Q16,-18 16,-14 L16,13.4 Q16,26.2 10.9,30.4 L-10.9,30.4 Q-16,26.2 -16,13.4 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(320,78)"><path fill="url(#enl)" d="M-16,-14 Q-16,-18 0,-18 Q16,-18 16,-14 L16,13.4 Q16,26.2 10.9,30.4 L-10.9,30.4 Q-16,26.2 -16,13.4 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(357,80.9)"><path fill="url(#enl)" d="M-16,-14 Q-16,-18 0,-18 Q16,-18 16,-14 L16,13.4 Q16,26.2 10.9,30.4 L-10.9,30.4 Q-16,26.2 -16,13.4 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(397,91.3)"><path fill="url(#enl)" d="M-14,-14 Q-14,-18 0,-18 Q14,-18 14,-14 L10.9,11.9 L0,34 L-10.9,11.9 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(443,115.6)"><path fill="url(#enl)" d="M-21,-14 Q-21,-18 0,-18 Q21,-18 21,-14 L21,12.6 Q21,24.6 14.3,28.5 L-14.3,28.5 Q-21,24.6 -21,12.6 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+            </g>
+            <g id="loG">
+              <g transform="translate(197,284.4) rotate(180)"><path fill="url(#enl)" d="M-21,-14 Q-21,-18 0,-18 Q21,-18 21,-14 L21,12.6 Q21,24.6 14.3,28.5 L-14.3,28.5 Q-21,24.6 -21,12.6 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(243,308.7) rotate(180)"><path fill="url(#enl)" d="M-14,-14 Q-14,-18 0,-18 Q14,-18 14,-14 L10.9,11.9 L0,34 L-10.9,11.9 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(283,319.1) rotate(180)"><path fill="url(#enl)" d="M-16,-14 Q-16,-18 0,-18 Q16,-18 16,-14 L16,13.4 Q16,26.2 10.9,30.4 L-10.9,30.4 Q-16,26.2 -16,13.4 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(320,322) rotate(180)"><path fill="url(#enl)" d="M-16,-14 Q-16,-18 0,-18 Q16,-18 16,-14 L16,13.4 Q16,26.2 10.9,30.4 L-10.9,30.4 Q-16,26.2 -16,13.4 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(357,319.1) rotate(180)"><path fill="url(#enl)" d="M-16,-14 Q-16,-18 0,-18 Q16,-18 16,-14 L16,13.4 Q16,26.2 10.9,30.4 L-10.9,30.4 Q-16,26.2 -16,13.4 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(397,308.7) rotate(180)"><path fill="url(#enl)" d="M-14,-14 Q-14,-18 0,-18 Q14,-18 14,-14 L10.9,11.9 L0,34 L-10.9,11.9 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+              <g transform="translate(443,284.4) rotate(180)"><path fill="url(#enl)" d="M-21,-14 Q-21,-18 0,-18 Q21,-18 21,-14 L21,12.6 Q21,24.6 14.3,28.5 L-14.3,28.5 Q-21,24.6 -21,12.6 Z" stroke="#cdbda6" stroke-width="2.2" stroke-linejoin="round"/></g>
+            </g>
+
+            <g id="bigG">
+              <path d="M278 168 Q292 160 308 164 Q318 167 316 181 Q315 195 301 200 Q287 205 279 197 Q272 189 273 179 Q274 172 278 168 Z" fill="#f7ead2" stroke="#d9c49c" stroke-width="2.2"/>
+              <path d="M330 174 Q344 166 360 171 Q370 175 368 188 Q367 201 353 206 Q339 211 331 202 Q325 194 326 185 Q326 178 330 174 Z" fill="#f7ead2" stroke="#d9c49c" stroke-width="2.2"/>
+              <path d="M302 206 Q316 199 332 204 Q342 208 340 221 Q339 233 325 238 Q311 243 303 235 Q297 227 298 218 Q298 210 302 206 Z" fill="#f7ead2" stroke="#d9c49c" stroke-width="2.2"/>
+            </g>
+
+            <g id="crumbG" opacity="0">
+              <circle cx="212" cy="190" r="4" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="232" cy="214" r="3.5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="252" cy="232" r="5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="276" cy="244" r="3.5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="304" cy="238" r="4.5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="330" cy="246" r="3.5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="356" cy="232" r="5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="378" cy="212" r="4" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="392" cy="188" r="3.5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="228" cy="168" r="3.5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="258" cy="152" r="4" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="300" cy="148" r="5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="342" cy="154" r="4" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="372" cy="168" r="3.5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="206" cy="232" r="3.5" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+              <circle cx="388" cy="240" r="4" fill="#f0dfc0" stroke="#d8c29a" stroke-width="1.6"/>
+            </g>
+
+            <g id="dropG" opacity="0">
+              <ellipse cx="240" cy="182" rx="4" ry="6" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.6"/>
+              <ellipse cx="282" cy="168" rx="4" ry="6" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.6"/>
+              <ellipse cx="322" cy="174" rx="4" ry="6" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.6"/>
+              <ellipse cx="360" cy="188" rx="4" ry="6" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.6"/>
+              <ellipse cx="302" cy="212" rx="4" ry="6" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.6"/>
+              <ellipse cx="258" cy="224" rx="4" ry="6" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.6"/>
+              <ellipse cx="342" cy="226" rx="4" ry="6" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.6"/>
+              <ellipse cx="376" cy="206" rx="4" ry="6" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.6"/>
+            </g>
+
+
+            <path d="M374 200 L464 158" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="468" y="154" font-size="16" font-weight="700" fill="#5b6b64">馒头碎块</text>
+            <path d="M240 230 L176 264" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="140" y="268" font-size="16" font-weight="700" fill="#5b6b64">唾液</text>
+
+            <g id="sweetG" opacity="0" style="transform-box:view-box;transform-origin:560px 64px;">
+              <circle cx="560" cy="64" r="26" fill="#ffe6d1" stroke="#f0a06a" stroke-width="2.4"/>
+              <text class="taste" x="560" y="70" text-anchor="middle">甜！</text>
+            </g>
+          </svg>
+          <div class="hint" id="chewTip">点右边的按钮，开始咀嚼。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>咀嚼实验</span><span id="chewState">还没开始</span></div>
+            <div class="btnrow">
+              <button class="btn" id="chew10">⏱ 咀嚼 10 次</button>
+              <button class="btn o" id="chew30">⏱ 咀嚼 30 次</button>
+              <button class="btn g" id="chew60">⏱ 咀嚼 60 次</button>
+            </div>
+            <div class="readout three">
+              <div class="it"><div class="k">次数</div><div class="v" id="rdTimes">—</div></div>
+              <div class="it"><div class="k">碎块</div><div class="v txt" id="rdSize">—</div></div>
+              <div class="it"><div class="k">味道</div><div class="v txt o" id="rdTaste">—</div></div>
+            </div>
+            <div class="hint" id="chewTip2">嚼得越久，碎块、干湿、味道都会变。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>咀嚼实验记录单</span></div>
+            <table class="rec">
+              <tr><th style="width:28%">次数</th><th style="width:20%">碎块</th><th style="width:26%">干湿</th><th style="width:26%">味道</th></tr>
+              <tr><td>10 次</td><td id="c10a">—</td><td id="c10b">—</td><td id="c10c">—</td></tr>
+              <tr><td>30 次</td><td id="c30a">—</td><td id="c30b">—</td><td id="c30c">—</td></tr>
+              <tr><td>60 次</td><td id="c60a">—</td><td id="c60b">—</td><td id="c60c">—</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 探索② 观察牙齿 ==================== -->
+  <section class="page" data-page="2">
+    <div class="card">
+      <h2><span class="badge o">探索②</span>点一点三类牙齿，看它们做什么</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="toothSvg">
+            <defs>
+              <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eaf3fa"/>
+              </linearGradient>
+              <linearGradient id="enl2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f2ecdd"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#tbg)"/>
+
+            <text x="24" y="36" font-size="16" font-weight="700" fill="#5b6b64">上排牙齿（示意图）</text>
+
+            <g id="tArch"></g>
+
+            <path d="M114 112 L138 132" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="24" y="108" font-size="16" font-weight="700" fill="#5b6b64">臼齿：磨碎</text>
+
+            <path d="M100 260 L190 242" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="24" y="256" font-size="16" font-weight="700" fill="#5b6b64">犬齿：撕开</text>
+
+            <path d="M320 288 L320 322" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="320" y="344" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">门齿：切断</text>
+          </svg>
+          <div class="hint" id="toothTip">点左边的牙齿，看看它是做什么的。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>三类牙齿的分工</span><span id="toothNo">0 / 3</span></div>
+            <div class="qitem static" id="toothInfo">
+              <div class="qhead"><span class="qno">?</span><span class="qtxt" id="toothName">还没选中牙齿</span><span class="caret" style="opacity:0">▾</span></div>
+              <div class="ans"><div class="inner" id="toothText">三类牙齿形状不同，分工也不同。</div></div>
+            </div>
+            <div class="chips" style="margin-top:6px">
+              <button class="chip tl" data-att="0">门齿</button>
+              <button class="chip tl" data-att="1">犬齿</button>
+              <button class="chip tl" data-att="2">臼齿</button>
+            </div>
+            <div class="readout">
+              <div class="it"><div class="k">作用</div><div class="v txt" id="toothAct">—</div></div>
+              <div class="it"><div class="k">数量</div><div class="v txt o" id="toothNum">—</div></div>
+            </div>
+            <div class="hint" id="toothTip2">三种都点一遍，把数量也记下来。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>一句话记住</span></div>
+            <div class="kv"><span>门齿</span><b>切断食物</b></div>
+            <div class="kv"><span>犬齿</span><b>撕开食物</b></div>
+            <div class="kv"><span>臼齿</span><b>磨碎食物</b></div>
+            <div class="kv"><span>成人牙齿</span><b>共 28—32 颗</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 4 探索③ 舌和唾液 ==================== -->
+  <section class="page" data-page="3">
+    <div class="card">
+      <h2><span class="badge o">探索③</span>舌和唾液，谁也离不开</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="tongueSvg">
+            <defs>
+              <linearGradient id="mbg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eaf3fa"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#mbg)"/>
+
+            <text x="24" y="38" font-size="16" font-weight="700" fill="#5b6b64">口腔里的两位帮手</text>
+
+            <ellipse cx="300" cy="205" rx="190" ry="124" fill="#fff3f4" stroke="#e9bcc2" stroke-width="2.6"/>
+
+            <g id="tongueG" style="transform-box:view-box;transform-origin:300px 250px;">
+              <path d="M180 250 Q300 196 420 250 Q300 296 180 250 Z" fill="#e79aa2" stroke="#c96f79" stroke-width="2.4"/>
+              <path d="M226 246 Q300 220 374 246" stroke="#f6c6cb" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <g id="salivaG" opacity="0" style="transform-box:view-box;transform-origin:300px 214px;transition:transform .45s ease,opacity .45s ease;transform:translateY(-16px);">
+              <ellipse cx="222" cy="196" rx="5" ry="8" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.8"/>
+              <ellipse cx="262" cy="180" rx="5" ry="8" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.8"/>
+              <ellipse cx="306" cy="176" rx="5" ry="8" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.8"/>
+              <ellipse cx="350" cy="184" rx="5" ry="8" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.8"/>
+              <ellipse cx="386" cy="200" rx="5" ry="8" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.8"/>
+              <ellipse cx="290" cy="214" rx="5" ry="8" fill="#bfe3f5" stroke="#8cc4e0" stroke-width="1.8"/>
+            </g>
+
+            <rect x="212" y="288" width="26" height="18" rx="6" fill="#fffdf8" stroke="#d3dde2" stroke-width="2"/>
+            <rect x="258" y="288" width="26" height="18" rx="6" fill="#fffdf8" stroke="#d3dde2" stroke-width="2"/>
+            <rect x="304" y="288" width="26" height="18" rx="6" fill="#fffdf8" stroke="#d3dde2" stroke-width="2"/>
+            <rect x="350" y="288" width="26" height="18" rx="6" fill="#fffdf8" stroke="#d3dde2" stroke-width="2"/>
+
+            <path d="M60 180 L226 200" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="24" y="184" font-size="16" font-weight="700" fill="#5b6b64">唾液</text>
+            <path d="M60 252 L176 252" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="24" y="256" font-size="16" font-weight="700" fill="#5b6b64">舌头</text>
+            <path d="M488 122 L416 122" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="492" y="126" font-size="16" font-weight="700" fill="#5b6b64">牙齿</text>
+          </svg>
+          <div class="hint" id="mouthTip">点右边的按钮，让舌和唾液动起来。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>舌和唾液在忙什么？</span><span id="mouthNo">0 / 2</span></div>
+            <div class="btnrow">
+              <button class="btn" id="tongueBtn">👅 舌头搅拌</button>
+              <button class="btn o" id="salivaBtn">💧 唾液润湿</button>
+            </div>
+            <div class="readout">
+              <div class="it"><div class="k">舌头</div><div class="v txt" id="rdTongue">—</div></div>
+              <div class="it"><div class="k">唾液</div><div class="v txt o" id="rdSaliva">—</div></div>
+            </div>
+            <div class="hint" id="mouthTip2">两个都点一点，它们分工不同。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>一句话记住</span></div>
+            <div class="kv"><span>舌头</span><b>搅拌、推送</b></div>
+            <div class="kv"><span>唾液</span><b>湿润、软化</b></div>
+            <div class="kv"><span>唾液还做</span><b>初步消化淀粉</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5 研讨 ==================== -->
+  <section class="page" data-page="4">
+    <div class="card">
+      <h2><span class="badge">研讨</span>口腔里的消化是怎么完成的？</h2>
+      <div class="qitem" id="q1">
+        <div class="qhead"><span class="qno">1</span><span class="qtxt">食物在口腔中发生了什么变化？</span><span class="caret">▾</span></div>
+        <div class="ans"><div class="inner">大块食物被<b>切碎、磨细</b>，舌头搅拌，唾液润湿。<br>食物变碎、变软、变湿润，味道<b>变甜</b>。</div></div>
+      </div>
+      <div class="qitem" id="q2">
+        <div class="qhead"><span class="qno">2</span><span class="qtxt">牙齿、舌、唾液各起什么作用？</span><span class="caret">▾</span></div>
+        <div class="ans"><div class="inner"><b>牙齿</b>：切断、撕开、磨碎食物。<br><b>舌头</b>：搅拌食物，和唾液充分混合。<br><b>唾液</b>：湿润食物，初步消化淀粉。</div></div>
+      </div>
+      <div class="hint" id="talkTip">两题都点开，说一说你的想法。</div>
+
+      <div class="card" style="margin:16px 0 0;box-shadow:none;background:#f7fbfe;">
+        <div class="lbl" style="font-size:15.5px;font-weight:700;color:var(--ink-2);margin-bottom:9px;">一句话记住</div>
+        <div class="grid2 eq">
+          <div class="panel" style="background:#fff;">
+            <div class="lbl"><span>牙齿</span></div>
+            <div class="kv"><span>门齿</span><b>切断</b></div>
+            <div class="kv"><span>犬齿</span><b>撕开</b></div>
+            <div class="kv"><span>臼齿</span><b>磨碎</b></div>
+          </div>
+          <div class="panel" style="background:#fff;">
+            <div class="lbl"><span>舌和唾液</span></div>
+            <div class="kv"><span>舌头</span><b>搅拌混合</b></div>
+            <div class="kv"><span>唾液</span><b>湿润软化</b></div>
+            <div class="kv"><span>结论</span><b>三者协同</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6 拓展 护牙 ==================== -->
+  <section class="page" data-page="5">
+    <div class="card">
+      <h2><span class="badge g">拓展</span>蛀牙是怎么来的？</h2>
+
+      <div class="grid2">
+        <div class="stage">
+          <svg viewBox="0 0 640 400" id="careSvg">
+            <defs>
+              <linearGradient id="kbg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbfdfe"/><stop offset="100%" stop-color="#eaf3fa"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#kbg)"/>
+
+            <text x="24" y="38" font-size="16" font-weight="700" fill="#5b6b64">蛀牙不是虫咬的</text>
+
+            <path d="M266 200 L292 200 L289 318 Q280 332 269 318 Z" fill="#fbf7ef" stroke="#c9bfae" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M308 200 L334 200 L331 318 Q322 332 311 318 Z" fill="#fbf7ef" stroke="#c9bfae" stroke-width="2.6" stroke-linejoin="round"/>
+            <rect x="240" y="88" width="120" height="128" rx="42" fill="#fbf7ef" stroke="#c9bfae" stroke-width="2.6"/>
+
+            <g id="sugarG" opacity="0">
+              <circle cx="262" cy="140" r="5" fill="#f7b267" stroke="#e08b34" stroke-width="1.8"/>
+              <circle cx="284" cy="124" r="4" fill="#f7b267" stroke="#e08b34" stroke-width="1.8"/>
+              <circle cx="306" cy="118" r="5" fill="#f7b267" stroke="#e08b34" stroke-width="1.8"/>
+              <circle cx="328" cy="126" r="4" fill="#f7b267" stroke="#e08b34" stroke-width="1.8"/>
+              <circle cx="346" cy="144" r="5" fill="#f7b267" stroke="#e08b34" stroke-width="1.8"/>
+              <circle cx="268" cy="164" r="4" fill="#f7b267" stroke="#e08b34" stroke-width="1.8"/>
+              <circle cx="332" cy="166" r="4" fill="#f7b267" stroke="#e08b34" stroke-width="1.8"/>
+            </g>
+
+            <g id="acidG" opacity="0">
+              <path d="M280 176 Q285 190 280 196 Q275 190 280 176 Z" fill="#a8e0d2" stroke="#4fa896" stroke-width="1.6"/>
+              <path d="M300 172 Q305 186 300 192 Q295 186 300 172 Z" fill="#a8e0d2" stroke="#4fa896" stroke-width="1.6"/>
+              <path d="M322 178 Q327 192 322 198 Q317 192 322 178 Z" fill="#a8e0d2" stroke="#4fa896" stroke-width="1.6"/>
+            </g>
+
+            <g id="cavityG" opacity="0" style="transform-box:view-box;transform-origin:300px 208px;">
+              <ellipse cx="300" cy="208" rx="26" ry="18" fill="#5b4230" stroke="#3d2c1f" stroke-width="2"/>
+            </g>
+
+            <g id="shineG" opacity="0">
+              <path d="M272 118 L276 128 L286 132 L276 136 L272 146 L268 136 L258 132 L268 128 Z" fill="#ffd166" stroke="#f0a92e" stroke-width="1.4"/>
+              <path d="M300 100 L304 110 L314 114 L304 118 L300 128 L296 118 L286 114 L296 110 Z" fill="#ffd166" stroke="#f0a92e" stroke-width="1.4"/>
+              <path d="M332 122 L336 132 L346 136 L336 140 L332 150 L328 140 L318 136 L328 132 Z" fill="#ffd166" stroke="#f0a92e" stroke-width="1.4"/>
+            </g>
+
+            <path d="M156 152 L262 146" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="24" y="156" font-size="16" font-weight="700" fill="#5b6b64">甜食残渣留牙上</text>
+            <path d="M466 296 L336 214" stroke="#c3d3df" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="470" y="300" font-size="16" font-weight="700" fill="#5b6b64">细菌产酸腐蚀牙齿</text>
+            <text id="careTag" x="300" y="372" font-size="16" font-weight="700" fill="#5b6b64" text-anchor="middle">点一个按钮看看</text>
+          </svg>
+          <div class="hint" id="careTip">先点"吃甜食不刷牙"，再点"早晚认真刷牙"。</div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="lbl"><span>牙齿会怎样？</span><span id="careState">还没开始</span></div>
+            <div class="btnrow">
+              <button class="btn o" id="eatBtn">🦷 吃甜食不刷牙</button>
+              <button class="btn g" id="brushBtn">✅ 早晚认真刷牙</button>
+            </div>
+            <div class="readout">
+              <div class="it"><div class="k">牙面</div><div class="v txt o" id="rdSurface">—</div></div>
+              <div class="it"><div class="k">蛀牙</div><div class="v txt" id="rdHole">—</div></div>
+            </div>
+            <div class="hint" id="careTip2">细菌分解甜食残渣，产生腐蚀牙齿的酸。</div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>科学护牙五步法</span></div>
+            <div class="chips">
+              <span class="pill">早晚刷牙</span>
+              <span class="pill">用含氟牙膏</span>
+              <span class="pill">用保健牙刷</span>
+              <span class="pill o">定期检查</span>
+              <span class="pill g">少吃甜食</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="lbl"><span>乳牙和恒牙</span></div>
+            <table class="rec">
+              <tr><th style="width:34%">项目</th><th style="width:33%">乳牙</th><th style="width:33%">恒牙</th></tr>
+              <tr><td>数量</td><td class="filled">20 颗</td><td class="filled">28—32 颗</td></tr>
+              <tr><td>时间</td><td class="filled">2 岁半出齐</td><td class="filled">6 岁开始换</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">四年级科学 · 口腔里的消化 &nbsp;|&nbsp; 建议全屏（F11）投屏使用</footer>
+</div>
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('section.page'));
+  function $(id){ return document.getElementById(id); }
+  function go(i){
+    pages.forEach(function(p, k){ p.classList.toggle('show', k === i); });
+    Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b, k){
+      b.classList.toggle('active', k === i);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  Array.prototype.slice.call(nav.querySelectorAll('button')).forEach(function(b){
+    b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-go'), 10)); });
+  });
+  function markDone(i){
+    var b = nav.querySelector('[data-go="' + i + '"]');
+    if(b) b.classList.add('done');
+  }
+
+  /* ================= 1 聚焦 ================= */
+  (function(){
+    var items = [$('fq1'), $('fq2')], tip = $('focusTip2'), opened = {}, done = false;
+    items.forEach(function(it, k){
+      it.querySelector('.qhead').addEventListener('click', function(){
+        it.classList.toggle('open');
+        if(it.classList.contains('open')) opened[k] = true;
+        var n = Object.keys(opened).length;
+        if(n === 2){
+          done = true;
+          tip.className = 'hint ok';
+          tip.textContent = '两个问题都想清楚了，开始探索吧！';
+          markDone(0);
+        }else if(!done){
+          tip.className = 'hint';
+          tip.textContent = n === 0 ? '两个问题都点开，我们就有探索方向了。' : '还有一个没点开哦。';
+        }
+      });
+    });
+  })();
+
+  /* ================= 2 探索① 咀嚼馒头 ================= */
+  (function(){
+    var crumbG = $('crumbG'), dropG = $('dropG'), sweetG = $('sweetG');
+    var L = {
+      10: { t:0,   size:'大块', wet:'还是干的', taste:'味道淡',   tip:'刚入口：干硬的大块馒头。' },
+      30: { t:0.5, size:'小块', wet:'变湿润',   taste:'有点甜',   tip:'嚼 30 次：馒头变小变软，开始有甜味。' },
+      60: { t:1,   size:'细碎', wet:'湿润柔软', taste:'明显变甜', tip:'嚼 60 次：又碎又软，甜味最明显。' }
+    };
+    var rows = { 10:['c10a','c10b','c10c'], 30:['c30a','c30b','c30c'], 60:['c60a','c60b','c60c'] };
+    var cur = 0, timer = null, seen = {};
+
+    /* ---------- 平面牙排：咀嚼时上下两排开合，馒头被压小压碎 ---------- */
+    var upG = $('upG'), loG = $('loG'), bigG = $('bigG'), GAPMAX = 0;
+
+    function paint(t, gap){
+      gap = gap || 0;
+      bigG.style.transform   = 'scale(' + (1 - 0.42 * t).toFixed(3) + ')';
+      crumbG.style.opacity   = String(Math.min(1, t * 1.4));
+      dropG.style.opacity    = String(t);
+      sweetG.style.opacity   = t > 0.85 ? '1' : '0';
+      sweetG.style.transform = 'scale(' + (t > 0.85 ? 1 : 0.5) + ')';
+      upG.style.transform    = 'translateY(' + (-gap).toFixed(1) + 'px)';
+      loG.style.transform    = 'translateY(' + gap.toFixed(1) + 'px)';
+    }
+
+    /* 咬合动画：n 次开合，越嚼幅度越小、速度越快 */
+    var fromT = 0, phase = 0, cyc = 0, cms = 0;
+    function chew(n){
+      var d = L[n];
+      if(timer){ clearInterval(timer); timer = null; }
+      fromT = cur; cyc = n;
+      cms = n === 10 ? 152 : (n === 30 ? 96 : 64);
+      GAPMAX = n === 10 ? 17 : (n === 30 ? 13 : 8);
+      phase = 0;
+      timer = setInterval(function(){
+        phase += 33 / cms;
+        if(phase > cyc) phase = cyc;
+        var u = phase - Math.floor(phase);
+        var gap = GAPMAX * Math.abs(Math.sin(u * Math.PI));
+        cur = fromT + (d.t - fromT) * (phase / cyc);
+        paint(cur, gap);
+        if(phase >= cyc){
+          clearInterval(timer); timer = null;
+          cur = d.t;
+          paint(cur, 0);
+        }
+      }, 33);
+    }
+
+    paint(0, 0);
+    function pick(n){
+      var d = L[n];
+      chew(n);
+      $('rdTimes').textContent = n + ' 次';
+      $('rdSize').textContent  = d.size;
+      $('rdTaste').textContent = d.taste;
+      var ids = rows[n];
+      $(ids[0]).textContent = d.size;  $(ids[0]).className = 'filled';
+      $(ids[1]).textContent = d.wet;   $(ids[1]).className = 'filled';
+      $(ids[2]).textContent = d.taste; $(ids[2]).className = 'filled';
+      $('chewState').textContent = '咀嚼 ' + n + ' 次';
+      seen[n] = true;
+      var tip = $('chewTip2');
+      tip.className = 'hint';
+      tip.textContent = d.tip;
+      if(Object.keys(seen).length === 3){
+        tip.className = 'hint ok';
+        tip.textContent = '三次都试过了：嚼得越久，越碎、越软、越甜。';
+        $('chewTip').className = 'hint ok';
+        $('chewTip').textContent = '嚼得越久，碎块越小，甜味越明显。';
+        markDone(1);
+      }
+    }
+    $('chew10').addEventListener('click', function(){ pick(10); });
+    $('chew30').addEventListener('click', function(){ pick(30); });
+    $('chew60').addEventListener('click', function(){ pick(60); });
+  })();
+
+  /* ================= 3 探索② 观察牙齿 ================= */
+  (function(){
+    var DATA = [
+      { key:'tIn', name:'门齿', act:'切断食物', num:'8 颗',     text:'长在口腔最前面，扁平锋利。' },
+      { key:'tCa', name:'犬齿', act:'撕开食物', num:'4 颗',     text:'在门齿两侧，尖锐突出。' },
+      { key:'tMo', name:'臼齿', act:'磨碎食物', num:'16—20 颗', text:'在口腔最里面，宽大粗糙。' }
+    ];
+    var info = $('toothInfo'), nameEl = $('toothName'), textEl = $('toothText');
+    var actEl = $('toothAct'), numEl = $('toothNum'), noEl = $('toothNo');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-att]'));
+    var seen = {}, cur = -1;
+
+    /* ---------- 左侧：上排牙齿示意图（沿牙弓排列，点选高亮） ---------- */
+    var NS = 'http://www.w3.org/2000/svg';
+    function el(n, a){
+      var e = document.createElementNS(NS, n);
+      for (var k in a) if (a.hasOwnProperty(k)) e.setAttribute(k, a[k]);
+      return e;
+    }
+    /* 牙弓：马蹄形，开口朝上；deg=0 在最低点（门齿），±90 在最里侧（臼齿） */
+    function pt(deg){
+      var t = deg * Math.PI / 180;
+      return [320 + 196 * Math.sin(t), 132 + 132 * Math.cos(t)];
+    }
+    function crown(w, h, sharp){
+      var a = w / 2;
+      var d = 'M' + (-a) + ',-14 Q' + (-a) + ',-19 0,-19 Q' + a + ',-19 ' + a + ',-14';
+      if (sharp){
+        d += ' L' + (a * 0.76).toFixed(1) + ',' + (h * 0.34).toFixed(1) +
+             ' L0,' + h + ' L' + (-a * 0.76).toFixed(1) + ',' + (h * 0.34).toFixed(1) + ' Z';
+      }else{
+        d += ' L' + a + ',' + (h * 0.44).toFixed(1) +
+             ' Q' + a + ',' + (h * 0.84).toFixed(1) + ' ' + (a * 0.68).toFixed(1) + ',' + (h * 0.96).toFixed(1) +
+             ' L' + (-a * 0.68).toFixed(1) + ',' + (h * 0.96).toFixed(1) +
+             ' Q' + (-a) + ',' + (h * 0.84).toFixed(1) + ' ' + (-a) + ',' + (h * 0.44).toFixed(1) + ' Z';
+      }
+      return d;
+    }
+    (function(){
+      var gArch = $('tArch'), i, t, q, d = '', first = true;
+      /* 先铺牙龈：沿牙弓外一圈的粉色带 */
+      for (i = -90; i <= 90; i += 6){
+        t = i * Math.PI / 180;
+        q = [320 + 222 * Math.sin(t), 132 + 158 * Math.cos(t)];
+        d += (first ? 'M' : 'L') + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+        first = false;
+      }
+      gArch.appendChild(el('path', { d:d, fill:'none', stroke:'#f4cdd2', 'stroke-width':34,
+        'stroke-linecap':'round', 'stroke-linejoin':'round' }));
+      gArch.appendChild(el('path', { d:d, fill:'none', stroke:'#fce3e6', 'stroke-width':18,
+        'stroke-linecap':'round', 'stroke-linejoin':'round' }));
+
+      [
+        { key:'tIn', ds:[-24, -8, 8, 24],            w:34, h:30, sharp:0 },
+        { key:'tCa', ds:[-40, 40],                   w:28, h:34, sharp:1 },
+        { key:'tMo', ds:[-56, -72, -86, 56, 72, 86], w:48, h:30, sharp:0 }
+      ].forEach(function(gr){
+        var g = el('g', { 'class':'tooth', id:gr.key });
+        gr.ds.forEach(function(dd){
+          var p2 = pt(dd);
+          var wrap = el('g', { transform:'translate(' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + ') rotate(' + (180 - dd) + ')' });
+          wrap.appendChild(el('path', { 'class':'shape', d:crown(gr.w, gr.h, gr.sharp),
+            fill:'url(#enl2)', stroke:'#cbb9a3', 'stroke-width':2, 'stroke-linejoin':'round' }));
+          g.appendChild(wrap);
+        });
+        gArch.appendChild(g);
+      });
+    })();
+
+    function pick(i){
+      if(i === cur) return;
+      cur = i;
+      DATA.forEach(function(d, k){
+        var g = $(d.key), on = (k === i);
+        g.classList.toggle('on', on);
+        Array.prototype.slice.call(g.querySelectorAll('.shape')).forEach(function(s){
+          s.style.fill   = on ? '#8ec6ee' : 'url(#enl2)';
+          s.style.stroke = on ? '#4f9cd4' : '#cbb9a3';
+        });
+      });
+      chips.forEach(function(c, k){ c.classList.toggle('on', k === i); });
+      nameEl.textContent = DATA[i].name;
+      textEl.textContent = DATA[i].text;
+      actEl.textContent  = DATA[i].act;
+      numEl.textContent  = DATA[i].num;
+      info.classList.add('open');
+      seen[i] = true;
+      var n = Object.keys(seen).length;
+      noEl.textContent = n + ' / 3';
+      var tip = $('toothTip2');
+      if(n === 3){
+        tip.className = 'hint ok';
+        tip.textContent = '三类牙齿找齐了：门齿切、犬齿撕、臼齿磨。';
+        $('toothTip').className = 'hint ok';
+        $('toothTip').textContent = '三类牙齿都看过了。';
+        markDone(2);
+      }else{
+        tip.className = 'hint';
+        tip.textContent = '还有 ' + (3 - n) + ' 类牙齿没点开。';
+        $('toothTip').className = 'hint';
+        $('toothTip').textContent = DATA[i].name + '：' + DATA[i].act + '，共 ' + DATA[i].num + '。';
+      }
+    }
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){ pick(parseInt(c.getAttribute('data-att'), 10)); });
+    });
+    DATA.forEach(function(d, k){
+      $(d.key).addEventListener('click', function(){ pick(k); });
+    });
+  })();
+
+  /* ================= 4 探索③ 舌和唾液 ================= */
+  (function(){
+    var tongueG = $('tongueG'), salivaG = $('salivaG');
+    var seen = {}, timer = null;
+
+    function check(){
+      var n = (seen.t ? 1 : 0) + (seen.s ? 1 : 0);
+      $('mouthNo').textContent = n + ' / 2';
+      var tip = $('mouthTip2');
+      if(n === 2){
+        tip.className = 'hint ok';
+        tip.textContent = '舌头搅拌 + 唾液润湿，馒头才变软变甜。';
+        markDone(3);
+      }else{
+        tip.className = 'hint';
+        tip.textContent = '还有一个帮手没请出来。';
+      }
+    }
+    function stir(){
+      if(timer){ clearInterval(timer); timer = null; }
+      var k = 0;
+      timer = setInterval(function(){
+        k++;
+        tongueG.style.transform = 'rotate(' + (9 * Math.sin(k * 0.6)).toFixed(2) + 'deg)';
+        if(k >= 18){ clearInterval(timer); timer = null; tongueG.style.transform = 'rotate(0deg)'; }
+      }, 40);
+      $('rdTongue').textContent = '搅拌混合';
+      $('mouthTip').className = 'hint';
+      $('mouthTip').textContent = '舌头把食物翻来翻去，和唾液拌匀。';
+      seen.t = true;
+      check();
+    }
+    function wet(){
+      salivaG.style.opacity = '1';
+      salivaG.style.transform = 'translateY(0px)';
+      $('rdSaliva').textContent = '湿润软化';
+      seen.s = true;
+      check();
+    }
+    $('tongueBtn').addEventListener('click', stir);
+    $('salivaBtn').addEventListener('click', wet);
+  })();
+
+  /* ================= 5 研讨 ================= */
+  (function(){
+    var items = [$('q1'), $('q2')], tip = $('talkTip'), opened = {}, done = false;
+    items.forEach(function(it, k){
+      it.querySelector('.qhead').addEventListener('click', function(){
+        it.classList.toggle('open');
+        if(it.classList.contains('open')) opened[k] = true;
+        if(Object.keys(opened).length === 2){
+          done = true;
+          tip.className = 'hint ok';
+          tip.textContent = '两题都说清楚了，这一课就学完了。';
+          markDone(4);
+        }else if(!done){
+          tip.className = 'hint';
+          tip.textContent = '两题都点开，说一说你的想法。';
+        }
+      });
+    });
+  })();
+
+  /* ================= 6 拓展 护牙 ================= */
+  (function(){
+    var sugarG = $('sugarG'), acidG = $('acidG'), cavityG = $('cavityG'), shineG = $('shineG');
+    var seen = {}, timer = null;
+
+    function check(){
+      var n = (seen.eat ? 1 : 0) + (seen.brush ? 1 : 0);
+      var tip = $('careTip2');
+      if(n === 2){
+        tip.className = 'hint ok';
+        tip.textContent = '两个都试过了：少吃甜食、认真刷牙，才不蛀牙。';
+        markDone(5);
+      }else{
+        tip.className = 'hint';
+        tip.textContent = '再把另一个情况也试一次。';
+      }
+    }
+    function eat(){
+      if(timer){ clearInterval(timer); timer = null; }
+      sugarG.style.opacity = '1';
+      acidG.style.opacity  = '1';
+      shineG.style.opacity = '0';
+      cavityG.style.opacity = '1';
+      var p = 0;
+      cavityG.style.transform = 'scale(0.3)';
+      timer = setInterval(function(){
+        p += 0.08;
+        if(p >= 1){ p = 1; clearInterval(timer); timer = null; }
+        cavityG.style.transform = 'scale(' + (0.3 + 0.7 * p).toFixed(2) + ')';
+      }, 40);
+      $('careState').textContent = '蛀牙形成了';
+      $('rdSurface').textContent = '粘满残渣';
+      $('rdHole').textContent    = '越来越大';
+      $('careTag').textContent   = '细菌产酸，蛀出洞来';
+      seen.eat = true;
+      check();
+    }
+    function brush(){
+      if(timer){ clearInterval(timer); timer = null; }
+      sugarG.style.opacity  = '0';
+      acidG.style.opacity   = '0';
+      cavityG.style.opacity = '0';
+      shineG.style.opacity  = '1';
+      $('careState').textContent = '牙齿干干净净';
+      $('rdSurface').textContent = '干干净净';
+      $('rdHole').textContent    = '没有';
+      $('careTag').textContent   = '认真刷牙，牙齿亮亮的';
+      seen.brush = true;
+      check();
+    }
+    $('eatBtn').addEventListener('click', eat);
+    $('brushBtn').addEventListener('click', brush);
+  })();
+
+  go(0);
+})();
+</script>
+</body>
+</html>
